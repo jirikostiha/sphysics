@@ -1,4 +1,5 @@
 using Xunit;
+using static SPhysics.Tests.NBodyGravityKernelTests;
 
 namespace SPhysics.Tests;
 
@@ -43,4 +44,37 @@ public class GravitationalPotentialTests
         static double Potential(double distance)
             => GravitationalPotential.Softened(mass, distance * distance, softening, gravitationalConstant);
     }
+
+    [Fact]
+    public void SoaSoftenedMatchesTheDirectSumUpToRounding()
+    {
+        var random = new Random(31);
+        for (int run = 0; run < 400; run++)
+        {
+            int n = random.Next(0, 70);
+            var (x, y, z) = (Values(random, n), Values(random, n), Values(random, n));
+            var masses = Values(random, n).Select(Math.Abs).ToArray();
+            var at = (X: 3.0, Y: -7.0, Z: 11.0);
+
+            double planar = Enumerable.Range(0, n)
+                .Sum(j => GravitationalPotential.Softened(masses[j], Square(x[j] - at.X) + Square(y[j] - at.Y), 0.3, 2.0));
+            double spatial = Enumerable.Range(0, n)
+                .Sum(j => GravitationalPotential.Softened(masses[j], Square(x[j] - at.X) + Square(y[j] - at.Y) + Square(z[j] - at.Z), 0.3, 2.0));
+
+            Assert.InRange(GravitationalPotential.Soa.Softened<double>((at.X, at.Y), x, y, masses, 0.3, 2.0) - planar, planar * 1e-12, -planar * 1e-12);
+            Assert.InRange(GravitationalPotential.Soa.Softened<double>(at, x, y, z, masses, 0.3, 2.0) - spatial, spatial * 1e-12, -spatial * 1e-12);
+        }
+    }
+
+    [Fact]
+    public void SoaSoftenedRunsForNumberTypesWithoutVectorsAndRejectsSpansOfDifferentLengths()
+    {
+        Half[] x = [(Half)2];
+        Half[] y = [(Half)0];
+
+        Assert.Equal((Half)(-4), GravitationalPotential.Soa.Softened<Half>(default, x, y, [(Half)8], Half.Zero, Half.One));
+        Assert.Throws<ArgumentException>(() => GravitationalPotential.Soa.Softened<Half>(default, x, y, [], Half.Zero, Half.One));
+    }
+
+    private static double Square(double value) => value * value;
 }

@@ -5,7 +5,7 @@ namespace SPhysics;
 
 /// <summary>Gravitational potential</summary>
 /// <remarks><a href="https://en.wikipedia.org/wiki/Gravitational_potential">wikipedia</a></remarks>
-public static class GravitationalPotential
+public static partial class GravitationalPotential
 {
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static N Eval<N>(N mass, N distance, N gravitationalConstant)

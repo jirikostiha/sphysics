@@ -140,6 +140,7 @@ const double g = 9.81, dt = 0.001;
 
 `NBodyGravity.Soa` and `NBodyIrradiance.Soa` also compute a **range of targets** only, so a caller can split the bodies
 across threads; the library starts none. Gravity then evaluates every pair twice, once for each of its bodies.
+`GravitationalPotential.Soa.Softened` sums the potential of all bodies at a point.
 
 The overloads with a gravitational constant per body take an optional **cutoff**: a pair farther apart is skipped, which limits the reach of gravity in a
 simulation. It is a numerical tool like the softening, not a law of physics, and the one exception to the rule that

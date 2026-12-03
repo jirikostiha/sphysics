@@ -44,7 +44,7 @@ giving call sites like `GravitationalForce.Outside(m1, m2, r)` or
 | Base quantities | `Length`, `Mass`, `Time`, `ElectricCurrent`, `Temperature`, `AmountOfSubstance`, `LuminousIntensity` |
 | Mechanics | `Velocity`, `Acceleration`, `Jerk`, `Momentum`, `AngularMomentum`, `AngularVelocity`, `AngularAcceleration`, `Torque`, `Impulse`, `Force`, `FrictionForce`, `DragForce`, `MomentOfInertia`, `InertiaTensor`, `Precession`, `RadiusOfGyration`, `CenterOfMass`, `CenterOfGravity`, `ReducedMass`, `VelocityVerlet`, `ElasticCollision`, `InelasticCollision`, `Restitution`, `Bounce` |
 | Bodies | members of the SMath shapes: `Circle.Region`, `Ellipse.Region`, `Rectangle.Region`, `Square.Region`, `Triangle.Region`, `Sphere.Region`, `SphericalShell.Region`, `Ellipsoid.Region`, `Cuboid.Region`, `Cube.Region`, `Cylinder.Region`, `Cone.Region`, `Torus.Region` |
-| Energy & Power | `Energy`, `Work`, `KineticEnergy`, `PotentialEnergy`, `GravitationalEnergy`, `Power`, `ThermalRadiation`, `Heat` |
+| Energy & Power | `Energy`, `Work`, `KineticEnergy`, `PotentialEnergy`, `GravitationalEnergy`, `Power`, `ThermalRadiation`, `NBodyIrradiance`, `Heat` |
 | Gravitation | `GravitationalConstant`, `Gravity`, `GravitationalForce`, `GravitationalIntensity`, `GravitationalPotential`, `NBodyGravity` |
 | Celestial mechanics | `Barycenter`, `EscapeVelocity`, `MeanAnomaly`, `MeanMotion`, `OrbitalEccentricity`, `OrbitalPeriod`, `SemiMajorAxis`, `TrueAnomaly`, `OrbitalVelocity`, `HillSphere`, `RocheLimit`, `EccentricAnomaly`, `OrbitalStateVectors`, `MeanLongitude`, `OrbitalElements`, `SpecificOrbitalEnergy`, `SpecificAngularMomentum`, `Apsis` |
 | Fluids | `BuoyantForce`, `ReynoldsNumber`, `Pressure.Hydrostatic`, `Velocity.Terminal` |
@@ -137,6 +137,9 @@ const double g = 9.81, dt = 0.001;
   The overloads over tuples copy the components into pooled spans first; `NBodyGravity.Soa` takes them in separate
   spans (structure of arrays) and skips the copies.
 - **Scalar**, `NBodyGravity.Scalar`: pair by pair on the tuples, no copies.
+
+`NBodyGravity.Soa` and `NBodyIrradiance.Soa` also compute a **range of targets** only, so a caller can split the bodies
+across threads; the library starts none. Gravity then evaluates every pair twice, once for each of its bodies.
 
 The overloads with a gravitational constant per body take an optional **cutoff**: a pair farther apart is skipped, which limits the reach of gravity in a
 simulation. It is a numerical tool like the softening, not a law of physics, and the one exception to the rule that

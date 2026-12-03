@@ -260,6 +260,55 @@ public class NBodyGravityKernelTests
         Assert.Throws<ArgumentOutOfRangeException>(() => NBodyGravity.ComputeAccelerations<double>([(0.0, 0.0, 0.0), (1.0, 1.0, 1.0)], two, two, 0.0, cutoff, new (double X, double Y, double Z)[2]));
     }
 
+    [Fact]
+    public void RangesOfTargetsMatchTheDirectSumUpToRounding()
+    {
+        var random = new Random(31);
+        for (int run = 0; run < Runs; run++)
+        {
+            int n = random.Next(0, 70);
+            var split = random.Next(0, n + 1);
+            var (x, y, z) = (Values(random, n), Values(random, n), Values(random, n));
+            var masses = Values(random, n).Select(Math.Abs).ToArray();
+            var constants = Values(random, n).Select(v => Math.Abs(v) / 50).ToArray();
+            var zeros = new double[n];
+            var (ax, ay, az) = (new double[n], new double[n], new double[n]);
+
+            NBodyGravity.Soa.ComputeAccelerations<double>(x, y, masses, constants, 0.3, ..split, ax, ay);
+            NBodyGravity.Soa.ComputeAccelerations<double>(x, y, masses, constants, 0.3, split.., ax, ay);
+            AssertClose(DirectSum(x, y, zeros, masses, constants, 0.3), ax, ay, zeros);
+
+            NBodyGravity.Soa.ComputeAccelerations<double>(x, y, z, masses, constants, 0.3, ..split, ax, ay, az);
+            NBodyGravity.Soa.ComputeAccelerations<double>(x, y, z, masses, constants, 0.3, split.., ax, ay, az);
+            AssertClose(DirectSum(x, y, z, masses, constants, 0.3), ax, ay, az);
+        }
+    }
+
+    // without a softening the pull of a body on itself would be 0 / 0
+    [Fact]
+    public void RangeOfTargetsWritesThemOnlyAndSkipsTheBodyItself()
+    {
+        double[] ax = [-1, -1];
+        double[] ay = [-1, -1];
+
+        NBodyGravity.Soa.ComputeAccelerations<double>([0.0, 2.0], [0.0, 0.0], [1.0, 4.0], [1.0, 1.0], 0.0, 1..2, ax, ay);
+
+        // G * m / r^2 with r = 2, pointing at the other body
+        Assert.Equal([-1.0, -0.25], ax);
+        Assert.Equal([-1.0, 0.0], ay);
+    }
+
+    [Fact]
+    public void RangeOfTargetsRejectsSpansOfDifferentLengthsAndTargetsOutsideTheBodies()
+    {
+        double[] two = [0, 1];
+        double[] three = [0, 1, 2];
+
+        Assert.Throws<ArgumentException>(() => NBodyGravity.Soa.ComputeAccelerations<double>(two, two, two, three, 0.0, .., new double[2], new double[2]));
+        Assert.Throws<ArgumentException>(() => NBodyGravity.Soa.ComputeAccelerations<double>(two, two, three, two, two, 0.0, .., new double[2], new double[2], new double[2]));
+        Assert.Throws<ArgumentOutOfRangeException>(() => NBodyGravity.Soa.ComputeAccelerations<double>(two, two, two, two, 0.0, ..3, new double[2], new double[2]));
+    }
+
     // every pull summed directly, in a different order than the pair kernel, from the bodies within the cutoff
     private static (double X, double Y, double Z)[] DirectSum(
         double[] x, double[] y, double[] z, double[] masses, double[] constants, double softening, double cutoff = double.PositiveInfinity)
@@ -302,6 +351,6 @@ public class NBodyGravityKernelTests
     private static (double X, double Y, double Z)[] Spatial(double[] x, double[] y, double[] z)
         => Enumerable.Range(0, x.Length).Select(i => (x[i], y[i], z[i])).ToArray();
 
-    private static double[] Values(Random random, int n)
+    internal static double[] Values(Random random, int n)
         => Enumerable.Range(0, n).Select(_ => (random.NextDouble() * 200) - 100).ToArray();
 }

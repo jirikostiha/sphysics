@@ -141,6 +141,58 @@ public static partial class NBodyGravity
             Span<N> accelerationsX, Span<N> accelerationsY, Span<N> accelerationsZ)
             where N : IRootFunctions<N>
             => Kernel(x, y, z, masses, default, gravitationalConstant, softening, Cutoff<N>.None, accelerationsX, accelerationsY, accelerationsZ, perBody: false, spatial: true);
+
+        /// <summary>
+        /// Computes gravitational accelerations of the bodies in <paramref name="targets"/> in 2D, pulled by all bodies, a gravitational
+        /// constant per body.
+        /// </summary>
+        /// <remarks>
+        /// Writes the targets only, so a caller can run separate ranges on separate threads; the result does not depend on how
+        /// the bodies are split into ranges. A pair of two targets is evaluated once for each of them, so all bodies as targets
+        /// cost more than the other overloads. The pulls are summed in another order than there, so the rounding differs.
+        /// </remarks>
+        /// <typeparam name="N"> Number type. </typeparam>
+        /// <param name="x"> X components of the positions. </param>
+        /// <param name="y"> Y components of the positions. </param>
+        /// <param name="masses"> Body masses. </param>
+        /// <param name="gravitationalConstants"> Per-body gravitational constant. </param>
+        /// <param name="softening"> Softening length; the effective squared distance is r^2 + softening^2. </param>
+        /// <param name="targets"> Bodies whose accelerations are computed. </param>
+        /// <param name="accelerationsX"> Output buffer of the x components, of every body. </param>
+        /// <param name="accelerationsY"> Output buffer of the y components, of every body. </param>
+        /// <exception cref="ArgumentException"> A span differs in length from <paramref name="x"/>. </exception>
+        /// <exception cref="ArgumentOutOfRangeException"> <paramref name="targets"/> reaches outside the bodies. </exception>
+        public static void ComputeAccelerations<N>(
+            ReadOnlySpan<N> x, ReadOnlySpan<N> y,
+            ReadOnlySpan<N> masses, ReadOnlySpan<N> gravitationalConstants, N softening, Range targets,
+            Span<N> accelerationsX, Span<N> accelerationsY)
+            where N : IRootFunctions<N>
+            => TargetKernel(x, y, default, masses, gravitationalConstants, softening, targets, accelerationsX, accelerationsY, default, spatial: false);
+
+        /// <summary>
+        /// Computes gravitational accelerations of the bodies in <paramref name="targets"/> in 3D, pulled by all bodies, a gravitational
+        /// constant per body.
+        /// </summary>
+        /// <remarks> As the 2D overload over a range of targets. </remarks>
+        /// <typeparam name="N"> Number type. </typeparam>
+        /// <param name="x"> X components of the positions. </param>
+        /// <param name="y"> Y components of the positions. </param>
+        /// <param name="z"> Z components of the positions. </param>
+        /// <param name="masses"> Body masses. </param>
+        /// <param name="gravitationalConstants"> Per-body gravitational constant. </param>
+        /// <param name="softening"> Softening length; the effective squared distance is r^2 + softening^2. </param>
+        /// <param name="targets"> Bodies whose accelerations are computed. </param>
+        /// <param name="accelerationsX"> Output buffer of the x components, of every body. </param>
+        /// <param name="accelerationsY"> Output buffer of the y components, of every body. </param>
+        /// <param name="accelerationsZ"> Output buffer of the z components, of every body. </param>
+        /// <exception cref="ArgumentException"> A span differs in length from <paramref name="x"/>. </exception>
+        /// <exception cref="ArgumentOutOfRangeException"> <paramref name="targets"/> reaches outside the bodies. </exception>
+        public static void ComputeAccelerations<N>(
+            ReadOnlySpan<N> x, ReadOnlySpan<N> y, ReadOnlySpan<N> z,
+            ReadOnlySpan<N> masses, ReadOnlySpan<N> gravitationalConstants, N softening, Range targets,
+            Span<N> accelerationsX, Span<N> accelerationsY, Span<N> accelerationsZ)
+            where N : IRootFunctions<N>
+            => TargetKernel(x, y, z, masses, gravitationalConstants, softening, targets, accelerationsX, accelerationsY, accelerationsZ, spatial: true);
     }
 
     // z and az are read only when spatial, the gravitational constants only when perBody
@@ -293,5 +345,109 @@ public static partial class NBodyGravity
         }
 
         return (j, Vector.Sum(sx), Vector.Sum(sy), Vector.Sum(sz));
+    }
+
+    // z and az are read only when spatial
+    private static void TargetKernel<N>(
+        ReadOnlySpan<N> x, ReadOnlySpan<N> y, ReadOnlySpan<N> z,
+        ReadOnlySpan<N> masses, ReadOnlySpan<N> gravitationalConstants, N softening, Range targets,
+        Span<N> ax, Span<N> ay, Span<N> az,
+        bool spatial)
+        where N : IRootFunctions<N>
+    {
+        SystemSpans.RequireLengths(x.Length, y.Length, masses.Length, gravitationalConstants.Length);
+        SystemSpans.RequireLengths(x.Length, ax.Length, ay.Length);
+        if (spatial)
+            SystemSpans.RequireLengths(x.Length, z.Length, az.Length);
+
+        int n = x.Length;
+        var (first, count) = targets.GetOffsetAndLength(n);
+        N soft2 = softening * softening;
+
+        for (int i = first; i < first + count; i++)
+        {
+            var position = (X: x[i], Y: y[i], Z: spatial ? z[i] : N.Zero);
+            // in two runs around body i, which does not pull on itself even without a softening
+            var before = Pulls(0, i, position, x, y, z, masses, soft2, spatial);
+            var after = Pulls(i + 1, n, position, x, y, z, masses, soft2, spatial);
+
+            N g = gravitationalConstants[i];
+            ax[i] = g * (before.X + after.X);
+            ay[i] = g * (before.Y + after.Y);
+            if (spatial)
+                az[i] = g * (before.Z + after.Z);
+        }
+    }
+
+    // sum of m * r / |r|^3 over the bodies from (inclusive) to (exclusive), as seen from the position
+    private static (N X, N Y, N Z) Pulls<N>(
+        int from, int to, (N X, N Y, N Z) position,
+        ReadOnlySpan<N> x, ReadOnlySpan<N> y, ReadOnlySpan<N> z,
+        ReadOnlySpan<N> masses, N soft2, bool spatial)
+        where N : IRootFunctions<N>
+    {
+        int j = from;
+        var (sumX, sumY, sumZ) = (N.Zero, N.Zero, N.Zero);
+
+        if (Vector.IsHardwareAccelerated && Vector<N>.IsSupported && to - j >= Vector<N>.Count)
+        {
+            int width = Vector<N>.Count;
+            ref N x0 = ref MemoryMarshal.GetReference(x);
+            ref N y0 = ref MemoryMarshal.GetReference(y);
+            ref N z0 = ref MemoryMarshal.GetReference(z);
+            ref N m0 = ref MemoryMarshal.GetReference(masses);
+            var xi = new Vector<N>(position.X);
+            var yi = new Vector<N>(position.Y);
+            var zi = new Vector<N>(position.Z);
+            var vSoft2 = new Vector<N>(soft2);
+            var sx = Vector<N>.Zero;
+            var sy = Vector<N>.Zero;
+            var sz = Vector<N>.Zero;
+
+            // separate loops, as in the pair kernel
+            if (spatial)
+            {
+                for (; j + width <= to; j += width)
+                {
+                    nuint at = (nuint)j;
+                    var rx = Vector.LoadUnsafe(ref x0, at) - xi;
+                    var ry = Vector.LoadUnsafe(ref y0, at) - yi;
+                    var rz = Vector.LoadUnsafe(ref z0, at) - zi;
+                    var invR = Vector<N>.One / Vector.SquareRoot(rx * rx + ry * ry + rz * rz + vSoft2);
+                    var k = Vector.LoadUnsafe(ref m0, at) * (invR * invR * invR);
+                    sx += rx * k;
+                    sy += ry * k;
+                    sz += rz * k;
+                }
+            }
+            else
+            {
+                for (; j + width <= to; j += width)
+                {
+                    nuint at = (nuint)j;
+                    var rx = Vector.LoadUnsafe(ref x0, at) - xi;
+                    var ry = Vector.LoadUnsafe(ref y0, at) - yi;
+                    var invR = Vector<N>.One / Vector.SquareRoot(rx * rx + ry * ry + vSoft2);
+                    var k = Vector.LoadUnsafe(ref m0, at) * (invR * invR * invR);
+                    sx += rx * k;
+                    sy += ry * k;
+                }
+            }
+
+            (sumX, sumY, sumZ) = (Vector.Sum(sx), Vector.Sum(sy), Vector.Sum(sz));
+        }
+
+        for (; j < to; j++)
+        {
+            N rx = x[j] - position.X;
+            N ry = y[j] - position.Y;
+            N rz = spatial ? z[j] - position.Z : N.Zero;
+            N k = masses[j] * InverseCube(rx * rx + ry * ry + rz * rz + soft2);
+            sumX += rx * k;
+            sumY += ry * k;
+            sumZ += rz * k;
+        }
+
+        return (sumX, sumY, sumZ);
     }
 }

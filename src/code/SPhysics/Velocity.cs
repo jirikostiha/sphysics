@@ -17,6 +17,23 @@ public static class Velocity
         =>
         acceleration * time;
 
+    /// <summary>
+    /// Speed reached at a constant acceleration over a distance, <c>sqrt(v0^2 + 2 * a * s)</c>, without the time;
+    /// the inverse of <see cref="Distance.FromAcceleration{N}"/>.
+    /// </summary>
+    /// <remarks>
+    /// <a href="https://en.wikipedia.org/wiki/Equations_of_motion">wikipedia</a>.
+    /// A deceleration that stops the body before the distance has no real speed and gives NaN.
+    /// </remarks>
+    /// <param name="initialVelocity"> Velocity at the start of the distance. </param>
+    /// <param name="acceleration"> Constant acceleration along the motion. </param>
+    /// <param name="distance"> Distance travelled. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N FromDistance<N>(N initialVelocity, N acceleration, N distance)
+        where N : IRootFunctions<N>
+        =>
+        N.Sqrt((initialVelocity * initialVelocity) + (N.CreateChecked(2) * acceleration * distance));
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static N FromAngularVelocity<N>(N angularVelocity, N radius)
         where N : IMultiplyOperators<N, N, N>

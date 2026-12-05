@@ -58,6 +58,25 @@ public class BasicFormulaTests
     }
 
     [Fact]
+    public void UniformlyAcceleratedMotion()
+    {
+        Assert.Equal(32.0, Distance.FromAcceleration(initialVelocity: 3.0, acceleration: 2.5, time: 4.0), 10);
+        Assert.Equal(Distance.FromVelocity(3.0, 4.0), Distance.FromAcceleration(3.0, 0.0, 4.0), 10);
+
+        // The speed reached over the distance equals the one reached over the time
+        const double v0 = 3.0, a = 2.5, t = 4.0;
+        var distance = Distance.FromAcceleration(v0, a, t);
+        Assert.Equal(v0 + Velocity.FromAcceleration(a, t), Velocity.FromDistance(v0, a, distance), 10);
+    }
+
+    [Fact]
+    public void FromDistanceGivesNaNWhenTheBodyStopsBefore()
+    {
+        Assert.Equal(0.0, Velocity.FromDistance(initialVelocity: 4.0, acceleration: -2.0, distance: 4.0), 10);
+        Assert.True(double.IsNaN(Velocity.FromDistance(initialVelocity: 4.0, acceleration: -2.0, distance: 5.0)));
+    }
+
+    [Fact]
     public void RetainedUnderLinearDragDecaysExponentially()
     {
         // b / m = 0.5 per second: after 2 s the body keeps e^-1 of its velocity

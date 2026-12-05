@@ -18,4 +18,15 @@ public static class Distance
         where N : IMultiplyOperators<N, N, N>
         =>
         velocity * time;
+
+    /// <summary> Distance travelled at a constant acceleration over a time span, <c>v0 * t + a * t^2 / 2</c>. </summary>
+    /// <remarks><a href="https://en.wikipedia.org/wiki/Equations_of_motion">wikipedia</a></remarks>
+    /// <param name="initialVelocity"> Velocity at the start of the time span. </param>
+    /// <param name="acceleration"> Constant acceleration. </param>
+    /// <param name="time"> Time span. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N FromAcceleration<N>(N initialVelocity, N acceleration, N time)
+        where N : INumberBase<N>
+        =>
+        (initialVelocity * time) + (acceleration * time * time / N.CreateChecked(2));
 }

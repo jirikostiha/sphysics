@@ -28,4 +28,16 @@ public class OrbitalPeriodTests
         Assert.Equal(8.0, far / near, 12);
         Assert.Equal(2.0 * Math.PI, near, 12);
     }
+
+    [Fact]
+    public void MarsComesToOppositionAboutEveryTwoYears()
+    {
+        // sidereal periods in days; the synodic period of Mars is 779.9 days
+        Assert.Equal(779.9, OrbitalPeriod.Synodic(365.256, 686.980), 1);
+        Assert.Equal(OrbitalPeriod.Synodic(365.256, 686.980), OrbitalPeriod.Synodic(686.980, 365.256), 9);
+    }
+
+    [Fact]
+    public void SynodicPeriodOfEqualPeriodsIsInfinite()
+        => Assert.Equal(double.PositiveInfinity, OrbitalPeriod.Synodic(2.0, 2.0));
 }

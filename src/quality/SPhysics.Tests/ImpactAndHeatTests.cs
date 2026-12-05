@@ -58,6 +58,21 @@ public class ImpactAndHeatTests
     }
 
     [Fact]
+    public void MergingWithAnImmovableBodyKeepsItsVelocity()
+    {
+        var planar = InelasticCollision.MergedVelocity((4.0, 1.0), 2.0, (0.5, -0.5), double.PositiveInfinity);
+        var spatial = InelasticCollision.MergedVelocity((0.5, -0.5, 2.0), double.PositiveInfinity, (4.0, 1.0, 3.0), 2.0);
+
+        Assert.Equal((0.5, -0.5), planar);
+        Assert.Equal((0.5, -0.5, 2.0), spatial);
+        Assert.Equal(0.0, InelasticCollision.EnergyLoss((4.0, 1.0), 2.0, (4.0, 1.0), double.PositiveInfinity), Precision);
+    }
+
+    [Fact]
+    public void MergingTwoMasslessBodiesIsUndefined()
+        => Assert.True(double.IsNaN(InelasticCollision.MergedVelocity((4.0, 1.0), 0.0, (0.5, -0.5), 0.0).X));
+
+    [Fact]
     public void MergingTurnsTheRelativeMotionIntoHeat()
     {
         (double X, double Y, double Z) velocity1 = (4.0, 0.0, 1.0), velocity2 = (0.0, 2.0, 1.0);

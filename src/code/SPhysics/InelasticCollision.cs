@@ -14,18 +14,34 @@ namespace SPhysics;
 public static class InelasticCollision
 {
     /// <summary> Velocity of the merged body in a plane, the velocity of the center of mass of the two. </summary>
+    /// <remarks>
+    /// A body of infinite mass is immovable and the merged body keeps its velocity. Both massless or both infinite
+    /// leave the result undefined, NaN for a floating point type.
+    /// </remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static (N X, N Y) MergedVelocity<N>((N X, N Y) velocity1, N mass1, (N X, N Y) velocity2, N mass2)
         where N : INumberBase<N>
-        =>
-        CenterOfMass.FromPositions(velocity1, mass1, velocity2, mass2);
+    {
+        // the share of the other body is the weight of each velocity, m1 / (m1 + m2) for the first
+        var (share1, share2) = ReducedMass.Shares(mass1, mass2);
+        return ((velocity1.X * share2) + (velocity2.X * share1), (velocity1.Y * share2) + (velocity2.Y * share1));
+    }
 
     /// <summary> Velocity of the merged body in space, the velocity of the center of mass of the two. </summary>
+    /// <remarks>
+    /// A body of infinite mass is immovable and the merged body keeps its velocity. Both massless or both infinite
+    /// leave the result undefined, NaN for a floating point type.
+    /// </remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static (N X, N Y, N Z) MergedVelocity<N>((N X, N Y, N Z) velocity1, N mass1, (N X, N Y, N Z) velocity2, N mass2)
         where N : INumberBase<N>
-        =>
-        CenterOfMass.FromPositions(velocity1, mass1, velocity2, mass2);
+    {
+        var (share1, share2) = ReducedMass.Shares(mass1, mass2);
+        return (
+            (velocity1.X * share2) + (velocity2.X * share1),
+            (velocity1.Y * share2) + (velocity2.Y * share1),
+            (velocity1.Z * share2) + (velocity2.Z * share1));
+    }
 
     /// <summary>
     /// Kinetic energy the merging turns into heat in a plane, <c>mu * |v1 - v2|^2 / 2</c>: all of the energy of the

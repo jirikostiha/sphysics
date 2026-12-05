@@ -189,6 +189,26 @@ public class ImpactAndHeatTests
     }
 
     [Fact]
+    public void MeltingIceTakesAsMuchHeatAsWarmingWaterByEightyKelvin()
+    {
+        // latent heat of fusion of ice 334 kJ/kg, specific heat of water 4.18 kJ/(kg K)
+        double melting = Heat.Latent(2.0, 334_000.0);
+
+        Assert.Equal(668_000.0, melting, Precision);
+        Assert.Equal(79.9, Heat.TemperatureChange(melting, 2.0, 4_180.0), 1);
+    }
+
+    [Fact]
+    public void MoleOfIdealGasAtStandardConditionsFillsTwentyTwoLitres()
+    {
+        // 1 mol at 273.15 K in 22.414 litres is at about one atmosphere
+        double pressure = Pressure.IdealGas(1.0, 273.15, 0.022414, AvogadroConstant.Value, BoltzmannConstant.Value);
+
+        Assert.Equal(101_325.0, pressure, 0);
+        Assert.Equal(2.0 * pressure, Pressure.IdealGas(1.0, 2.0 * 273.15, 0.022414, AvogadroConstant.Value, BoltzmannConstant.Value), Precision);
+    }
+
+    [Fact]
     public void VolumeIsTheInverseOfTheMass()
     {
         Assert.Equal(0.5, Volume.FromMass(Mass.FromVolume(0.5, 3000.0), 3000.0), Precision);

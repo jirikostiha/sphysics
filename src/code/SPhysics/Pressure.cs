@@ -45,4 +45,20 @@ public static class Pressure
         where N : INumberBase<N>
         =>
         fluidDensity * flowVelocity * flowVelocity / N.CreateChecked(2);
+
+    /// <summary> Pressure of an ideal gas, <c>p = n * N_A * k * T / V</c>. </summary>
+    /// <remarks>
+    /// <a href="https://en.wikipedia.org/wiki/Ideal_gas_law">wikipedia</a>.
+    /// The product of the Avogadro and the Boltzmann constant is the molar gas constant <c>R</c>, 8.314 J mol^-1 K^-1.
+    /// </remarks>
+    /// <param name="amountOfSubstance"> Amount of the gas. </param>
+    /// <param name="temperature"> Absolute temperature of the gas. </param>
+    /// <param name="volume"> Volume the gas fills. </param>
+    /// <param name="avogadroConstant"> Avogadro constant, <see cref="AvogadroConstant.Value"/> in real world. </param>
+    /// <param name="boltzmannConstant"> Boltzmann constant, <see cref="BoltzmannConstant.Value"/> in real world. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N IdealGas<N>(N amountOfSubstance, N temperature, N volume, N avogadroConstant, N boltzmannConstant)
+        where N : IMultiplyOperators<N, N, N>, IDivisionOperators<N, N, N>
+        =>
+        amountOfSubstance * avogadroConstant * boltzmannConstant * temperature / volume;
 }

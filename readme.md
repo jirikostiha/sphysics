@@ -48,7 +48,7 @@ giving call sites like `GravitationalForce.Outside(m1, m2, r)` or
 | Gravitation | `GravitationalConstant`, `Gravity`, `GravitationalForce`, `GravitationalIntensity`, `GravitationalPotential`, `NBodyGravity` |
 | Celestial mechanics | `Barycenter`, `EscapeVelocity`, `MeanAnomaly`, `MeanMotion`, `OrbitalEccentricity`, `OrbitalPeriod`, `SemiMajorAxis`, `TrueAnomaly`, `OrbitalVelocity`, `HillSphere`, `SphereOfInfluence`, `RocheLimit`, `EccentricAnomaly`, `OrbitalStateVectors`, `MeanLongitude`, `OrbitalElements`, `SpecificOrbitalEnergy`, `SpecificAngularMomentum`, `Apsis` |
 | Fluids | `BuoyantForce`, `ReynoldsNumber`, `Pressure.Hydrostatic`, `Pressure.Dynamic`, `Velocity.Terminal`, `Velocity.Torricelli` |
-| Constants | `SpeedOfLight`, `BoltzmannConstant`, `PlanckConstant`, `AvogadroConstant` |
+| Constants | `SpeedOfLight`, `BoltzmannConstant`, `PlanckConstant`, `AvogadroConstant`, `WienConstant` |
 | Other | `Density`, `Volume`, `Distance`, `PlaneAngle`, `SolidAngle`, `Frequency`, `Pressure`, `AbsorbedDose` |
 
 ## Setup

@@ -30,4 +30,14 @@ public static class Heat
         where N : IMultiplyOperators<N, N, N>, IDivisionOperators<N, N, N>
         =>
         heat / (mass * specificHeatCapacity);
+
+    /// <summary> Heat a body takes in or gives off as it changes its phase at a constant temperature, <c>Q = m * L</c>. </summary>
+    /// <remarks><a href="https://en.wikipedia.org/wiki/Latent_heat">wikipedia</a></remarks>
+    /// <param name="mass"> Mass of the body that changes its phase. </param>
+    /// <param name="specificLatentHeat"> Specific latent heat of the phase change, of fusion or of vaporisation. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N Latent<N>(N mass, N specificLatentHeat)
+        where N : IMultiplyOperators<N, N, N>
+        =>
+        mass * specificLatentHeat;
 }

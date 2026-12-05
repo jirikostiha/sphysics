@@ -54,9 +54,12 @@ public static class MomentOfInertia
         =>
         mass * (distanceRadius * distanceRadius);
 
-    /// <summary> Two point masses at a distance from the axis of rotation.. </summary>
+    /// <summary>
+    /// Two point masses a distance apart, about the axis through their center of mass perpendicular to the line
+    /// between them, <c>mu * d^2</c>.
+    /// </summary>
     public static N TwoPoints<N>(N mass1, N mass2, N distance)
-        where N : IMultiplyOperators<N, N, N>, IDivisionOperators<N, N, N>, IAdditionOperators<N, N, N>
+        where N : INumberBase<N>
         =>
         ReducedMass.Eval(mass1, mass2) * (distance * distance);
 

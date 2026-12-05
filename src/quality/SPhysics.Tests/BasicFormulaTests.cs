@@ -121,6 +121,18 @@ public class BasicFormulaTests
         Assert.Equal(1.0, ReducedMass.Eval(mass1: 1.0, mass2: 1e15), 10);
     }
 
+    [Theory]
+    [InlineData(0.0, 3.0, 0.0)]                                          // a massless body has no relative inertia
+    [InlineData(3.0, 0.0, 0.0)]
+    [InlineData(0.0, 0.0, 0.0)]                                          // never more than the lighter mass
+    [InlineData(double.PositiveInfinity, 3.0, 3.0)]                      // an immovable body leaves the other mass
+    [InlineData(3.0, double.PositiveInfinity, 3.0)]
+    [InlineData(double.PositiveInfinity, double.PositiveInfinity, double.PositiveInfinity)]
+    public void ReducedMassTakesTheLimitsOfZeroAndInfiniteMass(double mass1, double mass2, double expected)
+    {
+        Assert.Equal(expected, ReducedMass.Eval(mass1, mass2));
+    }
+
     [Fact]
     public void MomentumAndImpulseFormulas()
     {

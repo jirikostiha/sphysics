@@ -41,6 +41,25 @@ public class FluidTests
     }
 
     [Fact]
+    public void StokesDragAtTerminalVelocityBalancesWeight()
+    {
+        // A small ball sinking in glycerine: drag balances the weight less the buoyancy at v = 2/9 * (rho_b - rho_f) * g * r^2 / eta
+        const double viscosity = 1.41, radius = 1e-3, ballDensity = 7_870.0, fluidDensity = 1_260.0;
+        var volume = 4.0 / 3.0 * Math.PI * radius * radius * radius;
+        var terminal = 2.0 / 9.0 * (ballDensity - fluidDensity) * G * radius * radius / viscosity;
+
+        Assert.Equal((ballDensity - fluidDensity) * volume * G, DragForce.Stokes(viscosity, radius, terminal), 12);
+        Assert.True(ReynoldsNumber.Eval(fluidDensity, terminal, 2 * radius, viscosity) < 1.0);
+    }
+
+    [Fact]
+    public void StokesDragIsLinearInVelocity()
+    {
+        Assert.Equal(2 * DragForce.Stokes(1e-3, 0.01, 0.5), DragForce.Stokes(1e-3, 0.01, 1.0), 15);
+        Assert.Equal(6 * Math.PI, DragForce.Stokes(1.0, 1.0, 1.0), 12);
+    }
+
+    [Fact]
     public void ReynoldsNumberOfWaterInPipe()
     {
         // Water at 20 °C, 1 m/s in a pipe of 0.1 m diameter

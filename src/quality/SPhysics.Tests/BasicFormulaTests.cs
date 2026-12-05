@@ -41,6 +41,14 @@ public class BasicFormulaTests
     }
 
     [Fact]
+    public void FrictionForcesScaleTheNormalForce()
+    {
+        Assert.Equal(6.0, FrictionForce.Static(normalForce: 10.0, staticFrictionCoef: 0.6), 10);
+        Assert.Equal(4.0, FrictionForce.Kinetic(normalForce: 10.0, kineticFrictionCoef: 0.4), 10);
+        Assert.Equal(0.1, FrictionForce.Rolling(normalForce: 10.0, rollingFrictionCoef: 0.01), 10);
+    }
+
+    [Fact]
     public void VelocityAndDistanceFormulas()
     {
         Assert.Equal(2.5, Velocity.Eval(distance: 10.0, time: 4.0), 10);

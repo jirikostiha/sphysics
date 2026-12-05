@@ -18,4 +18,12 @@ public static class FrictionForce
         where N : IMultiplyOperators<N, N, N>
         =>
         normalForce * kineticFrictionCoef;
+
+    /// <summary> Rolling resistance of a wheel or a ball rolling on a surface, <c>Crr * N</c>. </summary>
+    /// <remarks><a href="https://en.wikipedia.org/wiki/Rolling_resistance">wikipedia</a></remarks>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N Rolling<N>(N normalForce, N rollingFrictionCoef)
+        where N : IMultiplyOperators<N, N, N>
+        =>
+        normalForce * rollingFrictionCoef;
 }

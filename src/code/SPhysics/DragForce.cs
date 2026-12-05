@@ -13,4 +13,20 @@ public static class DragForce
         where N : INumberBase<N>
         =>
         (N.One / N.CreateTruncating(2)) * fluidDensity * (flowVelocity * flowVelocity) * area * dragCoef;
+
+    /// <summary>
+    /// Stokes' drag on a ball moving slowly through a viscous fluid, <c>6 * pi * eta * r * v</c>: a linear drag
+    /// with the coefficient <c>6 * pi * eta * r</c> of <see cref="Velocity.RetainedUnderLinearDrag{N}"/>.
+    /// </summary>
+    /// <remarks>
+    /// <a href="https://en.wikipedia.org/wiki/Stokes%27_law">wikipedia</a>.
+    /// Holds for a Reynolds number well below 1, see <see cref="ReynoldsNumber.Eval{N}"/>.
+    /// </remarks>
+    /// <param name="dynamicViscosity"> Dynamic viscosity of the fluid. </param>
+    /// <param name="radius"> Radius of the ball. </param>
+    /// <param name="flowVelocity"> Velocity of the ball relative to the fluid. </param>
+    public static N Stokes<N>(N dynamicViscosity, N radius, N flowVelocity)
+        where N : IFloatingPointConstants<N>
+        =>
+        N.CreateTruncating(6) * N.Pi * dynamicViscosity * radius * flowVelocity;
 }

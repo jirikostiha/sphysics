@@ -4,7 +4,7 @@ namespace SPhysics;
 /// <remarks><a href="https://physics.nist.gov/cgi-bin/cuu/Value?bg">CODATA 2018, NIST</a></remarks>
 public static class GravitationalConstant
 {
-    public const string Name = "Gravitational constant";
+    public const string Name = "gravitational constant";
     public const string DefaultSymbol = "G";
     public const string Dimension = Length.Dimension + "+3 " + Mass.Dimension + "-1 " + Time.Dimension + "-2";
 

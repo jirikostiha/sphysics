@@ -7,7 +7,7 @@ namespace SPhysics;
 /// <remarks><a href="https://en.wikipedia.org/wiki/Density">wikipedia</a></remarks>
 public static class Volume
 {
-    public const string Name = "Volume";
+    public const string Name = "volume";
     public const string DefaultSymbol = "V";
     public const string Dimension = Length.Dimension + "+3";
 

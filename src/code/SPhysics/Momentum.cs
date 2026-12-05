@@ -7,7 +7,7 @@ namespace SPhysics;
 /// <remarks><a href="https://en.wikipedia.org/wiki/Momentum">wikipedia</a></remarks>
 public static class Momentum
 {
-    public const string Name = "Momentum";
+    public const string Name = "momentum";
     public const string DefaultSymbol = "p";
     public const string Dimension = Mass.Dimension + " " + Length.Dimension + " " + Time.Dimension + "-1";
 

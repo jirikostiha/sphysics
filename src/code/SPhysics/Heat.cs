@@ -7,7 +7,7 @@ namespace SPhysics;
 /// <remarks><a href="https://en.wikipedia.org/wiki/Specific_heat_capacity">wikipedia</a></remarks>
 public static class Heat
 {
-    public const string Name = "Heat";
+    public const string Name = "heat";
     public const string DefaultSymbol = "Q";
     public const string Dimension = Energy.Dimension;
 

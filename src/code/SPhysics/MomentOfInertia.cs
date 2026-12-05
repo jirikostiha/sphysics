@@ -15,7 +15,7 @@ namespace SPhysics;
 /// </remarks>
 public static class MomentOfInertia
 {
-    public const string Name = "Moment of inertia";
+    public const string Name = "moment of inertia";
     public const string DefaultSymbol = "I";
     public const string Dimension = Mass.Dimension + " " + Length.Dimension + "+2";
 

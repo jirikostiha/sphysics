@@ -38,7 +38,7 @@ public class BallGravityTests
     [Fact]
     public void PotentialOutsideIsThatOfAPointMass()
     {
-        Assert.Equal(GravitationalPotential.Eval(8.0, 4.0, 2.0), Sphere.Region.GravitationalPotential.FromMass(8.0, 2.0, 4.0, 2.0), Precision);
+        Assert.Equal(GravitationalPotential.FromMass(8.0, 4.0, 2.0), Sphere.Region.GravitationalPotential.FromMass(8.0, 2.0, 4.0, 2.0), Precision);
     }
 
     [Fact]

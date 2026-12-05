@@ -17,7 +17,7 @@ public static class SpecificOrbitalEnergy
     public static N Eval<N>(N mass, N distance, N speed, N gravitationalConstant)
         where N : INumberBase<N>
         =>
-        KineticEnergy.Linear(N.One, speed) + GravitationalPotential.Eval(mass, distance, gravitationalConstant);
+        KineticEnergy.Linear(N.One, speed) + GravitationalPotential.FromMass(mass, distance, gravitationalConstant);
 
     /// <summary> From the state of a body in space, |v|^2 / 2 - G * M / r, without a square root. </summary>
     /// <remarks> Negative on an elliptic orbit, zero on a parabolic one and positive on a hyperbolic one. </remarks>
@@ -29,5 +29,5 @@ public static class SpecificOrbitalEnergy
     public static N Eval<N>(N mass, N distance, (N X, N Y, N Z) velocity, N gravitationalConstant)
         where N : INumberBase<N>
         =>
-        KineticEnergy.Linear(N.One, velocity) + GravitationalPotential.Eval(mass, distance, gravitationalConstant);
+        KineticEnergy.Linear(N.One, velocity) + GravitationalPotential.FromMass(mass, distance, gravitationalConstant);
 }

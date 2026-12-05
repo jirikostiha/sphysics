@@ -10,7 +10,7 @@ public class GravitationalPotentialTests
     {
         double softened = GravitationalPotential.Softened(mass: 5.0, distanceSquared: 16.0, softening: 0.0, gravitationalConstant: 2.0);
 
-        Assert.Equal(GravitationalPotential.Eval(5.0, 4.0, 2.0), softened, 12);
+        Assert.Equal(GravitationalPotential.FromMass(5.0, 4.0, 2.0), softened, 12);
     }
 
     [Fact]

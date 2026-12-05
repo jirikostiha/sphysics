@@ -20,7 +20,7 @@ public static class GravitationalEnergy
     /// <param name="mass2"> Mass of point 2 </param>
     /// <param name="distance"> Distance of points. </param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N mass1, N mass2, N distance)
+    public static N FromMasses<N>(N mass1, N mass2, N distance)
         where N : INumberBase<N>
         =>
         N.CreateTruncating(-GravitationalConstant.Value) * mass1 * mass2 / distance;
@@ -32,7 +32,7 @@ public static class GravitationalEnergy
     /// <param name="distance"> Distance of points. </param>
     /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N mass1, N mass2, N distance, N gravitationalConstant)
+    public static N FromMasses<N>(N mass1, N mass2, N distance, N gravitationalConstant)
         where N : IMultiplyOperators<N, N, N>, IDivisionOperators<N, N, N>, IUnaryNegationOperators<N, N>
         =>
         -gravitationalConstant * mass1 * mass2 / distance;

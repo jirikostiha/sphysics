@@ -11,7 +11,7 @@ public class GravitationalForceTests
         (double X, double Y)[] positions = [(0.0, 0.0), (0.0, 0.0)];
         double[] masses = [1.0, 1.0];
 
-        var (Fx, Fy) = GravitationalForce.Eval<double>(positions, masses, 0, 1.0);
+        var (Fx, Fy) = GravitationalForce.FromBodies<double>(positions, masses, 0, 1.0);
 
         Assert.Equal(0.0, Fx);
         Assert.Equal(0.0, Fy);
@@ -24,7 +24,7 @@ public class GravitationalForceTests
         (double X, double Y)[] positions = [(0.0, 0.0), (2.0, 0.0)];
         double[] masses = [1.0, 1.0];
 
-        var (Fx, Fy) = GravitationalForce.Eval<double>(positions, masses, 0, 1.0);
+        var (Fx, Fy) = GravitationalForce.FromBodies<double>(positions, masses, 0, 1.0);
 
         Assert.Equal(0.25, Fx, 10);
         Assert.Equal(0.0, Fy, 10);
@@ -36,7 +36,7 @@ public class GravitationalForceTests
         (double X, double Y)[] positions = [(0.0, 2.0)];
         double[] masses = [1.0];
 
-        var (Fx, Fy) = GravitationalForce.Eval<double>((0.0, 0.0), 1.0, positions, masses, 1.0);
+        var (Fx, Fy) = GravitationalForce.FromBodies<double>((0.0, 0.0), 1.0, positions, masses, 1.0);
 
         Assert.Equal(0.0, Fx, 10);
         Assert.Equal(0.25, Fy, 10);
@@ -48,8 +48,8 @@ public class GravitationalForceTests
         (double X, double Y)[] positions = [(0.0, 0.0), (2.0, 0.0)];
         double[] masses = [3.0, 4.0];
 
-        var (f0x, f0y) = GravitationalForce.Eval<double>(positions, masses, 0, 1.0);
-        var (f1x, f1y) = GravitationalForce.Eval<double>(positions, masses, 1, 1.0);
+        var (f0x, f0y) = GravitationalForce.FromBodies<double>(positions, masses, 0, 1.0);
+        var (f1x, f1y) = GravitationalForce.FromBodies<double>(positions, masses, 1, 1.0);
 
         Assert.Equal(-f0x, f1x, 10);
         Assert.Equal(-f0y, f1y, 10);
@@ -58,7 +58,7 @@ public class GravitationalForceTests
     [Fact]
     public void EvalRejectsAMassMissing()
     {
-        Assert.Throws<ArgumentException>(() => GravitationalForce.Eval<double>([(0.0, 0.0), (1.0, 0.0)], [1.0], 0, 1.0));
+        Assert.Throws<ArgumentException>(() => GravitationalForce.FromBodies<double>([(0.0, 0.0), (1.0, 0.0)], [1.0], 0, 1.0));
     }
 
     [Fact]
@@ -74,7 +74,7 @@ public class GravitationalForceTests
 
         for (int i = 0; i < positions.Length; i++)
         {
-            var (fx, fy) = GravitationalForce.Eval<double>(positions, masses, i, gravitationalConstant);
+            var (fx, fy) = GravitationalForce.FromBodies<double>(positions, masses, i, gravitationalConstant);
 
             Assert.Equal(masses[i] * accelerations[i].X, fx, 10);
             Assert.Equal(masses[i] * accelerations[i].Y, fy, 10);

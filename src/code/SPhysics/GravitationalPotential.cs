@@ -8,7 +8,7 @@ namespace SPhysics;
 public static partial class GravitationalPotential
 {
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N mass, N distance, N gravitationalConstant)
+    public static N FromMass<N>(N mass, N distance, N gravitationalConstant)
         where N : IUnaryNegationOperators<N, N>, IMultiplyOperators<N, N, N>, IDivisionOperators<N, N, N>
         =>
         -gravitationalConstant * mass / distance;

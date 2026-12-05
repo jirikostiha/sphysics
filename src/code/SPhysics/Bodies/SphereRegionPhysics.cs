@@ -164,7 +164,7 @@ public static class SphereRegionPhysics
             distance < radius
                 ? -gravitationalConstant * mass * ((N.CreateTruncating(3) * radius * radius) - (distance * distance))
                     / (N.CreateTruncating(2) * radius * radius * radius)
-                : SPhysics.GravitationalPotential.Eval(mass, distance, gravitationalConstant);
+                : SPhysics.GravitationalPotential.FromMass(mass, distance, gravitationalConstant);
     }
 
     /// <summary> Drag coefficients of a ball in real world, the input of <see cref="DragForce.InFluid{N}"/>. </summary>

@@ -89,7 +89,7 @@ var keLinear = KineticEnergy.Linear(mass: 1.5, velocity: 12.0);
 var keSpin = KineticEnergy.Spinning(momentOfInertia: 0.4, angularVelocity: 3.0);
 
 // Gravitational potential energy between two bodies
-var epg = GravitationalEnergy.Eval(mass1: 5.972e24, mass2: 1.5, distance: 6.371e6);
+var epg = GravitationalEnergy.FromMasses(mass1: 5.972e24, mass2: 1.5, distance: 6.371e6);
 ```
 
 N-body force accumulation into a stack allocated span:
@@ -100,7 +100,7 @@ using SPhysics;
 (double X, double Y)[] positions = [(0, 0), (3.844e8, 0), (1.496e11, 0)];
 double[] masses = [5.972e24, 7.342e22, 1.989e30];
 
-var (fx, fy) = GravitationalForce.Eval<double>(positions, masses, index: 0, gravitationalConstant: GravitationalConstant.Value);
+var (fx, fy) = GravitationalForce.FromBodies<double>(positions, masses, index: 0, gravitationalConstant: GravitationalConstant.Value);
 ```
 
 A body is the SMath shape it is made of: its geometry comes from SMath, its physics from SPhysics,

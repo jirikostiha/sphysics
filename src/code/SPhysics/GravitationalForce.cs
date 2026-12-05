@@ -36,12 +36,12 @@ public static class GravitationalForce
     /// <param name="index"> Index of the body the force acts on. </param>
     /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
     /// <remarks> A body at the same place as the target, the target itself included, exerts no force. </remarks>
-    public static (N Fx, N Fy) Eval<N>(ReadOnlySpan<(N X, N Y)> positions, ReadOnlySpan<N> masses, int index, N gravitationalConstant)
+    public static (N Fx, N Fy) FromBodies<N>(ReadOnlySpan<(N X, N Y)> positions, ReadOnlySpan<N> masses, int index, N gravitationalConstant)
         where N : IRootFunctions<N>
     {
         SystemSpans.RequireLengths(positions.Length, masses.Length);
 
-        return Eval(positions[index], masses[index], positions, masses, gravitationalConstant);
+        return FromBodies(positions[index], masses[index], positions, masses, gravitationalConstant);
     }
 
     /// <summary> Gravitational force on a target body from the bodies in a plane. </summary>
@@ -51,7 +51,7 @@ public static class GravitationalForce
     /// <param name="masses"> Masses of the attracting bodies, as many as there are positions. </param>
     /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
     /// <remarks> A body at the same place as the target exerts no force, which leaves the target itself out if it is among them. </remarks>
-    public static (N Fx, N Fy) Eval<N>((N X, N Y) target, N targetMass, ReadOnlySpan<(N X, N Y)> positions, ReadOnlySpan<N> masses, N gravitationalConstant)
+    public static (N Fx, N Fy) FromBodies<N>((N X, N Y) target, N targetMass, ReadOnlySpan<(N X, N Y)> positions, ReadOnlySpan<N> masses, N gravitationalConstant)
         where N : IRootFunctions<N>
     {
         SystemSpans.RequireLengths(positions.Length, masses.Length);

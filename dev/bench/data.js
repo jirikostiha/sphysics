@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796318352514,
+  "lastUpdate": 1796498073546,
   "repoUrl": "https://github.com/jirikostiha/sphysics",
   "entries": {
     "Benchmark.Net": [
@@ -5576,6 +5576,36 @@ window.BENCHMARK_DATA = {
             "value": 3099960.5755208335,
             "unit": "ns",
             "range": "± 19200.293910803968"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "committer": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "distinct": true,
+          "id": "6428ff2331b2f992dc28652ad574b2f03fe32e85",
+          "message": "feat: photon energy and momentum, mass-energy equivalence",
+          "timestamp": "2026-12-05T19:53:20+01:00",
+          "tree_id": "bfe44186750335b3717ff0b992bf8bd2f549b6c8",
+          "url": "https://github.com/jirikostiha/sphysics/commit/6428ff2331b2f992dc28652ad574b2f03fe32e85"
+        },
+        "date": 1796498073319,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "SPhysics.GravitationalForceBenchmark.Outside",
+            "value": 10537.153829447429,
+            "unit": "ns",
+            "range": "± 28.99697343443079"
           }
         ]
       }

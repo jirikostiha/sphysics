@@ -68,6 +68,53 @@ public class ImpactAndHeatTests
     }
 
     [Fact]
+    public void HeadOn1DConservesMomentumAndKeepsTheRestitutionOfTheRelativeSpeed()
+    {
+        const double mass1 = 2.0, mass2 = 6.0, restitution = 0.5;
+        var (velocity1, velocity2) = InelasticCollision.HeadOn1D(mass1, 4.0, mass2, -1.0, restitution);
+
+        Assert.Equal((mass1 * 4.0) + (mass2 * -1.0), (mass1 * velocity1) + (mass2 * velocity2), Precision);
+        Assert.Equal(restitution * 5.0, velocity2 - velocity1, Precision);
+        Assert.Equal(Impulse.FromMomentum(mass1 * 4.0, mass1 * velocity1), -Impulse.FromMomentum(mass2 * -1.0, mass2 * velocity2), Precision);
+    }
+
+    [Theory]
+    [InlineData(1.0, 2.0, 1.0, -1.0)]
+    [InlineData(1.0, 2.0, 3.0, 0.0)]
+    [InlineData(0.0, 0.0, 1.0, -1.0)]
+    public void HeadOn1DOfRestitutionOneIsElastic(double m1, double v1, double m2, double v2)
+    {
+        var (elastic1, elastic2) = ElasticCollision.HeadOn1D(m1, v1, m2, v2);
+        var (r1, r2) = InelasticCollision.HeadOn1D(m1, v1, m2, v2, 1.0);
+
+        Assert.Equal(elastic1, r1, Precision);
+        Assert.Equal(elastic2, r2, Precision);
+    }
+
+    [Fact]
+    public void HeadOn1DOfRestitutionZeroMerges()
+    {
+        var (r1, r2) = InelasticCollision.HeadOn1D(1.0, 4.0, 3.0, 0.0, 0.0);
+        var merged = InelasticCollision.MergedVelocity((4.0, 0.0), 1.0, (0.0, 0.0), 3.0);
+
+        Assert.Equal(merged.X, r1, Precision);
+        Assert.Equal(merged.X, r2, Precision);
+    }
+
+    [Fact]
+    public void HeadOn1DLeavesTwoImmovableBodies()
+    {
+        Assert.Equal((2.0, -1.0), InelasticCollision.HeadOn1D(0.0, 2.0, 0.0, -1.0, 0.5));
+    }
+
+    [Fact]
+    public void ImpulseIsTheChangeOfMomentum()
+    {
+        Assert.Equal(-12.0, Impulse.FromMomentum(initialMomentum: 8.0, finalMomentum: -4.0), Precision);
+        Assert.Equal(Impulse.Eval(3.0, 4.0), Impulse.FromMomentum(1.0, 1.0 + Impulse.Eval(3.0, 4.0)), Precision);
+    }
+
+    [Fact]
     public void CenterOfMassOfTwoPointsLiesOnTheLineBetweenThem()
     {
         var center = CenterOfMass.Eval((0.0, 0.0, 0.0), 3.0, (4.0, 8.0, -4.0), 1.0);

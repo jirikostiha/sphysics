@@ -22,6 +22,25 @@ public class BasicFormulaTests
     }
 
     [Fact]
+    public void CentripetalForceIsMassTimesCentripetalAcceleration()
+    {
+        Assert.Equal(18.0, Force.Centripetal(mass: 2.0, velocity: 3.0, radius: 1.0), 10);
+        Assert.Equal(2.0, Mass.FromForce(Force.Centripetal(2.0, 3.0, 1.5), Acceleration.Centripetal(3.0, 1.5)), 10);
+    }
+
+    [Fact]
+    public void ElasticForceRestoresAndDoesTheWorkOfElasticEnergy()
+    {
+        Assert.Equal(-6.0, Force.Elastic(springConstant: 3.0, displacement: 2.0), 10);
+        Assert.Equal(6.0, Force.Elastic(springConstant: 3.0, displacement: -2.0), 10);
+
+        // The force is minus the derivative of the energy
+        const double k = 3.0, x = 2.0, h = 1e-6;
+        var slope = (PotentialEnergy.Elastic(k, x + h) - PotentialEnergy.Elastic(k, x - h)) / (2 * h);
+        Assert.Equal(-slope, Force.Elastic(k, x), 6);
+    }
+
+    [Fact]
     public void VelocityAndDistanceFormulas()
     {
         Assert.Equal(2.5, Velocity.Eval(distance: 10.0, time: 4.0), 10);

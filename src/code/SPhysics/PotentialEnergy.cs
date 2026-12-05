@@ -6,6 +6,7 @@ namespace SPhysics;
 /// <remarks><a href="https://en.wikipedia.org/wiki/Potential_energy">wikipedia</a></remarks>
 public static class PotentialEnergy
 {
+    /// <summary> Potential energy of a mass at the height in a uniform gravitational field, <c>m * g * h</c>. </summary>
     public static N FromHeight<N>(N mass, N g, N height)
         where N : IMultiplyOperators<N, N, N>
         =>

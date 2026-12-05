@@ -19,6 +19,7 @@ public static class MomentOfInertia
     public const string DefaultSymbol = "I";
     public const string Dimension = Mass.Dimension + " " + Length.Dimension + "+2";
 
+    /// <summary> Moment of inertia of a body spinning at the angular velocity with the angular momentum, <c>L / omega</c>. </summary>
     public static N FromAngularMomentum<N>(N angularMomentum, N angularVelocity)
         where N : IDivisionOperators<N, N, N>
         =>

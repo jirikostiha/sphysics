@@ -9,6 +9,7 @@ namespace SPhysics;
 /// </remarks>
 public static class DragForce
 {
+    /// <summary> Quadratic drag of a body moving fast through a fluid, the drag equation <c>rho * v^2 * A * Cd / 2</c>. </summary>
     public static N InFluid<N>(N fluidDensity, N flowVelocity, N area, N dragCoef)
         where N : INumberBase<N>
         =>

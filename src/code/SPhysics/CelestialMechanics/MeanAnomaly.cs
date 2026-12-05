@@ -7,8 +7,15 @@ using System.Numerics;
 /// <remarks><a href="https://en.wikipedia.org/wiki/Mean_anomaly">wikipedia</a></remarks>
 public static class MeanAnomaly
 {
-    /// <summary>From the eccentric anomaly</summary>
-    public static N Eval<N>(N eccentricAnomaly, N eccentricity)
+    /// <summary> Mean anomaly from the eccentric anomaly, Kepler's equation <c>M = E - e * sin(E)</c>. </summary>
+    /// <remarks>
+    /// <a href="https://en.wikipedia.org/wiki/Kepler%27s_equation">wikipedia</a>.
+    /// The inverse of <see cref="EccentricAnomaly.FromMeanAnomaly{N}"/>.
+    /// </remarks>
+    /// <param name="eccentricAnomaly"> Eccentric anomaly in radians. </param>
+    /// <param name="eccentricity"> Orbital eccentricity, 0 &lt;= e &lt; 1. </param>
+    /// <returns> Mean anomaly in radians, in the same turn as the eccentric anomaly. </returns>
+    public static N FromEccentricAnomaly<N>(N eccentricAnomaly, N eccentricity)
         where N : ITrigonometricFunctions<N>
         =>
         eccentricAnomaly - eccentricity * N.Sin(eccentricAnomaly);

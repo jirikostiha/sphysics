@@ -17,7 +17,7 @@ public class EccentricAnomalyTests
         {
             var eccentricAnomaly = EccentricAnomaly.FromMeanAnomaly(meanAnomaly, eccentricity);
 
-            Assert.Equal(meanAnomaly, MeanAnomaly.Eval(eccentricAnomaly, eccentricity), 12);
+            Assert.Equal(meanAnomaly, MeanAnomaly.FromEccentricAnomaly(eccentricAnomaly, eccentricity), 12);
         }
     }
 
@@ -38,6 +38,6 @@ public class EccentricAnomalyTests
     {
         var eccentricAnomaly = EccentricAnomaly.FromMeanAnomaly(1.0f, 0.5f);
 
-        Assert.Equal(1.0f, MeanAnomaly.Eval(eccentricAnomaly, 0.5f), 5);
+        Assert.Equal(1.0f, MeanAnomaly.FromEccentricAnomaly(eccentricAnomaly, 0.5f), 5);
     }
 }

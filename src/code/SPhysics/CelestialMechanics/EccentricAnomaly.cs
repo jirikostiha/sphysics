@@ -11,7 +11,7 @@ public static class EccentricAnomaly
     /// <summary>Eccentric anomaly from the mean anomaly, the solution of Kepler's equation M = E - e * sin(E).</summary>
     /// <remarks>
     /// <a href="https://en.wikipedia.org/wiki/Kepler%27s_equation">wikipedia</a>
-    /// The inverse of <see cref="MeanAnomaly.Eval{N}"/>, solved by Newton's method to the full precision of <typeparamref name="N"/>.
+    /// The inverse of <see cref="MeanAnomaly.FromEccentricAnomaly{N}"/>, solved by Newton's method to the full precision of <typeparamref name="N"/>.
     /// </remarks>
     /// <param name="meanAnomaly"> Mean anomaly in radians. </param>
     /// <param name="eccentricity"> Orbital eccentricity, 0 &lt;= e &lt; 1. </param>

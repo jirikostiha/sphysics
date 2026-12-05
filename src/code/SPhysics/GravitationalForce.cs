@@ -7,7 +7,10 @@ namespace SPhysics;
 /// <remarks><a href="https://en.wikipedia.org/wiki/Gravity">wikipedia</a></remarks>
 public static class GravitationalForce
 {
-    /// <summary>Evaluate gravitational force of two bodies above surfaces.</summary>
+    /// <summary>
+    /// Gravitational force between two bodies outside each other, <c>-G * m1 * m2 / r^2</c>, Newton's law of universal
+    /// gravitation; negative as the force attracts, the sign of a radial force like <see cref="GravitationalIntensity"/>.
+    /// </summary>
     /// <typeparam name="N"> Number type </typeparam>
     /// <param name="mass1"> Mass of point 1 </param>
     /// <param name="mass2"> Mass of point 2 </param>
@@ -18,7 +21,10 @@ public static class GravitationalForce
         =>
         N.CreateTruncating(-GravitationalConstant.Value) * mass1 * mass2 / (distance * distance);
 
-    /// <summary>Evaluate gravitational force of two bodies above surfaces.</summary>
+    /// <summary>
+    /// Gravitational force between two bodies outside each other, <c>-G * m1 * m2 / r^2</c>, Newton's law of universal
+    /// gravitation; negative as the force attracts, the sign of a radial force like <see cref="GravitationalIntensity"/>.
+    /// </summary>
     /// <typeparam name="N"> Number type </typeparam>
     /// <param name="mass1"> Mass of point 1 </param>
     /// <param name="mass2"> Mass of point 2 </param>

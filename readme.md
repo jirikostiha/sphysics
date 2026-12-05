@@ -70,7 +70,7 @@ using SPhysics.CelestialMechanics;
 
 const double G = GravitationalConstant.Value;
 
-// Newton's law of universal gravitation between two point bodies
+// Newton's law of universal gravitation between two point bodies, negative as it attracts
 var force = GravitationalForce.Outside(mass1: 5.972e24, mass2: 7.342e22, distance: 3.844e8);
 
 // Escape velocity from a spherically symmetric body of given mass and radius

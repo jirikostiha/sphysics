@@ -22,6 +22,33 @@ public class FluidTests
     }
 
     [Fact]
+    public void DynamicPressureOfAirAtTenMetresPerSecond()
+    {
+        Assert.Equal(61.25, Pressure.Dynamic(AirDensity, 10.0), 10);
+    }
+
+    [Fact]
+    public void DragIsTheDynamicPressureTimesAreaAndCoefficient()
+    {
+        Assert.Equal(Pressure.Dynamic(AirDensity, 30.0) * 0.5 * 0.47, DragForce.InFluid(AirDensity, 30.0, 0.5, 0.47), 10);
+    }
+
+    [Fact]
+    public void TorricelliSpeedIsTheSpeedOfAFreeFallFromTheSurface()
+    {
+        Assert.Equal(Velocity.FromDistance(0.0, G, 5.0), Velocity.Torricelli(G, 5.0), 12);
+    }
+
+    [Fact]
+    public void OutflowTurnsHydrostaticIntoDynamicPressure()
+    {
+        // Bernoulli: the outflow at depth h carries as dynamic pressure what the column holds as hydrostatic
+        const double depth = 3.0;
+
+        Assert.Equal(Pressure.Hydrostatic(WaterDensity, G, depth), Pressure.Dynamic(WaterDensity, Velocity.Torricelli(G, depth)), 9);
+    }
+
+    [Fact]
     public void HydrostaticPressureTimesAreaIsBuoyancyOfSubmergedColumn()
     {
         // The pressure difference over the height of a submerged column, times its base, is its buoyancy

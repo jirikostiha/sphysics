@@ -31,4 +31,18 @@ public static class Pressure
         where N : IMultiplyOperators<N, N, N>
         =>
         fluidDensity * gravity * depth;
+
+    /// <summary> Dynamic pressure of a flowing fluid, its kinetic energy per unit volume, <c>rho * v^2 / 2</c>. </summary>
+    /// <remarks>
+    /// <a href="https://en.wikipedia.org/wiki/Dynamic_pressure">wikipedia</a>.
+    /// The term of the Bernoulli equation beside the static and the <see cref="Hydrostatic{N}"/> pressure; the drag of
+    /// <see cref="DragForce.InFluid{N}"/> is the dynamic pressure times the area and the drag coefficient.
+    /// </remarks>
+    /// <param name="fluidDensity"> Density of the fluid. </param>
+    /// <param name="flowVelocity"> Speed of the flow. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N Dynamic<N>(N fluidDensity, N flowVelocity)
+        where N : INumberBase<N>
+        =>
+        fluidDensity * flowVelocity * flowVelocity / N.CreateChecked(2);
 }

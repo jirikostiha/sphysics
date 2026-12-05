@@ -40,6 +40,6 @@ dotnet add package SPhysics
 | **Energy & Power** | `Energy`, `Work`, `KineticEnergy`, `PotentialEnergy`, `GravitationalEnergy`, `Power`, `ThermalRadiation`, `NBodyIrradiance`, `Heat` |
 | **Gravitation** | `GravitationalConstant`, `Gravity`, `GravitationalForce`, `GravitationalIntensity`, `GravitationalPotential`, `NBodyGravity` |
 | **Celestial mechanics** | `Barycenter`, `EscapeVelocity`, `MeanAnomaly`, `MeanMotion`, `OrbitalEccentricity`, `OrbitalPeriod`, `SemiMajorAxis`, `TrueAnomaly`, `OrbitalVelocity`, `HillSphere`, `SphereOfInfluence`, `RocheLimit`, `EccentricAnomaly`, `OrbitalStateVectors`, `MeanLongitude`, `OrbitalElements`, `SpecificOrbitalEnergy`, `SpecificAngularMomentum`, `Apsis` |
-| **Fluids** | `BuoyantForce`, `ReynoldsNumber`, `Pressure.Hydrostatic`, `Velocity.Terminal` |
+| **Fluids** | `BuoyantForce`, `ReynoldsNumber`, `Pressure.Hydrostatic`, `Pressure.Dynamic`, `Velocity.Terminal`, `Velocity.Torricelli` |
 | **Constants** | `SpeedOfLight`, `BoltzmannConstant`, `PlanckConstant`, `AvogadroConstant` |
 | **Other** | `Density`, `Volume`, `Distance`, `PlaneAngle`, `SolidAngle`, `Frequency`, `Pressure`, `AbsorbedDose` |

@@ -113,4 +113,17 @@ public static class Velocity
         where N : IRootFunctions<N>
         =>
         N.Sqrt(N.CreateChecked(2) * mass * gravity / (fluidDensity * area * dragCoef));
+
+    /// <summary> Speed of a fluid flowing out of an opening at the given depth below its surface, <c>sqrt(2 * g * h)</c>. </summary>
+    /// <remarks>
+    /// <a href="https://en.wikipedia.org/wiki/Torricelli%27s_law">wikipedia</a>.
+    /// Torricelli's law, the speed of a free fall from the surface; neglects viscosity and assumes the surface sinks slowly.
+    /// </remarks>
+    /// <param name="gravity"> Gravitational acceleration. </param>
+    /// <param name="depth"> Depth of the opening below the surface. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N Torricelli<N>(N gravity, N depth)
+        where N : IRootFunctions<N>
+        =>
+        N.Sqrt(N.CreateChecked(2) * gravity * depth);
 }

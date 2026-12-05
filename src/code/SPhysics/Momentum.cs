@@ -17,6 +17,16 @@ public static class Momentum
         =>
         mass * velocity;
 
+    /// <summary> Momentum of a photon, or of any particle by its de Broglie wavelength, <c>h / lambda</c>. </summary>
+    /// <remarks><a href="https://en.wikipedia.org/wiki/Matter_wave">wikipedia</a></remarks>
+    /// <param name="wavelength"> Wavelength of the photon or the particle. </param>
+    /// <param name="planckConstant"> Planck constant, <see cref="PlanckConstant.Value"/> in real world. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N FromWavelength<N>(N wavelength, N planckConstant)
+        where N : IDivisionOperators<N, N, N>
+        =>
+        planckConstant / wavelength;
+
     /// <summary> Total momentum of bodies in a plane, <c>sum(m * v)</c>. </summary>
     /// <param name="velocities"> Velocities of the bodies. </param>
     /// <param name="masses"> Masses of the bodies, as many as there are velocities. </param>

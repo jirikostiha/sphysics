@@ -47,6 +47,21 @@ public static class KineticEnergy
         =>
         N.CreateTruncating(0.5) * GeometricVector3.DotProduct.FromCartesian(angularVelocity, InertiaTensor.Apply(inertiaTensor, angularVelocity));
 
+    /// <summary>
+    /// Kinetic energy of a body rolling without slipping, <c>m * v^2 / 2 + I * (v / r)^2 / 2</c>: the sum of
+    /// <see cref="Linear{N}(N,N)"/> and <see cref="Spinning{N}(N,N)"/> at the angular velocity <c>v / r</c>.
+    /// </summary>
+    /// <remarks><a href="https://en.wikipedia.org/wiki/Rolling">wikipedia</a></remarks>
+    /// <param name="mass"> Mass of the body. </param>
+    /// <param name="velocity"> Velocity of the centre of the body. </param>
+    /// <param name="momentOfInertia"> Moment of inertia of the body about its axis of rolling. </param>
+    /// <param name="radius"> Rolling radius of the body. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N Rolling<N>(N mass, N velocity, N momentOfInertia, N radius)
+        where N : INumberBase<N>
+        =>
+        Linear(mass, velocity) + Spinning(momentOfInertia, velocity / radius);
+
     /// <summary>Kinetic energy of linear motion from momentum.</summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static N FromMomentum<N>(N momentum, N mass)

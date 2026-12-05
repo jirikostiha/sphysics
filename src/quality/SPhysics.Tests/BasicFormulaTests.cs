@@ -77,6 +77,17 @@ public class BasicFormulaTests
     }
 
     [Fact]
+    public void RollingKineticEnergyAddsSpinToLinear()
+    {
+        // A solid ball rolling carries 7/10 * m * v^2
+        const double mass = 2.0, velocity = 3.0, radius = 0.5;
+        var inertia = SMath.Geometry3D.Sphere.Region.MomentOfInertia.FromMass(mass, radius);
+
+        Assert.Equal(0.7 * mass * velocity * velocity, KineticEnergy.Rolling(mass, velocity, inertia, radius), 10);
+        Assert.Equal(KineticEnergy.Linear(mass, velocity), KineticEnergy.Rolling(mass, velocity, 0.0, radius), 10);
+    }
+
+    [Fact]
     public void RetainedUnderLinearDragDecaysExponentially()
     {
         // b / m = 0.5 per second: after 2 s the body keeps e^-1 of its velocity

@@ -14,7 +14,7 @@ public class OrbitalVelocityTests
 
         var speed = OrbitalVelocity.Circular(mass, radius, gravitationalConstant);
 
-        Assert.Equal(2.0 * Math.PI * radius / OrbitalPeriod.Eval(mass, radius, gravitationalConstant), speed, 12);
+        Assert.Equal(2.0 * Math.PI * radius / OrbitalPeriod.FromSemiMajorAxis(mass, radius, gravitationalConstant), speed, 12);
     }
 
     [Fact]
@@ -23,7 +23,7 @@ public class OrbitalVelocityTests
 
     [Fact]
     public void VisVivaAtInfinityOfAParabolaIsTheEscapeVelocity()
-        => Assert.Equal(EscapeVelocity.Eval(5.0, 3.0, 2.0), OrbitalVelocity.VisViva(5.0, 3.0, double.PositiveInfinity, 2.0), 12);
+        => Assert.Equal(EscapeVelocity.FromMass(5.0, 3.0, 2.0), OrbitalVelocity.VisViva(5.0, 3.0, double.PositiveInfinity, 2.0), 12);
 
     [Fact]
     public void VisVivaConservesTheAngularMomentumBetweenTheApsides()

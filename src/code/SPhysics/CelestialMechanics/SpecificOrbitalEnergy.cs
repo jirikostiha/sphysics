@@ -14,7 +14,7 @@ public static class SpecificOrbitalEnergy
     /// <param name="speed"> Speed relative to the central body. </param>
     /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N mass, N distance, N speed, N gravitationalConstant)
+    public static N FromVelocity<N>(N mass, N distance, N speed, N gravitationalConstant)
         where N : INumberBase<N>
         =>
         KineticEnergy.Linear(N.One, speed) + GravitationalPotential.FromMass(mass, distance, gravitationalConstant);
@@ -26,7 +26,7 @@ public static class SpecificOrbitalEnergy
     /// <param name="velocity"> Velocity relative to the central body. </param>
     /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N mass, N distance, (N X, N Y, N Z) velocity, N gravitationalConstant)
+    public static N FromVelocity<N>(N mass, N distance, (N X, N Y, N Z) velocity, N gravitationalConstant)
         where N : INumberBase<N>
         =>
         KineticEnergy.Linear(N.One, velocity) + GravitationalPotential.FromMass(mass, distance, gravitationalConstant);

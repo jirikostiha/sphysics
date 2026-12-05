@@ -8,7 +8,7 @@ public class SphereOfInfluenceTests
     [Fact]
     public void RadiusOfTheEarthIsAboutNineHundredThousandKilometers()
     {
-        var radius = SphereOfInfluence.Eval(5.972e24, 1.989e30, 1.496e11);
+        var radius = SphereOfInfluence.FromMasses(5.972e24, 1.989e30, 1.496e11);
 
         Assert.InRange(radius, 9.2e8, 9.3e8);
     }
@@ -17,8 +17,8 @@ public class SphereOfInfluenceTests
     public void RadiusScalesWithTheTwoFifthsPowerOfTheMassRatio()
     {
         // (1 / 32)^(2/5) = 1 / 4
-        Assert.Equal(10.0, SphereOfInfluence.Eval(1.0, 32.0, 40.0), 12);
-        Assert.Equal(2.5, SphereOfInfluence.Eval(1.0, 1024.0, 40.0), 12);
+        Assert.Equal(10.0, SphereOfInfluence.FromMasses(1.0, 32.0, 40.0), 12);
+        Assert.Equal(2.5, SphereOfInfluence.FromMasses(1.0, 1024.0, 40.0), 12);
     }
 
     [Fact]
@@ -26,10 +26,10 @@ public class SphereOfInfluenceTests
     {
         const double earthMass = 5.972e24, sunMass = 1.989e30, astronomicalUnit = 1.496e11;
 
-        Assert.True(SphereOfInfluence.Eval(earthMass, sunMass, astronomicalUnit) < HillSphere.Eval(earthMass, sunMass, astronomicalUnit));
+        Assert.True(SphereOfInfluence.FromMasses(earthMass, sunMass, astronomicalUnit) < HillSphere.FromMasses(earthMass, sunMass, astronomicalUnit));
     }
 
     [Fact]
     public void WorksInSinglePrecision()
-        => Assert.Equal(10f, SphereOfInfluence.Eval(1f, 32f, 40f), 4);
+        => Assert.Equal(10f, SphereOfInfluence.FromMasses(1f, 32f, 40f), 4);
 }

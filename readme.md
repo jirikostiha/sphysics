@@ -74,7 +74,7 @@ const double G = GravitationalConstant.Value;
 var force = GravitationalForce.Outside(mass1: 5.972e24, mass2: 7.342e22, distance: 3.844e8);
 
 // Escape velocity from a spherically symmetric body of given mass and radius
-var vEsc = EscapeVelocity.Eval(mass: 5.972e24, distance: 6.371e6, gravitationalConstant: G);
+var vEsc = EscapeVelocity.FromMass(mass: 5.972e24, distance: 6.371e6, gravitationalConstant: G);
 ```
 
 Energy and motion:

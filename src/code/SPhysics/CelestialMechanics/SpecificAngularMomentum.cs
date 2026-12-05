@@ -13,7 +13,7 @@ public static class SpecificAngularMomentum
     /// <param name="position"> Position relative to the central body. </param>
     /// <param name="velocity"> Velocity relative to the central body. </param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>((N X, N Y) position, (N X, N Y) velocity)
+    public static N FromStateVectors<N>((N X, N Y) position, (N X, N Y) velocity)
         where N : INumberBase<N>
         =>
         GeometricVector2.CrossProduct.FromCartesian(position, velocity);
@@ -22,7 +22,7 @@ public static class SpecificAngularMomentum
     /// <param name="position"> Position relative to the central body. </param>
     /// <param name="velocity"> Velocity relative to the central body. </param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static (N X, N Y, N Z) Eval<N>((N X, N Y, N Z) position, (N X, N Y, N Z) velocity)
+    public static (N X, N Y, N Z) FromStateVectors<N>((N X, N Y, N Z) position, (N X, N Y, N Z) velocity)
         where N : INumberBase<N>
         =>
         GeometricVector3.CrossProduct.FromCartesian(position, velocity);

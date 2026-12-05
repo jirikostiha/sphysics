@@ -21,7 +21,7 @@ public static class MeanAnomaly
         eccentricAnomaly - eccentricity * N.Sin(eccentricAnomaly);
 
     /// <summary> From the mean longitude, <c>M = L - longitude of the pericenter</c>. </summary>
-    /// <remarks> The inverse of <see cref="MeanLongitude.Eval{N}"/>. </remarks>
+    /// <remarks> The inverse of <see cref="MeanLongitude.FromMeanAnomaly{N}"/>. </remarks>
     public static N FromMeanLongitude<N>(N longitudeOfThePericenter, N meanLongitude)
         where N : ISubtractionOperators<N, N, N>
         =>

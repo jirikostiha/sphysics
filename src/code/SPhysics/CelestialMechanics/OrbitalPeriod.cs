@@ -8,7 +8,7 @@ namespace SPhysics.CelestialMechanics;
 public static class OrbitalPeriod
 {
     /// <summary>Small body orbiting a central body</summary>
-    public static N Eval<N>(N mass, N semiMajorAxis, N gravitationalConstant)
+    public static N FromSemiMajorAxis<N>(N mass, N semiMajorAxis, N gravitationalConstant)
         where N : ITrigonometricFunctions<N>, IRootFunctions<N>
         =>
         N.CreateTruncating(2) * N.Pi * N.Sqrt(semiMajorAxis * semiMajorAxis * semiMajorAxis / (gravitationalConstant * mass));

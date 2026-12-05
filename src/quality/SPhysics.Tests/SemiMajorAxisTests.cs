@@ -13,7 +13,7 @@ public class SemiMajorAxisTests
         const double mass = 1.0;
         const double gravitationalConstant = 1.0;
 
-        var period = OrbitalPeriod.Eval(mass, semiMajorAxis, gravitationalConstant);
+        var period = OrbitalPeriod.FromSemiMajorAxis(mass, semiMajorAxis, gravitationalConstant);
 
         Assert.Equal(semiMajorAxis, SemiMajorAxis.FromOrbitalPeriod(mass, period, gravitationalConstant), 10);
     }
@@ -42,7 +42,7 @@ public class SemiMajorAxisTests
         const double gravitationalConstant = 2.0;
 
         var speed = OrbitalVelocity.VisViva(mass, distance, semiMajorAxis, gravitationalConstant);
-        var energy = SpecificOrbitalEnergy.Eval(mass, distance, speed, gravitationalConstant);
+        var energy = SpecificOrbitalEnergy.FromVelocity(mass, distance, speed, gravitationalConstant);
 
         Assert.Equal(semiMajorAxis, SemiMajorAxis.FromSpecificOrbitalEnergy(mass, energy, gravitationalConstant), 12);
     }

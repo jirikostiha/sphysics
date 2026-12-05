@@ -12,7 +12,7 @@ public static class MeanLongitude
     /// <param name="longitudeOfThePericenter"> Longitude of the pericenter, the sum of the longitude of the ascending node and the argument of the pericenter. </param>
     /// <param name="meanAnomaly"> Mean anomaly. </param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N longitudeOfThePericenter, N meanAnomaly)
+    public static N FromMeanAnomaly<N>(N longitudeOfThePericenter, N meanAnomaly)
         where N : IAdditionOperators<N, N, N>
         =>
         longitudeOfThePericenter + meanAnomaly;

@@ -12,7 +12,7 @@ public static class HillSphere
     /// <param name="centralMass"> Mass of the central body. </param>
     /// <param name="semiMajorAxis"> Semi-major axis of the orbit. </param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N mass, N centralMass, N semiMajorAxis)
+    public static N FromMasses<N>(N mass, N centralMass, N semiMajorAxis)
         where N : IRootFunctions<N>
         =>
         semiMajorAxis * N.Cbrt(mass / (N.CreateTruncating(3) * centralMass));
@@ -23,8 +23,8 @@ public static class HillSphere
     /// <param name="semiMajorAxis"> Semi-major axis of the orbit. </param>
     /// <param name="eccentricity"> Eccentricity of the orbit. </param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N mass, N centralMass, N semiMajorAxis, N eccentricity)
+    public static N FromMasses<N>(N mass, N centralMass, N semiMajorAxis, N eccentricity)
         where N : IRootFunctions<N>
         =>
-        Eval(mass, centralMass, Apsis.Pericenter(semiMajorAxis, eccentricity));
+        FromMasses(mass, centralMass, Apsis.Pericenter(semiMajorAxis, eccentricity));
 }

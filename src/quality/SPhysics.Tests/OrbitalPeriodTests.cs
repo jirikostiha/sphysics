@@ -13,7 +13,7 @@ public class OrbitalPeriodTests
         const double astronomicalUnit = 1.495978707e11;
         const double siderealYear = 365.256363004 * 86400;
 
-        double period = OrbitalPeriod.Eval(sunMass, astronomicalUnit, GravitationalConstant.Value);
+        double period = OrbitalPeriod.FromSemiMajorAxis(sunMass, astronomicalUnit, GravitationalConstant.Value);
 
         // within 2e-5: G times the Sun's mass is known only to that, and the Earth's own mass is left out
         Assert.Equal(1.0, period / siderealYear, 4);
@@ -22,11 +22,22 @@ public class OrbitalPeriodTests
     [Fact]
     public void SquareOfThePeriodGrowsWithTheCubeOfTheAxis()
     {
-        double near = OrbitalPeriod.Eval(1.0, 1.0, 1.0);
-        double far = OrbitalPeriod.Eval(1.0, 4.0, 1.0);
+        double near = OrbitalPeriod.FromSemiMajorAxis(1.0, 1.0, 1.0);
+        double far = OrbitalPeriod.FromSemiMajorAxis(1.0, 4.0, 1.0);
 
         Assert.Equal(8.0, far / near, 12);
         Assert.Equal(2.0 * Math.PI, near, 12);
+    }
+
+    [Fact]
+    public void MeanMotionIsOneTurnPerPeriod()
+    {
+        // a light body: the sum of the masses is the central mass
+        const double mass = 3.0, semiMajorAxis = 2.0, gravitationalConstant = 5.0;
+        double period = OrbitalPeriod.FromSemiMajorAxis(mass, semiMajorAxis, gravitationalConstant);
+
+        Assert.Equal(MeanMotion.FromOrbitalPeriod(period), MeanMotion.FromSemiMajorAxis(mass, 0.0, semiMajorAxis, gravitationalConstant), 12);
+        Assert.Equal(Math.PI, MeanMotion.FromOrbitalPeriod(2.0), 12);
     }
 
     [Fact]

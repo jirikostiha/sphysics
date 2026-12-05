@@ -6,7 +6,7 @@ namespace SPhysics.CelestialMechanics;
 /// <remarks><a href="https://en.wikipedia.org/wiki/Orbital_eccentricity">wikipedia</a></remarks>
 public static class OrbitalEccentricity
 {
-    public static N Eval<N>(N reducedMass, N totalOrbitalEnergy, N angularMomentum, N inverseSquare)
+    public static N FromOrbitalEnergy<N>(N reducedMass, N totalOrbitalEnergy, N angularMomentum, N inverseSquare)
         where N : IRootFunctions<N>
         =>
         N.Sqrt(N.One + N.CreateTruncating(2) * totalOrbitalEnergy * (angularMomentum * angularMomentum)

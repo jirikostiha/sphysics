@@ -19,7 +19,7 @@ public static class SphereOfInfluence
     /// <param name="centralMass"> Mass of the central body. </param>
     /// <param name="semiMajorAxis"> Semi-major axis of the orbit. </param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N mass, N centralMass, N semiMajorAxis)
+    public static N FromMasses<N>(N mass, N centralMass, N semiMajorAxis)
         where N : IPowerFunctions<N>
         =>
         semiMajorAxis * N.Pow(mass / centralMass, N.CreateTruncating(0.4));

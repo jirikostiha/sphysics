@@ -59,7 +59,7 @@ public static class OrbitalElements
     {
         N standardGravitationalParameter = gravitationalConstant * mass;
         N distance = GeometricVector3.Magnitude.FromCartesian(position);
-        var momentum = SpecificAngularMomentum.Eval(position, velocity);
+        var momentum = SpecificAngularMomentum.FromStateVectors(position, velocity);
 
         // e = v x h / (G * M) - r / |r|, pointing to the pericenter
         var turn = GeometricVector3.CrossProduct.FromCartesian(velocity, momentum);
@@ -76,7 +76,7 @@ public static class OrbitalElements
         // both angles about the angular momentum, so in the sense of the motion
         N argumentOfPericenter = GeometricVector3.Angle.FromCartesian(node, eccentricity, momentum);
         N argumentOfLatitude = GeometricVector3.Angle.FromCartesian(node, position, momentum);
-        N energy = SpecificOrbitalEnergy.Eval(mass, distance, velocity, gravitationalConstant);
+        N energy = SpecificOrbitalEnergy.FromVelocity(mass, distance, velocity, gravitationalConstant);
 
         return (
             SemiMajorAxis.FromSpecificOrbitalEnergy(mass, energy, gravitationalConstant),

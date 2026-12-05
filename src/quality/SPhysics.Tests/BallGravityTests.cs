@@ -59,6 +59,23 @@ public class BallGravityTests
     }
 
     [Fact]
+    public void SchwarzschildRadiusOfTheSunIsAboutThreeKilometres()
+    {
+        var radius = Sphere.Region.Radius.Schwarzschild(1.989e30, GravitationalConstant.Value, SpeedOfLight.Value);
+
+        Assert.InRange(radius, 2.95e3, 2.96e3);
+    }
+
+    [Fact]
+    public void EscapeVelocityAtTheSchwarzschildRadiusIsTheSpeedOfLight()
+    {
+        const double mass = 5.972e24;
+        var radius = Sphere.Region.Radius.Schwarzschild(mass, GravitationalConstant.Value, SpeedOfLight.Value);
+
+        Assert.Equal(1.0, CelestialMechanics.EscapeVelocity.FromMass(mass, radius, GravitationalConstant.Value) / SpeedOfLight.Value, Precision);
+    }
+
+    [Fact]
     public void IntensityInsideIsTheSlopeOfThePotential()
     {
         // g = -dphi/dr, checked by a central difference halfway to the surface

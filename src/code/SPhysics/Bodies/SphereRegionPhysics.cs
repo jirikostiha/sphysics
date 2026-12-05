@@ -55,6 +55,22 @@ public static class SphereRegionPhysics
         public N FromMass<N>(N mass, N density)
             where N : IRootFunctions<N>
             => Sphere.Radius.FromVolume(Volume.FromMass(mass, density));
+
+        /// <summary>
+        /// Schwarzschild radius of a mass, <c>2 * G * m / c^2</c>: the radius of the event horizon of a non-rotating black
+        /// hole, and of the ball a mass has to be compressed into to become one.
+        /// </summary>
+        /// <remarks>
+        /// <a href="https://en.wikipedia.org/wiki/Schwarzschild_radius">wikipedia</a>.
+        /// The radius at which <see cref="CelestialMechanics.EscapeVelocity"/> reaches the speed of light.
+        /// </remarks>
+        /// <param name="mass"> Mass of the body. </param>
+        /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
+        /// <param name="speedOfLight"> Speed of light, in the real world <see cref="SpeedOfLight.Value"/>. </param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public N Schwarzschild<N>(N mass, N gravitationalConstant, N speedOfLight)
+            where N : INumberBase<N>
+            => N.CreateTruncating(2) * gravitationalConstant * mass / (speedOfLight * speedOfLight);
     }
 
     /// <summary> Moment of inertia of a solid ball about any axis through its centre. </summary>

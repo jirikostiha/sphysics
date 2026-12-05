@@ -20,6 +20,31 @@ public class RocheLimitTests
     }
 
     [Fact]
+    public void TidalPullBalancesTheSurfaceGravityOfASatelliteAtTheRigidLimit()
+    {
+        const double satelliteRadius = 1.0, primaryMass = 2_000.0, satelliteMass = 1.0, G = 1.0;
+        var limit = RocheLimit.RigidFromMasses(satelliteRadius, primaryMass, satelliteMass);
+
+        Assert.Equal(
+            -GravitationalIntensity.Scalar(satelliteMass, satelliteRadius, G),
+            Acceleration.Tidal(primaryMass, satelliteRadius, limit, G),
+            12);
+    }
+
+    [Fact]
+    public void TidalAccelerationIsTheFirstTermOfTheDifferenceOfThePulls()
+    {
+        // the Moon on the near side of the Earth: the exact difference and the first term agree to r / d
+        const double moonMass = 7.342e22, earthRadius = 6.371e6, distance = 3.844e8, G = GravitationalConstant.Value;
+        double exact = (G * moonMass / ((distance - earthRadius) * (distance - earthRadius))) - (G * moonMass / (distance * distance));
+        double tidal = Acceleration.Tidal(moonMass, earthRadius, distance, G);
+
+        Assert.Equal(1.1e-6, tidal, 7);
+        Assert.Equal(1.0, exact / tidal, 1);
+        Assert.InRange((exact / tidal) - 1.0, 0.0, 2.0 * earthRadius / distance);
+    }
+
+    [Fact]
     public void FluidLimitOfTheMoonAroundTheEarthIsAboutEighteenThousandKilometers()
     {
         var limit = RocheLimit.Fluid(6371.0, 5513.0, 3344.0);

@@ -49,33 +49,28 @@ public static class InelasticCollision
 
     /// <summary>
     /// Velocities after a head-on collision on a line in which the bodies separate at a share of their approach speed,
-    /// <c>v1' = v1 - (1 + e) * mu * (v1 - v2) / m1</c>, <c>v2' = v2 + (1 + e) * mu * (v1 - v2) / m2</c>.
+    /// <c>v1' = v1 - (1 + e) * m2 / (m1 + m2) * (v1 - v2)</c>, <c>v2' = v2 + (1 + e) * m1 / (m1 + m2) * (v1 - v2)</c>.
     /// </summary>
     /// <remarks>
     /// <a href="https://en.wikipedia.org/wiki/Coefficient_of_restitution">wikipedia</a>.
-    /// A restitution of 1 gives <see cref="ElasticCollision.HeadOn1D{N}"/>, 0 the merged velocity
-    /// of both, as <c>MergedVelocity</c>. A body with zero mass is treated as infinite mass and its velocity is unchanged, as in
-    /// <see cref="ElasticCollision.HeadOn1D{N}"/>. The impulse acts whichever way the bodies move, so pass bodies that
+    /// A restitution of 1 gives <see cref="ElasticCollision.HeadOn1D{N}"/>, 0 the merged velocity of both.
+    /// A body of infinite mass is immovable and keeps its velocity; a massless one leaves the other undisturbed and
+    /// separates from it at <c>e</c> times their approach speed. Both massless or both infinite leave the result
+    /// undefined, NaN for a floating point type. The impulse acts whichever way the bodies move, so pass bodies that
     /// approach each other.
     /// </remarks>
-    /// <param name="m1"> Mass of the first body. </param>
+    /// <param name="m1"> Mass of the first body, <see cref="double.PositiveInfinity"/> for an immovable one. </param>
     /// <param name="v1"> Velocity of the first body before the collision. </param>
-    /// <param name="m2"> Mass of the second body. </param>
+    /// <param name="m2"> Mass of the second body, <see cref="double.PositiveInfinity"/> for an immovable one. </param>
     /// <param name="v2"> Velocity of the second body before the collision. </param>
     /// <param name="restitution"> Coefficient of restitution, see <see cref="Restitution"/>. </param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static (N V1, N V2) HeadOn1D<N>(N m1, N v1, N m2, N v2, N restitution)
-        where N : INumberBase<N>, IComparisonOperators<N, N, bool>
+        where N : INumberBase<N>
     {
-        N invMass1 = m1 > N.Zero ? N.One / m1 : N.Zero;
-        N invMass2 = m2 > N.Zero ? N.One / m2 : N.Zero;
-        N totalInverseMass = invMass1 + invMass2;
-        if (totalInverseMass <= N.Zero)
-            return (v1, v2);
+        var (share1, share2) = ReducedMass.Shares(m1, m2);
+        N change = Restitution.NormalVelocityChange(restitution, v1 - v2);
 
-        // the reduced mass is the inverse of the total inverse mass
-        N impulse = Restitution.NormalVelocityChange(restitution, v1 - v2) / totalInverseMass;
-
-        return (v1 - impulse * invMass1, v2 + impulse * invMass2);
+        return (v1 - (change * share1), v2 + (change * share2));
     }
 }

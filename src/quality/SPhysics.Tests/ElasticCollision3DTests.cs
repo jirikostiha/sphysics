@@ -5,14 +5,29 @@ namespace SPhysics.Tests;
 public class ElasticCollision3DTests
 {
     [Fact]
-    public void ResolveReturnsNullWhenBodiesDoNotOverlapOrAreImmovable()
+    public void ResolveReturnsNullWhenBodiesDoNotOverlapOrCoincide()
     {
         Assert.Null(ElasticCollision.Resolve((0.0, 0.0, 0.0), (1.0, 0.0, 0.0), 1.0, 1.0,
                                              (0.0, 0.0, 5.0), (0.0, 0.0, 0.0), 1.0, 1.0));
-        Assert.Null(ElasticCollision.Resolve((0.0, 0.0, 0.0), (0.0, 0.0, 0.0), 0.0, 1.0,
-                                             (0.0, 0.0, 1.0), (0.0, 0.0, -1.0), 0.0, 1.0));
         Assert.Null(ElasticCollision.Resolve((1.0, 2.0, 3.0), (0.0, 0.0, 0.0), 1.0, 1.0,
                                              (1.0, 2.0, 3.0), (0.0, 0.0, 0.0), 1.0, 1.0));
+    }
+
+    [Fact]
+    public void ResolveTakesTheLimitsOfZeroAndInfiniteMassAlongZ()
+    {
+        var immovable = ElasticCollision.Resolve((0.0, 0.0, 0.0), (0.0, 0.0, 0.0), double.PositiveInfinity, 1.0,
+                                                 (0.0, 0.0, 1.0), (0.0, 0.0, -1.0), 2.0, 1.0);
+        var massless = ElasticCollision.Resolve((0.0, 0.0, 0.0), (0.0, 0.0, 0.0), 0.0, 1.0,
+                                                (0.0, 0.0, 1.0), (0.0, 0.0, -1.0), 2.0, 1.0);
+        var undefined = ElasticCollision.Resolve((0.0, 0.0, 0.0), (0.0, 0.0, 0.0), 0.0, 1.0,
+                                                 (0.0, 0.0, 1.0), (0.0, 0.0, -1.0), 0.0, 1.0);
+
+        Assert.Equal((0.0, 0.0, 0.0), immovable!.Value.V1);
+        Assert.Equal((0.0, 0.0, 1.0), immovable.Value.V2);
+        Assert.Equal((0.0, 0.0, -2.0), massless!.Value.V1);
+        Assert.Equal((0.0, 0.0, -1.0), massless.Value.V2);
+        Assert.True(double.IsNaN(undefined!.Value.V1.Z));
     }
 
     [Fact]

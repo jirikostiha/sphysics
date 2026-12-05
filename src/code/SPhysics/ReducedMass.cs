@@ -28,4 +28,24 @@ public static class ReducedMass
 
         return mass1 * mass2 / (mass1 + mass2);
     }
+
+    /// <summary>
+    /// Shares of a change of the relative velocity of two bodies that each of them takes, <c>mu / m1 = m2 / (m1 + m2)</c>
+    /// and <c>mu / m2 = m1 / (m1 + m2)</c>: the two add up to 1 and the lighter body takes more.
+    /// </summary>
+    /// <remarks>
+    /// Gives the limits: an infinite, immovable body takes none and the other one all, a massless body all and the other
+    /// one none. Both massless or both infinite leave the shares undefined, NaN for a floating point type.
+    /// </remarks>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal static (N First, N Second) Shares<N>(N mass1, N mass2)
+        where N : INumberBase<N>
+    {
+        bool infinite1 = N.IsPositiveInfinity(mass1);
+        if (infinite1 != N.IsPositiveInfinity(mass2))
+            return infinite1 ? (N.Zero, N.One) : (N.One, N.Zero);
+
+        N total = mass1 + mass2;
+        return (mass2 / total, mass1 / total);
+    }
 }

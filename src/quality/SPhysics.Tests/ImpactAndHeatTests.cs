@@ -82,6 +82,7 @@ public class ImpactAndHeatTests
     [InlineData(1.0, 2.0, 1.0, -1.0)]
     [InlineData(1.0, 2.0, 3.0, 0.0)]
     [InlineData(0.0, 0.0, 1.0, -1.0)]
+    [InlineData(double.PositiveInfinity, 0.0, 1.0, -1.0)]
     public void HeadOn1DOfRestitutionOneIsElastic(double m1, double v1, double m2, double v2)
     {
         var (elastic1, elastic2) = ElasticCollision.HeadOn1D(m1, v1, m2, v2);
@@ -102,9 +103,36 @@ public class ImpactAndHeatTests
     }
 
     [Fact]
-    public void HeadOn1DLeavesTwoImmovableBodies()
+    public void HeadOn1DTakesTheLimitOfAnInfiniteMass()
     {
-        Assert.Equal((2.0, -1.0), InelasticCollision.HeadOn1D(0.0, 2.0, 0.0, -1.0, 0.5));
+        // a ball dropped on the ground: the ground keeps still, the ball comes back at e times its speed
+        Assert.Equal((0.0, 1.5), InelasticCollision.HeadOn1D(double.PositiveInfinity, 0.0, 2.0, -3.0, 0.5));
+        Assert.Equal((1.5, 0.0), InelasticCollision.HeadOn1D(2.0, -3.0, double.PositiveInfinity, 0.0, 0.5));
+    }
+
+    [Fact]
+    public void HeadOn1DTakesTheLimitOfAZeroMass()
+    {
+        // the massless body leaves the other undisturbed and separates from it at e times their approach speed
+        var (r1, r2) = InelasticCollision.HeadOn1D(0.0, 4.0, 2.0, 1.0, 0.5);
+
+        Assert.Equal(1.0, r2, Precision);
+        Assert.Equal(-0.5, r1, Precision);
+
+        var (light1, light2) = InelasticCollision.HeadOn1D(1e-12, 4.0, 2.0, 1.0, 0.5);
+        Assert.Equal(r1, light1, 10);
+        Assert.Equal(r2, light2, 10);
+    }
+
+    [Theory]
+    [InlineData(0.0)]
+    [InlineData(double.PositiveInfinity)]
+    public void HeadOn1DIsUndefinedForTwoMasslessOrTwoImmovableBodies(double mass)
+    {
+        var (r1, r2) = InelasticCollision.HeadOn1D(mass, 2.0, mass, -1.0, 0.5);
+
+        Assert.True(double.IsNaN(r1));
+        Assert.True(double.IsNaN(r2));
     }
 
     [Fact]

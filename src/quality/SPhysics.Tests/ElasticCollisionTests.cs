@@ -11,11 +11,17 @@ public class ElasticCollisionTests
                                              (5.0, 0.0), (0.0, 0.0), 1.0, 1.0));
     }
 
-    [Fact]
-    public void ResolveReturnsNullWhenBothBodiesAreImmovable()
+    [Theory]
+    [InlineData(0.0)]                         // both massless
+    [InlineData(double.PositiveInfinity)]     // both immovable
+    public void ResolveIsUndefinedForTwoMasslessOrTwoImmovableBodies(double mass)
     {
-        Assert.Null(ElasticCollision.Resolve((0.0, 0.0), (0.0, 0.0), 0.0, 1.0,
-                                             (1.0, 0.0), (-1.0, 0.0), 0.0, 1.0));
+        var result = ElasticCollision.Resolve((0.0, 0.0), (0.0, 0.0), mass, 1.0,
+                                              (1.0, 0.0), (-1.0, 0.0), mass, 1.0);
+
+        Assert.NotNull(result);
+        Assert.True(double.IsNaN(result.Value.V1.X));
+        Assert.True(double.IsNaN(result.Value.P2.X));
     }
 
     [Fact]
@@ -52,9 +58,9 @@ public class ElasticCollisionTests
     }
 
     [Fact]
-    public void ResolveTreatsZeroMassAsImmovable()
+    public void ResolveKeepsAnInfiniteMassImmovable()
     {
-        var result = ElasticCollision.Resolve((0.0, 0.0), (0.0, 0.0), 0.0, 1.0,
+        var result = ElasticCollision.Resolve((0.0, 0.0), (0.0, 0.0), double.PositiveInfinity, 1.0,
                                               (1.0, 0.0), (-1.0, 0.0), 2.0, 1.0);
 
         Assert.NotNull(result);
@@ -64,6 +70,36 @@ public class ElasticCollisionTests
         Assert.Equal(0.0, v1.X, 10);
         Assert.Equal(2.0, p2.X, 10);
         Assert.Equal(1.0, v2.X, 10);
+    }
+
+    [Fact]
+    public void ResolveBouncesAMasslessBodyOffAnUndisturbedOne()
+    {
+        var result = ElasticCollision.Resolve((0.0, 0.0), (0.0, 0.0), 0.0, 1.0,
+                                              (1.0, 0.0), (-1.0, 0.0), 2.0, 1.0);
+
+        Assert.NotNull(result);
+        var (p1, v1, p2, v2) = result.Value;
+
+        // the massless body takes all of the correction and leaves at the relative velocity reversed
+        Assert.Equal(-1.0, p1.X, 10);
+        Assert.Equal(-2.0, v1.X, 10);
+        Assert.Equal(1.0, p2.X, 10);
+        Assert.Equal(-1.0, v2.X, 10);
+    }
+
+    [Fact]
+    public void ResolveApproachesTheLimitsOfZeroAndInfiniteMass()
+    {
+        var light = ElasticCollision.Resolve((0.0, 0.0), (0.0, 0.0), 1e-12, 1.0, (1.0, 0.0), (-1.0, 0.0), 2.0, 1.0);
+        var massless = ElasticCollision.Resolve((0.0, 0.0), (0.0, 0.0), 0.0, 1.0, (1.0, 0.0), (-1.0, 0.0), 2.0, 1.0);
+        var heavy = ElasticCollision.Resolve((0.0, 0.0), (0.0, 0.0), 1e12, 1.0, (1.0, 0.0), (-1.0, 0.0), 2.0, 1.0);
+        var immovable = ElasticCollision.Resolve((0.0, 0.0), (0.0, 0.0), double.PositiveInfinity, 1.0, (1.0, 0.0), (-1.0, 0.0), 2.0, 1.0);
+
+        Assert.Equal(massless!.Value.V1.X, light!.Value.V1.X, 10);
+        Assert.Equal(massless.Value.V2.X, light.Value.V2.X, 10);
+        Assert.Equal(immovable!.Value.V1.X, heavy!.Value.V1.X, 10);
+        Assert.Equal(immovable.Value.V2.X, heavy.Value.V2.X, 10);
     }
 
     [Fact]
@@ -115,7 +151,8 @@ public class ElasticCollisionTests
     [Theory]
     [InlineData(1.0, 2.0, 1.0, -1.0, -1.0, 2.0)]   // equal masses exchange velocities
     [InlineData(1.0, 2.0, 3.0, 0.0, -1.0, 1.0)]    // ((m1-m2)v1 + 2*m2*v2) / (m1+m2)
-    [InlineData(0.0, 0.0, 1.0, -1.0, 0.0, 1.0)]    // zero mass acts as a wall
+    [InlineData(double.PositiveInfinity, 0.0, 1.0, -1.0, 0.0, 1.0)]    // infinite mass acts as a wall
+    [InlineData(0.0, 0.0, 1.0, -1.0, -2.0, -1.0)]                       // a massless body bounces off, the other goes on
     public void HeadOn1DMatchesTheClosedFormSolution(
         double m1, double v1, double m2, double v2, double expected1, double expected2)
     {

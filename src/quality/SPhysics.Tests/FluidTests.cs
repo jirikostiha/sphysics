@@ -60,6 +60,28 @@ public class FluidTests
     }
 
     [Fact]
+    public void DragCoefficientsOfBluffBodies()
+    {
+        Assert.Equal(1.05, SMath.Geometry3D.Cube.Region.DragCoefficient.FaceOn);
+        Assert.Equal(0.80, SMath.Geometry3D.Cube.Region.DragCoefficient.EdgeOn);
+        Assert.Equal(1.15, SMath.Geometry3D.Cylinder.Region.DragCoefficient.ShortAlongTheFlow);
+        Assert.Equal(0.82, SMath.Geometry3D.Cylinder.Region.DragCoefficient.LongAlongTheFlow);
+        Assert.Equal(1.2, SMath.Geometry3D.Cylinder.Region.DragCoefficient.AcrossTheFlow);
+    }
+
+    [Fact]
+    public void CubeTurnedToTheFlowByAnEdgeFallsFasterThanFaceOn()
+    {
+        // a 10 cm steel cube in air; turned by 45 degrees it shows sqrt(2) times the area but has less drag per area
+        const double edge = 0.1, mass = 7.87;
+        double faceOn = Velocity.Terminal(mass, G, AirDensity, edge * edge, SMath.Geometry3D.Cube.Region.DragCoefficient.FaceOn);
+        double edgeOn = Velocity.Terminal(mass, G, AirDensity, Math.Sqrt(2) * edge * edge, SMath.Geometry3D.Cube.Region.DragCoefficient.EdgeOn);
+
+        Assert.True(faceOn > edgeOn);
+        Assert.Equal(mass * G, DragForce.InFluid(AirDensity, faceOn, edge * edge, 1.05), 8);
+    }
+
+    [Fact]
     public void ReynoldsNumberOfWaterInPipe()
     {
         // Water at 20 °C, 1 m/s in a pipe of 0.1 m diameter

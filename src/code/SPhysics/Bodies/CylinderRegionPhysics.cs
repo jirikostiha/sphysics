@@ -14,6 +14,9 @@ public static class CylinderRegionPhysics
 
         /// <inheritdoc cref="MomentOfInertiaFormulas"/>
         public static MomentOfInertiaFormulas MomentOfInertia => default;
+
+        /// <inheritdoc cref="DragCoefficients"/>
+        public static DragCoefficients DragCoefficient => default;
     }
 
     /// <summary> Mass of a solid cylinder. </summary>
@@ -48,5 +51,29 @@ public static class CylinderRegionPhysics
         public (N Axial, N Transverse) FromDensity<N>(N density, N radius, N height)
             where N : IFloatingPoint<N>
             => FromMass(Cylinder.Region.Mass.FromDensity(density, radius, height), radius, height);
+    }
+
+    /// <summary>
+    /// Drag coefficients of a cylinder in real world, the input of <see cref="DragForce.InFluid{N}"/> with the area the
+    /// cylinder shows to the flow.
+    /// </summary>
+    /// <remarks>
+    /// <a href="https://en.wikipedia.org/wiki/Drag_coefficient">wikipedia</a>.
+    /// A cylinder across the flow goes through a drag crisis as a ball does, its coefficient falls to about 0.3 above
+    /// the Reynolds number 3 * 10^5.
+    /// </remarks>
+    public readonly struct DragCoefficients
+    {
+        /// <summary> Short cylinder along the flow, an end to it, at the Reynolds number about 10^4; the area is that of the end. </summary>
+        public double ShortAlongTheFlow => 1.15;
+
+        /// <summary> Long cylinder along the flow, an end to it, at the Reynolds number about 10^4; the area is that of the end. </summary>
+        public double LongAlongTheFlow => 0.82;
+
+        /// <summary>
+        /// Infinitely long cylinder across the flow, at the Reynolds number 10^4 to 2 * 10^5; the area is the diameter
+        /// times the length.
+        /// </summary>
+        public double AcrossTheFlow => 1.2;
     }
 }

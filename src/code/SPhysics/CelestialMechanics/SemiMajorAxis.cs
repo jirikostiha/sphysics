@@ -32,4 +32,14 @@ public static class SemiMajorAxis
         where N : INumberBase<N>
         =>
         -gravitationalConstant * mass / (N.CreateTruncating(2) * specificOrbitalEnergy);
+
+    /// <summary> Semi-major axis of an elliptic orbit from its apsides, <c>(r_p + r_a) / 2</c>. </summary>
+    /// <remarks> The inverse of <see cref="Apsis.Pericenter{N}"/> and <see cref="Apsis.Apocenter{N}"/>. </remarks>
+    /// <param name="pericenter"> Distance of the pericenter. </param>
+    /// <param name="apocenter"> Distance of the apocenter. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N FromApses<N>(N pericenter, N apocenter)
+        where N : INumberBase<N>
+        =>
+        (pericenter + apocenter) / N.CreateTruncating(2);
 }

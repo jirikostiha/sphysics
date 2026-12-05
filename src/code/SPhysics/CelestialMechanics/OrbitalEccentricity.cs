@@ -11,4 +11,13 @@ public static class OrbitalEccentricity
         =>
         N.Sqrt(N.One + N.CreateTruncating(2) * totalOrbitalEnergy * (angularMomentum * angularMomentum)
             / (reducedMass * (inverseSquare * inverseSquare)));
+
+    /// <summary> Eccentricity of an elliptic orbit from its apsides, <c>(r_a - r_p) / (r_a + r_p)</c>. </summary>
+    /// <remarks> The inverse of <see cref="Apsis.Pericenter{N}"/> and <see cref="Apsis.Apocenter{N}"/>. </remarks>
+    /// <param name="pericenter"> Distance of the pericenter. </param>
+    /// <param name="apocenter"> Distance of the apocenter. </param>
+    public static N FromApses<N>(N pericenter, N apocenter)
+        where N : INumberBase<N>
+        =>
+        (apocenter - pericenter) / (apocenter + pericenter);
 }

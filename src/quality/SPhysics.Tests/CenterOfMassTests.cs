@@ -10,7 +10,7 @@ public class CenterOfMassTests
         (double X, double Y)[] positions = [(1.0, 1.0), (3.0, 5.0)];
         double[] masses = [1.0, 3.0];
 
-        var (x, y) = CenterOfMass.Eval<double>(positions, masses);
+        var (x, y) = CenterOfMass.FromPositions<double>(positions, masses);
 
         // ((1*1) + (3*3)) / 4 = 2.5 ; ((1*1) + (5*3)) / 4 = 4
         Assert.Equal(2.5, x, 10);
@@ -23,7 +23,7 @@ public class CenterOfMassTests
         (double X, double Y, double Z)[] positions = [(1.0, 1.0, -2.0), (3.0, 5.0, 2.0)];
         double[] masses = [1.0, 3.0];
 
-        var (x, y, z) = CenterOfMass.Eval<double>(positions, masses);
+        var (x, y, z) = CenterOfMass.FromPositions<double>(positions, masses);
 
         Assert.Equal(2.5, x, 10);
         Assert.Equal(4.0, y, 10);
@@ -33,7 +33,7 @@ public class CenterOfMassTests
     [Fact]
     public void EvalWithoutMassIsNotANumber()
     {
-        var (x, y) = CenterOfMass.Eval(ReadOnlySpan<(double X, double Y)>.Empty, ReadOnlySpan<double>.Empty);
+        var (x, y) = CenterOfMass.FromPositions(ReadOnlySpan<(double X, double Y)>.Empty, ReadOnlySpan<double>.Empty);
 
         Assert.True(double.IsNaN(x));
         Assert.True(double.IsNaN(y));
@@ -42,7 +42,7 @@ public class CenterOfMassTests
     [Fact]
     public void EvalRejectsAMassMissing()
     {
-        Assert.Throws<ArgumentException>(() => CenterOfMass.Eval<double>([(1.0, 1.0), (2.0, 2.0)], [1.0]));
+        Assert.Throws<ArgumentException>(() => CenterOfMass.FromPositions<double>([(1.0, 1.0), (2.0, 2.0)], [1.0]));
     }
 
     [Fact]

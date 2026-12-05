@@ -20,7 +20,7 @@ public static class DragForce
     /// </summary>
     /// <remarks>
     /// <a href="https://en.wikipedia.org/wiki/Stokes%27_law">wikipedia</a>.
-    /// Holds for a Reynolds number well below 1, see <see cref="ReynoldsNumber.Eval{N}"/>.
+    /// Holds for a Reynolds number well below 1, see <see cref="ReynoldsNumber.FromDynamicViscosity{N}"/>.
     /// </remarks>
     /// <param name="dynamicViscosity"> Dynamic viscosity of the fluid. </param>
     /// <param name="radius"> Radius of the ball. </param>

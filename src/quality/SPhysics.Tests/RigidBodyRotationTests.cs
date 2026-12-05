@@ -58,7 +58,7 @@ public class RigidBodyRotationTests
     [Fact]
     public void InertiaTensorParallelAxisShiftsTheTensorFromTheCenterOfMass()
     {
-        var centerOfMass = CenterOfMass.Eval<double>(_positions, _masses);
+        var centerOfMass = CenterOfMass.FromPositions<double>(_positions, _masses);
         var aboutCenter = InertiaTensor.Total<double>(_positions, _masses, centerOfMass);
 
         var shifted = InertiaTensor.ParallelAxis(aboutCenter, _masses.Sum(), centerOfMass);

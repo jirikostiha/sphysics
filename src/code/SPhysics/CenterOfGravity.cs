@@ -10,7 +10,7 @@ public static class CenterOfGravity
     /// <param name="positions"> Positions of the points. </param>
     /// <param name="masses"> Masses of the points, as many as there are positions. </param>
     /// <param name="gravities"> Gravitational acceleration at each point, as many as there are positions. </param>
-    public static (N X, N Y) Eval<N>(ReadOnlySpan<(N X, N Y)> positions, ReadOnlySpan<N> masses, ReadOnlySpan<N> gravities)
+    public static (N X, N Y) FromPositions<N>(ReadOnlySpan<(N X, N Y)> positions, ReadOnlySpan<N> masses, ReadOnlySpan<N> gravities)
         where N : INumberBase<N>
     {
         SystemSpans.RequireLengths(positions.Length, masses.Length, gravities.Length);

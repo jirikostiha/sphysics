@@ -35,7 +35,7 @@ public class SystemOfBodiesTests
 
         double momentum = AngularMomentum.Total<double>(positions, velocities, masses, (0.0, 0.0));
 
-        Assert.Equal(AngularMomentum.Eval(5.0, 3.0, 2.0), momentum, 10);
+        Assert.Equal(AngularMomentum.FromVelocity(5.0, 3.0, 2.0), momentum, 10);
     }
 
     [Fact]
@@ -46,7 +46,7 @@ public class SystemOfBodiesTests
         (double X, double Y)[] spinning = [(0.0, -1.0), (0.0, 1.0)];
         (double X, double Y)[] drifting = [(7.0, -5.0), (7.0, -3.0)];
         double[] masses = [2.0, 2.0];
-        var center = CenterOfMass.Eval<double>(positions, masses);
+        var center = CenterOfMass.FromPositions<double>(positions, masses);
 
         double still = AngularMomentum.Total<double>(positions, spinning, masses, center);
         double moving = AngularMomentum.Total<double>(positions, drifting, masses, center);
@@ -86,7 +86,7 @@ public class SystemOfBodiesTests
     {
         (double X, double Y, double Z)[] positions = [(0.0, 0.0, 0.0), (0.0, 0.0, 6.0)];
         double[] masses = [1.0, 2.0];
-        var center = CenterOfMass.Eval<double>(positions, masses);
+        var center = CenterOfMass.FromPositions<double>(positions, masses);
 
         double moment = MomentOfInertia.Polar<double>(positions, masses, center);
 
@@ -101,6 +101,6 @@ public class SystemOfBodiesTests
 
         double moment = MomentOfInertia.Total<double>(positions, masses, (0.0, 0.0));
 
-        Assert.Equal(5.0, RadiusOfGyration.Eval(moment, 4.0), 10);
+        Assert.Equal(5.0, RadiusOfGyration.FromMomentOfInertia(moment, 4.0), 10);
     }
 }

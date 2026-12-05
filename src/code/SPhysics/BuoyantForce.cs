@@ -12,7 +12,7 @@ public static class BuoyantForce
     /// <param name="gravity"> Gravitational acceleration. </param>
     /// <param name="displacedVolume"> Volume of the fluid the body displaces, the submerged part of its volume. </param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N fluidDensity, N gravity, N displacedVolume)
+    public static N FromDisplacedVolume<N>(N fluidDensity, N gravity, N displacedVolume)
         where N : IMultiplyOperators<N, N, N>
         =>
         Force.FromAcceleration(Mass.FromVolume(displacedVolume, fluidDensity), gravity);

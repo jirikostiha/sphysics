@@ -16,7 +16,7 @@ namespace SPhysics;
 public static class ReducedMass
 {
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N mass1, N mass2)
+    public static N FromMasses<N>(N mass1, N mass2)
         where N : INumberBase<N>
     {
         if (N.IsPositiveInfinity(mass1))

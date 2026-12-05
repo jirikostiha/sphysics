@@ -12,7 +12,7 @@ public static class Frequency
     public const string Dimension = Time.Dimension + "-1";
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N period)
+    public static N FromPeriod<N>(N period)
         where N : INumberBase<N>
         =>
         N.One / period;

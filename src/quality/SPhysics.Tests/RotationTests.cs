@@ -9,8 +9,8 @@ public class RotationTests
     [Fact]
     public void TorqueFormulas()
     {
-        Assert.Equal(12.0, Torque.Eval(force: 3.0, leverArm: 4.0), Precision);
-        Assert.Equal(6.0, Torque.Eval(force: 3.0, leverArm: 4.0, angle: Math.PI / 6), Precision);
+        Assert.Equal(12.0, Torque.FromForce(force: 3.0, leverArm: 4.0), Precision);
+        Assert.Equal(6.0, Torque.FromForce(force: 3.0, leverArm: 4.0, angle: Math.PI / 6), Precision);
         Assert.Equal(12.0, Torque.FromAngularAcceleration(momentOfInertia: 3.0, angularAcceleration: 4.0), Precision);
         Assert.Equal(2.5, Torque.FromAngularMomentum(angularMomentumChange: 10.0, time: 4.0), Precision);
     }
@@ -18,13 +18,13 @@ public class RotationTests
     [Fact]
     public void PerpendicularForceGivesTheFullTorque()
     {
-        Assert.Equal(Torque.Eval(3.0, 4.0), Torque.Eval(3.0, 4.0, Math.PI / 2), Precision);
+        Assert.Equal(Torque.FromForce(3.0, 4.0), Torque.FromForce(3.0, 4.0, Math.PI / 2), Precision);
     }
 
     [Fact]
     public void AngularAccelerationFormulas()
     {
-        Assert.Equal(5.0, AngularAcceleration.Eval(angularVelocityChange: 10.0, time: 2.0), Precision);
+        Assert.Equal(5.0, AngularAcceleration.FromAngularVelocityChange(angularVelocityChange: 10.0, time: 2.0), Precision);
         Assert.Equal(2.5, AngularAcceleration.FromTorque(torque: 10.0, momentOfInertia: 4.0), Precision);
         Assert.Equal(2.5, AngularAcceleration.FromTangentialAcceleration(tangentialAcceleration: 10.0, radius: 4.0), Precision);
     }
@@ -40,8 +40,8 @@ public class RotationTests
     [Fact]
     public void WorkFormulas()
     {
-        Assert.Equal(12.0, Work.Eval(force: 3.0, displacement: 4.0), Precision);
-        Assert.Equal(6.0, Work.Eval(force: 3.0, displacement: 4.0, angle: Math.PI / 3), Precision);
+        Assert.Equal(12.0, Work.FromForce(force: 3.0, displacement: 4.0), Precision);
+        Assert.Equal(6.0, Work.FromForce(force: 3.0, displacement: 4.0, angle: Math.PI / 3), Precision);
         Assert.Equal(12.0, Work.FromTorque(torque: 3.0, angle: 4.0), Precision);
         Assert.Equal(12.0, Work.FromPower(power: 3.0, time: 4.0), Precision);
     }
@@ -49,7 +49,7 @@ public class RotationTests
     [Fact]
     public void ForcePerpendicularToTheDisplacementDoesNoWork()
     {
-        Assert.Equal(0.0, Work.Eval(3.0, 4.0, Math.PI / 2), Precision);
+        Assert.Equal(0.0, Work.FromForce(3.0, 4.0, Math.PI / 2), Precision);
     }
 
     [Fact]

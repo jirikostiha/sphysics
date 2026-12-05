@@ -11,7 +11,7 @@ public class CenterOfGravityTests
         double[] masses = [1.0, 3.0];
         double[] gravities = [2.0, 2.0];
 
-        var (x, y) = CenterOfGravity.Eval<double>(positions, masses, gravities);
+        var (x, y) = CenterOfGravity.FromPositions<double>(positions, masses, gravities);
 
         // ((1*1*2) + (3*3*2)) / 8 = 2.5 ; ((1*1*2) + (5*3*2)) / 8 = 4
         Assert.Equal(2.5, x, 10);
@@ -25,7 +25,7 @@ public class CenterOfGravityTests
         double[] masses = [1.0, 1.0];
         double[] gravities = [1.0, 3.0];
 
-        var (x, _) = CenterOfGravity.Eval<double>(positions, masses, gravities);
+        var (x, _) = CenterOfGravity.FromPositions<double>(positions, masses, gravities);
 
         Assert.Equal(3.0, x, 10);
     }

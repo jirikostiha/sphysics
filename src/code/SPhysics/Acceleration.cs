@@ -13,7 +13,7 @@ public static class Acceleration
 
     /// <summary> Acceleration as a change of velocity over a time span. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N velocityChange, N time)
+    public static N FromVelocityChange<N>(N velocityChange, N time)
         where N : IDivisionOperators<N, N, N>
         =>
         velocityChange / time;

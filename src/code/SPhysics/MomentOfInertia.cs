@@ -19,7 +19,7 @@ public static class MomentOfInertia
     public const string DefaultSymbol = "I";
     public const string Dimension = Mass.Dimension + " " + Length.Dimension + "+2";
 
-    public static N Eval<N>(N angularMomentum, N angularVelocity)
+    public static N FromAngularMomentum<N>(N angularMomentum, N angularVelocity)
         where N : IDivisionOperators<N, N, N>
         =>
         angularMomentum / angularVelocity;
@@ -61,7 +61,7 @@ public static class MomentOfInertia
     public static N TwoPoints<N>(N mass1, N mass2, N distance)
         where N : INumberBase<N>
         =>
-        ReducedMass.Eval(mass1, mass2) * (distance * distance);
+        ReducedMass.FromMasses(mass1, mass2) * (distance * distance);
 
     /// <summary>
     /// Point masses in a plane about the axis through <paramref name="origin"/> perpendicular to the plane,

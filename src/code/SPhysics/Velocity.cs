@@ -59,7 +59,7 @@ public static class Velocity
 
     /// <summary> Average velocity over a distance travelled in a time span. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N distance, N time)
+    public static N Average<N>(N distance, N time)
         where N : IDivisionOperators<N, N, N>
         =>
         distance / time;

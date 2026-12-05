@@ -13,14 +13,14 @@ public static class Torque
 
     /// <summary> Torque of a force acting perpendicular to the lever arm. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N force, N leverArm)
+    public static N FromForce<N>(N force, N leverArm)
         where N : IMultiplyOperators<N, N, N>
         =>
         force * leverArm;
 
     /// <summary> Torque of a force acting at an angle in rads to the lever arm, <c>r * F * sin(theta)</c>. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N force, N leverArm, N angle)
+    public static N FromForce<N>(N force, N leverArm, N angle)
         where N : ITrigonometricFunctions<N>
         =>
         force * leverArm * N.Sin(angle);

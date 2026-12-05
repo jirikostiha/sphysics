@@ -21,7 +21,7 @@ public class ImpactAndHeatTests
         // head-on: body 1 at 4 against body 2 at rest, e = 0.5
         const double mass1 = 2.0, mass2 = 6.0, restitution = 0.5;
         double approach = 0.0 - 4.0;
-        double impulse = Restitution.Impulse(restitution, ReducedMass.Eval(mass1, mass2), approach);
+        double impulse = Restitution.Impulse(restitution, ReducedMass.FromMasses(mass1, mass2), approach);
 
         double velocity1 = 4.0 + (impulse / mass1);
         double velocity2 = 0.0 - (impulse / mass2);
@@ -41,11 +41,11 @@ public class ImpactAndHeatTests
     public void AbsorbedShareIsTheEnergyAnImpactLosesInTheFrameOfTheCenterOfMass()
     {
         const double mass1 = 2.0, mass2 = 6.0, restitution = 0.5;
-        double impulse = Restitution.Impulse(restitution, ReducedMass.Eval(mass1, mass2), -4.0);
+        double impulse = Restitution.Impulse(restitution, ReducedMass.FromMasses(mass1, mass2), -4.0);
         double before = KineticEnergy.Linear(mass1, 4.0);
         double after = KineticEnergy.Linear(mass1, 4.0 + (impulse / mass1)) + KineticEnergy.Linear(mass2, -impulse / mass2);
 
-        Assert.Equal(Restitution.AbsorbedEnergyShare(restitution) * KineticEnergy.Linear(ReducedMass.Eval(mass1, mass2), 4.0), before - after, Precision);
+        Assert.Equal(Restitution.AbsorbedEnergyShare(restitution) * KineticEnergy.Linear(ReducedMass.FromMasses(mass1, mass2), 4.0), before - after, Precision);
     }
 
     [Fact]
@@ -139,13 +139,13 @@ public class ImpactAndHeatTests
     public void ImpulseIsTheChangeOfMomentum()
     {
         Assert.Equal(-12.0, Impulse.FromMomentum(initialMomentum: 8.0, finalMomentum: -4.0), Precision);
-        Assert.Equal(Impulse.Eval(3.0, 4.0), Impulse.FromMomentum(1.0, 1.0 + Impulse.Eval(3.0, 4.0)), Precision);
+        Assert.Equal(Impulse.FromForce(3.0, 4.0), Impulse.FromMomentum(1.0, 1.0 + Impulse.FromForce(3.0, 4.0)), Precision);
     }
 
     [Fact]
     public void CenterOfMassOfTwoPointsLiesOnTheLineBetweenThem()
     {
-        var center = CenterOfMass.Eval((0.0, 0.0, 0.0), 3.0, (4.0, 8.0, -4.0), 1.0);
+        var center = CenterOfMass.FromPositions((0.0, 0.0, 0.0), 3.0, (4.0, 8.0, -4.0), 1.0);
 
         Assert.Equal((1.0, 2.0, -1.0), center);
     }

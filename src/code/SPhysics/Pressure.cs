@@ -13,7 +13,7 @@ public static class Pressure
 
     /// <summary> Pressure as a force distributed over an area. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N force, N area)
+    public static N FromForce<N>(N force, N area)
         where N : IDivisionOperators<N, N, N>
         =>
         force / area;

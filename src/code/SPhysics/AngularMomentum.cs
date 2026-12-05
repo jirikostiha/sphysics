@@ -12,7 +12,7 @@ public static class AngularMomentum
 {
     //scalar
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N mass, N velocity, N radius)
+    public static N FromVelocity<N>(N mass, N velocity, N radius)
         where N : IMultiplyOperators<N, N, N>
         =>
         mass * velocity * radius;

@@ -13,7 +13,7 @@ public static class AbsorbedDose
 
     /// <summary> Absorbed dose as the energy deposited per unit mass. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N energy, N mass)
+    public static N FromEnergy<N>(N energy, N mass)
         where N : IDivisionOperators<N, N, N>
         =>
         energy / mass;

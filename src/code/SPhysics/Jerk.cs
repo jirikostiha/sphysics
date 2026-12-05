@@ -13,7 +13,7 @@ public static class Jerk
 
     /// <summary> Jerk as a change of acceleration over a time span. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N accelerationChange, N time)
+    public static N FromAccelerationChange<N>(N accelerationChange, N time)
         where N : IDivisionOperators<N, N, N>
         =>
         accelerationChange / time;

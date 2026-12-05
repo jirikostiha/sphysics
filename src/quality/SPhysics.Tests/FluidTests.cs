@@ -12,7 +12,7 @@ public class FluidTests
     public void BuoyantForceEqualsWeightOfDisplacedFluid()
     {
         // A litre of water displaced weighs 9.81 N
-        Assert.Equal(9.81, BuoyantForce.Eval(fluidDensity: WaterDensity, gravity: G, displacedVolume: 0.001), 10);
+        Assert.Equal(9.81, BuoyantForce.FromDisplacedVolume(fluidDensity: WaterDensity, gravity: G, displacedVolume: 0.001), 10);
     }
 
     [Fact]
@@ -28,7 +28,7 @@ public class FluidTests
         const double area = 0.3, top = 2.0, height = 0.5;
         var lift = (Pressure.Hydrostatic(WaterDensity, G, top + height) - Pressure.Hydrostatic(WaterDensity, G, top)) * area;
 
-        Assert.Equal(BuoyantForce.Eval(WaterDensity, G, area * height), lift, 8);
+        Assert.Equal(BuoyantForce.FromDisplacedVolume(WaterDensity, G, area * height), lift, 8);
     }
 
     [Fact]
@@ -49,7 +49,7 @@ public class FluidTests
         var terminal = 2.0 / 9.0 * (ballDensity - fluidDensity) * G * radius * radius / viscosity;
 
         Assert.Equal((ballDensity - fluidDensity) * volume * G, DragForce.Stokes(viscosity, radius, terminal), 12);
-        Assert.True(ReynoldsNumber.Eval(fluidDensity, terminal, 2 * radius, viscosity) < 1.0);
+        Assert.True(ReynoldsNumber.FromDynamicViscosity(fluidDensity, terminal, 2 * radius, viscosity) < 1.0);
     }
 
     [Fact]
@@ -63,13 +63,13 @@ public class FluidTests
     public void ReynoldsNumberOfWaterInPipe()
     {
         // Water at 20 °C, 1 m/s in a pipe of 0.1 m diameter
-        Assert.Equal(99_800.0, ReynoldsNumber.Eval(fluidDensity: 998.0, flowVelocity: 1.0, characteristicLength: 0.1, dynamicViscosity: 1.0e-3), 6);
+        Assert.Equal(99_800.0, ReynoldsNumber.FromDynamicViscosity(fluidDensity: 998.0, flowVelocity: 1.0, characteristicLength: 0.1, dynamicViscosity: 1.0e-3), 6);
     }
 
     [Fact]
     public void FormulasAreGenericOverFloat()
     {
         Assert.Equal(98_100f, Pressure.Hydrostatic(1_000f, 9.81f, 10f), 1);
-        Assert.Equal(9.81f, BuoyantForce.Eval(1_000f, 9.81f, 0.001f), 4);
+        Assert.Equal(9.81f, BuoyantForce.FromDisplacedVolume(1_000f, 9.81f, 0.001f), 4);
     }
 }

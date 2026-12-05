@@ -13,14 +13,14 @@ public static class Work
 
     /// <summary> Work of a constant force along a displacement in its direction. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N force, N displacement)
+    public static N FromForce<N>(N force, N displacement)
         where N : IMultiplyOperators<N, N, N>
         =>
         force * displacement;
 
     /// <summary> Work of a constant force at an angle in rads to the displacement, <c>F * d * cos(theta)</c>. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N force, N displacement, N angle)
+    public static N FromForce<N>(N force, N displacement, N angle)
         where N : ITrigonometricFunctions<N>
         =>
         force * displacement * N.Cos(angle);

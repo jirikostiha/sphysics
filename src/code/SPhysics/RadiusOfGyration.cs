@@ -15,7 +15,7 @@ public static class RadiusOfGyration
     /// <param name="momentOfInertia"> Moment of inertia about the axis or point. </param>
     /// <param name="mass"> Total mass. </param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N momentOfInertia, N mass)
+    public static N FromMomentOfInertia<N>(N momentOfInertia, N mass)
         where N : IRootFunctions<N>
         =>
         N.Sqrt(momentOfInertia / mass);

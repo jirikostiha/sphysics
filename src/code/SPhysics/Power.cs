@@ -13,7 +13,7 @@ public static class Power
 
     /// <summary> Power as work done over a time span. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N work, N time)
+    public static N FromWork<N>(N work, N time)
         where N : IDivisionOperators<N, N, N>
         =>
         work / time;

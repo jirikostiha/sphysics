@@ -17,7 +17,7 @@ public static class ReynoldsNumber
     /// <param name="characteristicLength"> Characteristic length, for example the diameter of a sphere or a pipe. </param>
     /// <param name="dynamicViscosity"> Dynamic viscosity of the fluid. </param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N fluidDensity, N flowVelocity, N characteristicLength, N dynamicViscosity)
+    public static N FromDynamicViscosity<N>(N fluidDensity, N flowVelocity, N characteristicLength, N dynamicViscosity)
         where N : IMultiplyOperators<N, N, N>, IDivisionOperators<N, N, N>
         =>
         fluidDensity * flowVelocity * characteristicLength / dynamicViscosity;

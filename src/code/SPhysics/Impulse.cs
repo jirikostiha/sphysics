@@ -13,7 +13,7 @@ public static class Impulse
 
     /// <summary> Impulse of a constant force acting over a time span. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N force, N time)
+    public static N FromForce<N>(N force, N time)
         where N : IMultiplyOperators<N, N, N>
         =>
         force * time;

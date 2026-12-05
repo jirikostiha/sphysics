@@ -13,7 +13,7 @@ public static class AngularAcceleration
 
     /// <summary> Angular acceleration as a change of angular velocity over a time span. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Eval<N>(N angularVelocityChange, N time)
+    public static N FromAngularVelocityChange<N>(N angularVelocityChange, N time)
         where N : IDivisionOperators<N, N, N>
         =>
         angularVelocityChange / time;

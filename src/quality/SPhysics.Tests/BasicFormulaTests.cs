@@ -7,7 +7,7 @@ public class BasicFormulaTests
     [Fact]
     public void AccelerationFormulas()
     {
-        Assert.Equal(5.0, Acceleration.Eval(velocityChange: 10.0, time: 2.0), 10);
+        Assert.Equal(5.0, Acceleration.FromVelocityChange(velocityChange: 10.0, time: 2.0), 10);
         Assert.Equal(2.5, Acceleration.FromForce(force: 10.0, mass: 4.0), 10);
     }
 
@@ -51,7 +51,7 @@ public class BasicFormulaTests
     [Fact]
     public void VelocityAndDistanceFormulas()
     {
-        Assert.Equal(2.5, Velocity.Eval(distance: 10.0, time: 4.0), 10);
+        Assert.Equal(2.5, Velocity.Average(distance: 10.0, time: 4.0), 10);
         Assert.Equal(2.5, Velocity.FromMomentum(momentum: 10.0, mass: 4.0), 10);
         Assert.Equal(3.0, Velocity.FromKineticEnergy(kineticEnergy: 18.0, mass: 4.0), 10);
         Assert.Equal(12.0, Distance.FromVelocity(velocity: 3.0, time: 4.0), 10);
@@ -115,10 +115,10 @@ public class BasicFormulaTests
     [Fact]
     public void ReducedMassFormulas()
     {
-        Assert.Equal(2.4, ReducedMass.Eval(mass1: 4.0, mass2: 6.0), 10);
+        Assert.Equal(2.4, ReducedMass.FromMasses(mass1: 4.0, mass2: 6.0), 10);
 
         // A body much heavier than its partner leaves the partner's own mass.
-        Assert.Equal(1.0, ReducedMass.Eval(mass1: 1.0, mass2: 1e15), 10);
+        Assert.Equal(1.0, ReducedMass.FromMasses(mass1: 1.0, mass2: 1e15), 10);
     }
 
     [Theory]
@@ -130,23 +130,23 @@ public class BasicFormulaTests
     [InlineData(double.PositiveInfinity, double.PositiveInfinity, double.PositiveInfinity)]
     public void ReducedMassTakesTheLimitsOfZeroAndInfiniteMass(double mass1, double mass2, double expected)
     {
-        Assert.Equal(expected, ReducedMass.Eval(mass1, mass2));
+        Assert.Equal(expected, ReducedMass.FromMasses(mass1, mass2));
     }
 
     [Fact]
     public void MomentumAndImpulseFormulas()
     {
         Assert.Equal(2.5, Force.FromMomentum(momentumChange: 10.0, time: 4.0), 10);
-        Assert.Equal(12.0, Impulse.Eval(force: 3.0, time: 4.0), 10);
+        Assert.Equal(12.0, Impulse.FromForce(force: 3.0, time: 4.0), 10);
     }
 
     [Fact]
     public void PowerAndPressureFormulas()
     {
-        Assert.Equal(2.5, Power.Eval(work: 10.0, time: 4.0), 10);
+        Assert.Equal(2.5, Power.FromWork(work: 10.0, time: 4.0), 10);
         Assert.Equal(12.0, Power.FromForce(force: 3.0, velocity: 4.0), 10);
-        Assert.Equal(2.5, Pressure.Eval(force: 10.0, area: 4.0), 10);
-        Assert.Equal(2.5, AbsorbedDose.Eval(energy: 10.0, mass: 4.0), 10);
+        Assert.Equal(2.5, Pressure.FromForce(force: 10.0, area: 4.0), 10);
+        Assert.Equal(2.5, AbsorbedDose.FromEnergy(energy: 10.0, mass: 4.0), 10);
     }
 
     [Fact]
@@ -164,7 +164,7 @@ public class BasicFormulaTests
     public void PeriodAndFrequencyAreInverses()
     {
         Assert.Equal(0.25, Time.FromFrequency(4.0), 10);
-        Assert.Equal(4.0, Frequency.Eval(Time.FromFrequency(4.0)), 10);
+        Assert.Equal(4.0, Frequency.FromPeriod(Time.FromFrequency(4.0)), 10);
     }
 
     [Fact]

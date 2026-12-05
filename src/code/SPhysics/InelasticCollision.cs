@@ -18,14 +18,14 @@ public static class InelasticCollision
     public static (N X, N Y) MergedVelocity<N>((N X, N Y) velocity1, N mass1, (N X, N Y) velocity2, N mass2)
         where N : INumberBase<N>
         =>
-        CenterOfMass.Eval(velocity1, mass1, velocity2, mass2);
+        CenterOfMass.FromPositions(velocity1, mass1, velocity2, mass2);
 
     /// <summary> Velocity of the merged body in space, the velocity of the center of mass of the two. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static (N X, N Y, N Z) MergedVelocity<N>((N X, N Y, N Z) velocity1, N mass1, (N X, N Y, N Z) velocity2, N mass2)
         where N : INumberBase<N>
         =>
-        CenterOfMass.Eval(velocity1, mass1, velocity2, mass2);
+        CenterOfMass.FromPositions(velocity1, mass1, velocity2, mass2);
 
     /// <summary>
     /// Kinetic energy the merging turns into heat in a plane, <c>mu * |v1 - v2|^2 / 2</c>: all of the energy of the
@@ -35,7 +35,7 @@ public static class InelasticCollision
     public static N EnergyLoss<N>((N X, N Y) velocity1, N mass1, (N X, N Y) velocity2, N mass2)
         where N : INumberBase<N>
         =>
-        KineticEnergy.Linear(ReducedMass.Eval(mass1, mass2), GeometricVector2.Direction.FromCartesian(velocity2, velocity1));
+        KineticEnergy.Linear(ReducedMass.FromMasses(mass1, mass2), GeometricVector2.Direction.FromCartesian(velocity2, velocity1));
 
     /// <summary>
     /// Kinetic energy the merging turns into heat in space, <c>mu * |v1 - v2|^2 / 2</c>: all of the energy of the
@@ -45,7 +45,7 @@ public static class InelasticCollision
     public static N EnergyLoss<N>((N X, N Y, N Z) velocity1, N mass1, (N X, N Y, N Z) velocity2, N mass2)
         where N : INumberBase<N>
         =>
-        KineticEnergy.Linear(ReducedMass.Eval(mass1, mass2), GeometricVector3.Direction.FromCartesian(velocity2, velocity1));
+        KineticEnergy.Linear(ReducedMass.FromMasses(mass1, mass2), GeometricVector3.Direction.FromCartesian(velocity2, velocity1));
 
     /// <summary>
     /// Velocities after a head-on collision on a line in which the bodies separate at a share of their approach speed,

@@ -1,6 +1,6 @@
 ---
 name: sphysics
-description: "SPhysics rules: static classes only, and empty readonly structs that group the formulas of a body. Always in force in this repository."
+description: "SPhysics rules: static classes only, empty readonly structs that group the formulas of a body, and FromX names over Eval. Always in force in this repository."
 load: always
 applyTo: "**"
 ---
@@ -21,3 +21,9 @@ fields and no state.
 A formula that relates to a body is an extension of the SMath shape the body is made of, never a
 class of its own: a solid ball extends `Sphere.Region`, a disc `Circle.Region`. Geometry, such as an
 area or a volume, stays in SMath and is reused, not repeated.
+
+## SPH-03 · Methods are named by their input
+
+A formula is named `FromX` after the quantity X it computes from, `Velocity.FromMomentum(p, m)`, never the
+generic `Eval`. A variant of the quantity takes an adjective instead, `KineticEnergy.Linear`, `Force.Centripetal`,
+and a sum over spans of bodies `Total`.

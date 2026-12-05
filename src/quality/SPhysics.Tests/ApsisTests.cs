@@ -32,6 +32,23 @@ public class ApsisTests
         Assert.Equal(eccentricity, OrbitalEccentricity.FromApses(pericenter, apocenter), 12);
     }
 
+    [Theory]
+    [InlineData(0.0)]
+    [InlineData(0.6)]
+    public void EccentricityFromTheOrbitalEnergyMatchesTheApsides(double eccentricity)
+    {
+        // two bodies at the pericenter of their relative orbit, where the velocity is perpendicular to the radius
+        const double mass1 = 3.0, mass2 = 2.0, semiMajorAxis = 5.0, G = 1.5;
+        double reducedMass = ReducedMass.FromMasses(mass1, mass2);
+        double pericenter = Apsis.Pericenter(semiMajorAxis, eccentricity);
+        double speed = OrbitalVelocity.VisViva(mass1 + mass2, pericenter, semiMajorAxis, G);
+
+        double energy = KineticEnergy.Linear(reducedMass, speed) + GravitationalEnergy.FromMasses(mass1, mass2, pericenter, G);
+        double angularMomentum = reducedMass * pericenter * speed;
+
+        Assert.Equal(eccentricity, OrbitalEccentricity.FromOrbitalEnergy(reducedMass, energy, angularMomentum, G * mass1 * mass2), 7);
+    }
+
     [Fact]
     public void EccentricityOfAnOrbitTouchingTheFocusIsOne()
         => Assert.Equal(1.0, OrbitalEccentricity.FromApses(0.0, 4.0), 12);

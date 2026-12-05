@@ -164,4 +164,17 @@ public class BasicFormulaTests
         Assert.Equal(System.Math.PI, AngularVelocity.FromPeriod(2.0), 10);
         Assert.Equal(1.0, Frequency.FromAngularVelocity(full), 10);
     }
+
+    [Fact]
+    public void HarmonicOscillatorFrequencies()
+    {
+        // k / m = 4 pi^2 and g / L = 4 pi^2 oscillate once a second
+        var fourPiSquared = 4 * Math.PI * Math.PI;
+
+        Assert.Equal(1.0, Frequency.Spring(springConstant: 2 * fourPiSquared, mass: 2.0), 10);
+        Assert.Equal(1.0, Frequency.Pendulum(length: 9.81 / fourPiSquared, gravity: 9.81), 10);
+
+        // A metre long pendulum on the Earth swings in about 2 s
+        Assert.Equal(2.006, Time.FromFrequency(Frequency.Pendulum(1.0, 9.81)), 3);
+    }
 }

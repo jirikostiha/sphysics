@@ -3,9 +3,14 @@ using System.Runtime.CompilerServices;
 
 namespace SPhysics;
 
-/// <summary>Distance</summary>
+/// <summary>Distance quantity, a length travelled or between two points.</summary>
+/// <remarks><a href="https://en.wikipedia.org/wiki/Distance">wikipedia</a></remarks>
 public static class Distance
 {
+    public const string Name = "distance";
+    public const string DefaultSymbol = "d";
+    public const string Dimension = Length.Dimension;
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static N FromGravitation<N>(N mass1, N mass2, N force, N gravitationalConstant)
         where N : IRootFunctions<N>

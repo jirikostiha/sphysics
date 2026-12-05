@@ -7,6 +7,10 @@ namespace SPhysics;
 /// <remarks><a href="https://en.wikipedia.org/wiki/Angular_velocity">wikipedia</a></remarks>
 public static class AngularVelocity
 {
+    public const string Name = "angular velocity";
+    public const string DefaultSymbol = "ω";
+    public const string Dimension = Time.Dimension + "-1";
+
     /// <summary> Angular velocity of a point moving at <paramref name="velocity"/> on a circle of <paramref name="radius"/>, <c>v / r</c>. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static N FromLinearVelocity<N>(N velocity, N radius)

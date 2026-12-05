@@ -27,6 +27,23 @@ public class QuantityMetadataTests
         Assert.True(char.IsLower(name[0]) || ProperNames.Any(name.StartsWith), name);
     }
 
+    [Theory]
+    [MemberData(nameof(Quantities))]
+    public void DimensionIsDeclared(string quantity)
+        => Assert.False(string.IsNullOrWhiteSpace(Quantity.Constant(quantity, "Dimension")));
+
+    [Theory]
+    [InlineData(nameof(AngularMomentum), "L", "M L+2 T-1")]
+    [InlineData(nameof(AngularVelocity), "ω", "T-1")]
+    [InlineData(nameof(Density), "ρ", "M L-3")]
+    [InlineData(nameof(Distance), "d", "L")]
+    [InlineData(nameof(PotentialEnergy), "U", "M L+2 T-2")]
+    public void QuantitiesDeclareTheirSymbolAndDimension(string quantity, string symbol, string dimension)
+    {
+        Assert.Equal(symbol, Quantity.Constant(quantity, "DefaultSymbol"));
+        Assert.Equal(dimension, Quantity.Constant(quantity, "Dimension"));
+    }
+
     private static class Quantity
     {
         // every type of the library that declares a quantity name

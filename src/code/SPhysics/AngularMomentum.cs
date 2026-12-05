@@ -10,6 +10,10 @@ namespace SPhysics;
 /// <remarks><a href="https://en.wikipedia.org/wiki/Angular_momentum">wikipedia</a></remarks>
 public static class AngularMomentum
 {
+    public const string Name = "angular momentum";
+    public const string DefaultSymbol = "L";
+    public const string Dimension = Mass.Dimension + " " + Length.Dimension + "+2 " + Time.Dimension + "-1";
+
     //scalar
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static N FromVelocity<N>(N mass, N velocity, N radius)

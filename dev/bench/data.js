@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796552641719,
+  "lastUpdate": 1796552721629,
   "repoUrl": "https://github.com/jirikostiha/sphysics",
   "entries": {
     "Benchmark.Net": [
@@ -5810,6 +5810,36 @@ window.BENCHMARK_DATA = {
             "value": 3094293.8877604166,
             "unit": "ns",
             "range": "± 17496.914185147387"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "committer": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "distinct": true,
+          "id": "8b4e0d6fe26122de808151f3dcecef78fa5aca21",
+          "message": "product: bump to version 0.15.0-dev",
+          "timestamp": "2026-12-06T11:13:58+01:00",
+          "tree_id": "cb5d32cffcc59b57d46debaab12adae3b4bbbfd2",
+          "url": "https://github.com/jirikostiha/sphysics/commit/8b4e0d6fe26122de808151f3dcecef78fa5aca21"
+        },
+        "date": 1796552721061,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "SPhysics.GravitationalForceBenchmark.Outside",
+            "value": 10588.71184363732,
+            "unit": "ns",
+            "range": "± 12.66851171957635"
           }
         ]
       }

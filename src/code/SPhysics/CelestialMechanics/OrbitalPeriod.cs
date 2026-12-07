@@ -13,6 +13,16 @@ public static class OrbitalPeriod
         =>
         N.CreateTruncating(2) * N.Pi * N.Sqrt(semiMajorAxis * semiMajorAxis * semiMajorAxis / (gravitationalConstant * mass));
 
+    /// <summary> Two bodies orbiting each other, Kepler's third law <c>2 * pi * sqrt(a^3 / (G * (m1 + m2)))</c>. </summary>
+    /// <param name="mass1"> Mass of the first body. </param>
+    /// <param name="mass2"> Mass of the second body. </param>
+    /// <param name="semiMajorAxis"> Semi-major axis of the relative orbit. </param>
+    /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
+    public static N FromSemiMajorAxis<N>(N mass1, N mass2, N semiMajorAxis, N gravitationalConstant)
+        where N : ITrigonometricFunctions<N>, IRootFunctions<N>
+        =>
+        FromSemiMajorAxis(mass1 + mass2, semiMajorAxis, gravitationalConstant);
+
     /// <summary>
     /// Synodic period of two bodies orbiting the same central body in the same sense, the time between their
     /// alignments with it, <c>1 / |1 / T1 - 1 / T2|</c>.

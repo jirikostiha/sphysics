@@ -28,4 +28,52 @@ public static class OrbitalVelocity
         where N : IRootFunctions<N>
         =>
         N.Sqrt(gravitationalConstant * mass * (N.CreateTruncating(2) / distance - N.One / semiMajorAxis));
+
+    /// <summary> Speed at the pericenter, the highest on the orbit, <c>sqrt(G * M / a * (1 + e) / (1 - e))</c>. </summary>
+    /// <remarks> Holds on a hyperbolic orbit too, whose semi-major axis is negative. </remarks>
+    /// <param name="mass"> Mass of the central body; the sum of both masses for a body that is not small. </param>
+    /// <param name="semiMajorAxis"> Semi-major axis of the orbit. </param>
+    /// <param name="eccentricity"> Orbital eccentricity. </param>
+    /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N Pericenter<N>(N mass, N semiMajorAxis, N eccentricity, N gravitationalConstant)
+        where N : IRootFunctions<N>
+        =>
+        N.Sqrt(gravitationalConstant * mass / semiMajorAxis * (N.One + eccentricity) / (N.One - eccentricity));
+
+    /// <summary> Speed at the apocenter, the lowest on the orbit, <c>sqrt(G * M / a * (1 - e) / (1 + e))</c>. </summary>
+    /// <remarks> Only an elliptic orbit, 0 &lt;= e &lt; 1, has one. </remarks>
+    /// <param name="mass"> Mass of the central body; the sum of both masses for a body that is not small. </param>
+    /// <param name="semiMajorAxis"> Semi-major axis of the orbit. </param>
+    /// <param name="eccentricity"> Orbital eccentricity. </param>
+    /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N Apocenter<N>(N mass, N semiMajorAxis, N eccentricity, N gravitationalConstant)
+        where N : IRootFunctions<N>
+        =>
+        N.Sqrt(gravitationalConstant * mass / semiMajorAxis * (N.One - eccentricity) / (N.One + eccentricity));
+
+    /// <summary> Radial component of the velocity, along the radius away from the central body, <c>sqrt(G * M / p) * e * sin(v)</c>. </summary>
+    /// <param name="mass"> Mass of the central body; the sum of both masses for a body that is not small. </param>
+    /// <param name="semiLatusRectum"> Semi-latus rectum of the orbit, see <see cref="SemiLatusRectum"/>. </param>
+    /// <param name="eccentricity"> Orbital eccentricity. </param>
+    /// <param name="trueAnomaly"> True anomaly in radians. </param>
+    /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N Radial<N>(N mass, N semiLatusRectum, N eccentricity, N trueAnomaly, N gravitationalConstant)
+        where N : IRootFunctions<N>, ITrigonometricFunctions<N>
+        =>
+        N.Sqrt(gravitationalConstant * mass / semiLatusRectum) * eccentricity * N.Sin(trueAnomaly);
+
+    /// <summary> Transverse component of the velocity, perpendicular to the radius in the sense of the motion, <c>sqrt(G * M / p) * (1 + e * cos(v))</c>. </summary>
+    /// <param name="mass"> Mass of the central body; the sum of both masses for a body that is not small. </param>
+    /// <param name="semiLatusRectum"> Semi-latus rectum of the orbit, see <see cref="SemiLatusRectum"/>. </param>
+    /// <param name="eccentricity"> Orbital eccentricity. </param>
+    /// <param name="trueAnomaly"> True anomaly in radians. </param>
+    /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N Transverse<N>(N mass, N semiLatusRectum, N eccentricity, N trueAnomaly, N gravitationalConstant)
+        where N : IRootFunctions<N>, ITrigonometricFunctions<N>
+        =>
+        N.Sqrt(gravitationalConstant * mass / semiLatusRectum) * (N.One + eccentricity * N.Cos(trueAnomaly));
 }

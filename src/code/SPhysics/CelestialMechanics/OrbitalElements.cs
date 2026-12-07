@@ -57,16 +57,9 @@ public static class OrbitalElements
         (N X, N Y, N Z) position, (N X, N Y, N Z) velocity, N mass, N gravitationalConstant)
         where N : IFloatingPointIeee754<N>
     {
-        N standardGravitationalParameter = gravitationalConstant * mass;
         N distance = GeometricVector3.Magnitude.FromCartesian(position);
         var momentum = SpecificAngularMomentum.FromStateVectors(position, velocity);
-
-        // e = v x h / (G * M) - r / |r|, pointing to the pericenter
-        var turn = GeometricVector3.CrossProduct.FromCartesian(velocity, momentum);
-        (N X, N Y, N Z) eccentricity = (
-            turn.X / standardGravitationalParameter - position.X / distance,
-            turn.Y / standardGravitationalParameter - position.Y / distance,
-            turn.Z / standardGravitationalParameter - position.Z / distance);
+        var eccentricity = EccentricityVector.FromStateVectors(position, velocity, mass, gravitationalConstant);
 
         // the line of nodes Z x h points to the ascending node
         (N X, N Y, N Z) node = momentum.X == N.Zero && momentum.Y == N.Zero

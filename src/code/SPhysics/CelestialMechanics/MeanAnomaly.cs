@@ -26,4 +26,14 @@ public static class MeanAnomaly
         where N : ISubtractionOperators<N, N, N>
         =>
         meanLongitude - longitudeOfThePericenter;
+
+    /// <summary> Mean anomaly after a time since the epoch, <c>M = M0 + n * t</c>. </summary>
+    /// <remarks> Not reduced to one turn; <see cref="EccentricAnomaly.FromMeanAnomaly{N}"/> accepts any number of turns. </remarks>
+    /// <param name="epochMeanAnomaly"> Mean anomaly at the epoch in radians. </param>
+    /// <param name="meanMotion"> Mean motion, see <see cref="MeanMotion"/>. </param>
+    /// <param name="time"> Time elapsed since the epoch. </param>
+    public static N FromTime<N>(N epochMeanAnomaly, N meanMotion, N time)
+        where N : INumberBase<N>
+        =>
+        epochMeanAnomaly + meanMotion * time;
 }

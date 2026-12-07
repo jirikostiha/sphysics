@@ -30,4 +30,15 @@ public static class TrueAnomaly
             N.Sqrt(N.One + eccentricity) * N.Sin(halfAnomaly),
             N.Sqrt(N.One - eccentricity) * N.Cos(halfAnomaly));
     }
+
+    /// <summary> True anomaly from the mean anomaly, through the eccentric anomaly of Kepler's equation. </summary>
+    /// <remarks> Combines <see cref="EccentricAnomaly.FromMeanAnomaly{N}"/> and <see cref="FromEccentricAnomaly{N}"/>. </remarks>
+    /// <typeparam name="N"> Number type </typeparam>
+    /// <param name="meanAnomaly"> Mean anomaly in radians. </param>
+    /// <param name="eccentricity"> Orbital eccentricity, 0 &lt;= e &lt; 1. </param>
+    /// <returns> True anomaly in radians, in (-pi, pi]. </returns>
+    public static N FromMeanAnomaly<N>(N meanAnomaly, N eccentricity)
+        where N : IFloatingPointIeee754<N>
+        =>
+        FromEccentricAnomaly(EccentricAnomaly.FromMeanAnomaly(meanAnomaly, eccentricity), eccentricity);
 }

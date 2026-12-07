@@ -20,6 +20,15 @@ public static class MeanAnomaly
         =>
         eccentricAnomaly - eccentricity * N.Sin(eccentricAnomaly);
 
+    /// <summary> Hyperbolic mean anomaly from the hyperbolic anomaly, Kepler's equation of a hyperbolic orbit <c>M = e * sinh(H) - H</c>. </summary>
+    /// <remarks> The inverse of <see cref="HyperbolicAnomaly.FromMeanAnomaly{N}"/>. </remarks>
+    /// <param name="hyperbolicAnomaly"> Hyperbolic anomaly, see <see cref="HyperbolicAnomaly"/>. </param>
+    /// <param name="eccentricity"> Orbital eccentricity, e &gt; 1. </param>
+    public static N FromHyperbolicAnomaly<N>(N hyperbolicAnomaly, N eccentricity)
+        where N : IHyperbolicFunctions<N>
+        =>
+        eccentricity * N.Sinh(hyperbolicAnomaly) - hyperbolicAnomaly;
+
     /// <summary> From the mean longitude, <c>M = L - longitude of the pericenter</c>. </summary>
     /// <remarks> The inverse of <see cref="MeanLongitude.FromMeanAnomaly{N}"/>. </remarks>
     public static N FromMeanLongitude<N>(N longitudeOfThePericenter, N meanLongitude)

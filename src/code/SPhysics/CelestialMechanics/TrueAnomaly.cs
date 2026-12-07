@@ -37,4 +37,34 @@ public static class TrueAnomaly
         where N : IFloatingPointIeee754<N>
         =>
         FromEccentricAnomaly(EccentricAnomaly.FromMeanAnomaly(meanAnomaly, eccentricity), eccentricity);
+
+    /// <summary> True anomaly on a hyperbolic orbit from the hyperbolic anomaly, <c>tan(v/2) = sqrt((e + 1) / (e - 1)) * tanh(H/2)</c>. </summary>
+    /// <remarks> The polar angle of the point of the hyperbola seen from its focus, see <see cref="Hyperbola.PolarAngle"/>. </remarks>
+    /// <param name="hyperbolicAnomaly"> Hyperbolic anomaly, see <see cref="HyperbolicAnomaly"/>. </param>
+    /// <param name="eccentricity"> Orbital eccentricity, e &gt; 1. </param>
+    /// <returns> True anomaly in radians, between the asymptotes, see <see cref="Asymptote{N}"/>. </returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N FromHyperbolicAnomaly<N>(N hyperbolicAnomaly, N eccentricity)
+        where N : IFloatingPointIeee754<N>
+        =>
+        Hyperbola.PolarAngle.FromParametricAngle(eccentricity, hyperbolicAnomaly);
+
+    /// <summary> True anomaly on a parabolic orbit from the parabolic anomaly, <c>v = 2 * atan(D)</c>. </summary>
+    /// <param name="parabolicAnomaly"> Parabolic anomaly, see <see cref="ParabolicAnomaly"/>. </param>
+    /// <returns> True anomaly in radians, in (-pi, pi). </returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N FromParabolicAnomaly<N>(N parabolicAnomaly)
+        where N : ITrigonometricFunctions<N>
+        =>
+        N.CreateTruncating(2) * N.Atan(parabolicAnomaly);
+
+    /// <summary> True anomaly of the asymptote of a hyperbolic orbit, <c>acos(-1/e)</c>, the limit the body approaches far away. </summary>
+    /// <remarks> See <see cref="Hyperbola.Asymptote.PolarAngle"/>; the body arrives from the negative one and leaves along the positive one. </remarks>
+    /// <param name="eccentricity"> Orbital eccentricity, e &gt; 1. </param>
+    /// <returns> True anomaly in radians, in (pi/2, pi). </returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N Asymptote<N>(N eccentricity)
+        where N : ITrigonometricFunctions<N>
+        =>
+        Hyperbola.Asymptote.PolarAngle.FromEccentricity(eccentricity);
 }

@@ -17,4 +17,19 @@ public static class TimeOfFlight
         where N : INumberBase<N>
         =>
         (finalMeanAnomaly - initialMeanAnomaly) / meanMotion;
+
+    /// <summary> Time since the pericenter on a parabolic orbit, Barker's equation <c>t = sqrt(p^3 / (G * M)) / 2 * (D + D^3 / 3)</c>. </summary>
+    /// <remarks>
+    /// <a href="https://en.wikipedia.org/wiki/Parabolic_trajectory#Barker's_equation">wikipedia</a>.
+    /// The inverse of <see cref="ParabolicAnomaly.FromTime{N}"/>.
+    /// </remarks>
+    /// <param name="mass"> Mass of the central body; the sum of both masses for a body that is not small. </param>
+    /// <param name="semiLatusRectum"> Semi-latus rectum of the orbit, twice the distance of the pericenter. </param>
+    /// <param name="parabolicAnomaly"> Parabolic anomaly, see <see cref="ParabolicAnomaly"/>. </param>
+    /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
+    public static N FromParabolicAnomaly<N>(N mass, N semiLatusRectum, N parabolicAnomaly, N gravitationalConstant)
+        where N : IRootFunctions<N>
+        =>
+        N.Sqrt(semiLatusRectum * semiLatusRectum * semiLatusRectum / (gravitationalConstant * mass)) / N.CreateTruncating(2)
+        * (parabolicAnomaly + parabolicAnomaly * parabolicAnomaly * parabolicAnomaly / N.CreateTruncating(3));
 }

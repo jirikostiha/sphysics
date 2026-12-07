@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796648371788,
+  "lastUpdate": 1796648979754,
   "repoUrl": "https://github.com/jirikostiha/sphysics",
   "entries": {
     "Benchmark.Net": [
@@ -6044,6 +6044,210 @@ window.BENCHMARK_DATA = {
             "value": 3454659.350811298,
             "unit": "ns",
             "range": "± 7396.501194440058"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "committer": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "distinct": true,
+          "id": "fde5bd90ab18c7e40e64d5740cd3b18b94b11aa3",
+          "message": "feat: astrophysics around orbits\n\n- equilibrium temperature from star\n- Love number of ball\n- tidal locking time\n- binary mass function\n- innermost stable orbit\n- photon sphere",
+          "timestamp": "2026-12-07T13:55:26+01:00",
+          "tree_id": "a7e967dbfb12cd224304a3bd694f244c91938a20",
+          "url": "https://github.com/jirikostiha/sphysics/commit/fde5bd90ab18c7e40e64d5740cd3b18b94b11aa3"
+        },
+        "date": 1796648979064,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Scalar2D(Bodies: 4)",
+            "value": 29.336123810874092,
+            "unit": "ns",
+            "range": "± 0.6585621083943601"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Tuple2D(Bodies: 4)",
+            "value": 69.63110878070195,
+            "unit": "ns",
+            "range": "± 0.23387274529256435"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Soa2D(Bodies: 4)",
+            "value": 57.09005415240924,
+            "unit": "ns",
+            "range": "± 0.21880540676726243"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Scalar3D(Bodies: 4)",
+            "value": 35.3033631503582,
+            "unit": "ns",
+            "range": "± 0.24578992459464186"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Tuple3D(Bodies: 4)",
+            "value": 81.94377521673839,
+            "unit": "ns",
+            "range": "± 0.31015088132304663"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Soa3D(Bodies: 4)",
+            "value": 65.65017748730523,
+            "unit": "ns",
+            "range": "± 0.30694296979732383"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Scalar2D(Bodies: 16)",
+            "value": 460.8476317723592,
+            "unit": "ns",
+            "range": "± 5.3660877854907545"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Tuple2D(Bodies: 16)",
+            "value": 610.4159426371257,
+            "unit": "ns",
+            "range": "± 6.59560647283367"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Soa2D(Bodies: 16)",
+            "value": 576.6316659927368,
+            "unit": "ns",
+            "range": "± 5.12281422665788"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Scalar3D(Bodies: 16)",
+            "value": 621.1394823710124,
+            "unit": "ns",
+            "range": "± 2.8826725413520538"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Tuple3D(Bodies: 16)",
+            "value": 665.7756498881748,
+            "unit": "ns",
+            "range": "± 4.066657573348193"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Soa3D(Bodies: 16)",
+            "value": 627.8938556671143,
+            "unit": "ns",
+            "range": "± 4.1694215829402985"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Scalar2D(Bodies: 64)",
+            "value": 7515.366191101074,
+            "unit": "ns",
+            "range": "± 82.2214535907219"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Tuple2D(Bodies: 64)",
+            "value": 3582.88515625,
+            "unit": "ns",
+            "range": "± 19.978155607274996"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Soa2D(Bodies: 64)",
+            "value": 3505.628176552909,
+            "unit": "ns",
+            "range": "± 11.88513920032079"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Scalar3D(Bodies: 64)",
+            "value": 10235.649725341797,
+            "unit": "ns",
+            "range": "± 43.675513526014406"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Tuple3D(Bodies: 64)",
+            "value": 4088.3453979492188,
+            "unit": "ns",
+            "range": "± 31.734872244133182"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Soa3D(Bodies: 64)",
+            "value": 4162.690644400461,
+            "unit": "ns",
+            "range": "± 19.36912324790944"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Scalar2D(Bodies: 512)",
+            "value": 501410.1314453125,
+            "unit": "ns",
+            "range": "± 3236.1136268084338"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Tuple2D(Bodies: 512)",
+            "value": 86121.60170084635,
+            "unit": "ns",
+            "range": "± 789.9966476423326"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Soa2D(Bodies: 512)",
+            "value": 86713.64787074497,
+            "unit": "ns",
+            "range": "± 340.0780759988407"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Scalar3D(Bodies: 512)",
+            "value": 661758.884733073,
+            "unit": "ns",
+            "range": "± 3288.307004189866"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Tuple3D(Bodies: 512)",
+            "value": 112102.8649620643,
+            "unit": "ns",
+            "range": "± 198.1551735315274"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Soa3D(Bodies: 512)",
+            "value": 108558.25274658203,
+            "unit": "ns",
+            "range": "± 605.4148683166375"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Scalar2D(Bodies: 3000)",
+            "value": 16730936.916666666,
+            "unit": "ns",
+            "range": "± 260065.05309071715"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Tuple2D(Bodies: 3000)",
+            "value": 2318264.130729167,
+            "unit": "ns",
+            "range": "± 22832.741238196166"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Soa2D(Bodies: 3000)",
+            "value": 2325007.9869791665,
+            "unit": "ns",
+            "range": "± 18598.427185096298"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Scalar3D(Bodies: 3000)",
+            "value": 22748471.688541666,
+            "unit": "ns",
+            "range": "± 109371.85555813403"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Tuple3D(Bodies: 3000)",
+            "value": 3072596.519270833,
+            "unit": "ns",
+            "range": "± 18633.037167980132"
+          },
+          {
+            "name": "SPhysics.NBodyGravityBenchmark.Soa3D(Bodies: 3000)",
+            "value": 3100101.845442708,
+            "unit": "ns",
+            "range": "± 23463.663318552277"
           }
         ]
       }

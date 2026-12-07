@@ -1,5 +1,6 @@
 using System.Numerics;
 using System.Runtime.CompilerServices;
+using SMath.Geometry2D;
 
 namespace SPhysics.CelestialMechanics;
 
@@ -18,7 +19,7 @@ public static class SemiLatusRectum
     public static N FromSemiMajorAxis<N>(N semiMajorAxis, N eccentricity)
         where N : INumberBase<N>
         =>
-        semiMajorAxis * (N.One - eccentricity * eccentricity);
+        Conic.SemiLatusRectum.Length.FromSemiMajorAxis(semiMajorAxis, eccentricity);
 
     /// <summary> From the specific angular momentum, <c>p = h^2 / (G * M)</c>. </summary>
     /// <param name="mass"> Mass of the central body; the sum of both masses for a body that is not small. </param>

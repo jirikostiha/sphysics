@@ -1,5 +1,6 @@
 using System.Numerics;
 using System.Runtime.CompilerServices;
+using SMath.Geometry2D;
 using SMath.Geometry3D;
 
 namespace SPhysics.CelestialMechanics;
@@ -17,7 +18,7 @@ public static class OrbitalRadius
     public static N FromTrueAnomaly<N>(N semiLatusRectum, N eccentricity, N trueAnomaly)
         where N : ITrigonometricFunctions<N>
         =>
-        semiLatusRectum / (N.One + eccentricity * N.Cos(trueAnomaly));
+        Conic.FocalDistance.FromPolarAngle(semiLatusRectum, eccentricity, trueAnomaly);
 
     /// <summary> From the eccentric anomaly, <c>r = a * (1 - e * cos(E))</c>. </summary>
     /// <param name="semiMajorAxis"> Semi-major axis of the orbit. </param>
@@ -27,7 +28,7 @@ public static class OrbitalRadius
     public static N FromEccentricAnomaly<N>(N semiMajorAxis, N eccentricity, N eccentricAnomaly)
         where N : ITrigonometricFunctions<N>
         =>
-        semiMajorAxis * (N.One - eccentricity * N.Cos(eccentricAnomaly));
+        Ellipse.FocalDistance.FromParametricAngle(semiMajorAxis, eccentricity, eccentricAnomaly);
 
     /// <summary> Innermost stable circular orbit around a non-rotating black hole, <c>6 * G * M / c^2</c>, three Schwarzschild radii. </summary>
     /// <remarks>

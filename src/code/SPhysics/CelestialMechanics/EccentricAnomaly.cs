@@ -1,4 +1,5 @@
 using System.Numerics;
+using SMath.Geometry2D;
 
 namespace SPhysics.CelestialMechanics;
 
@@ -43,20 +44,14 @@ public static class EccentricAnomaly
 
     /// <summary> Eccentric anomaly from the true anomaly, <c>tan(E/2) = sqrt((1 - e) / (1 + e)) * tan(v/2)</c>. </summary>
     /// <remarks>
-    /// The inverse of <see cref="TrueAnomaly.FromEccentricAnomaly{N}"/>, in the same half angle form evaluated with Atan2,
-    /// which keeps the result in the correct quadrant over the whole orbit.
+    /// The inverse of <see cref="TrueAnomaly.FromEccentricAnomaly{N}"/>, the parametric angle of the point of the ellipse,
+    /// see <see cref="Ellipse.ParametricAngle"/>. The result follows the true anomaly continuously and keeps its whole turns.
     /// </remarks>
     /// <param name="trueAnomaly"> True anomaly in radians. </param>
     /// <param name="eccentricity"> Orbital eccentricity, 0 &lt;= e &lt; 1. </param>
-    /// <returns> Eccentric anomaly in radians, in (-pi, pi]. </returns>
+    /// <returns> Eccentric anomaly in radians, in the same turn as the true anomaly. </returns>
     public static N FromTrueAnomaly<N>(N trueAnomaly, N eccentricity)
         where N : IFloatingPointIeee754<N>
-    {
-        N two = N.One + N.One;
-        N halfAnomaly = trueAnomaly / two;
-
-        return two * N.Atan2(
-            N.Sqrt(N.One - eccentricity) * N.Sin(halfAnomaly),
-            N.Sqrt(N.One + eccentricity) * N.Cos(halfAnomaly));
-    }
+        =>
+        Ellipse.ParametricAngle.FromPolarAngle(eccentricity, trueAnomaly);
 }

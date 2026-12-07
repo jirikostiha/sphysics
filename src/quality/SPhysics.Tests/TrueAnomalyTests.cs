@@ -19,6 +19,19 @@ public class TrueAnomalyTests
         Assert.Equal(Math.PI, TrueAnomaly.FromEccentricAnomaly(Math.PI, 0.5), 10);
     }
 
+    [Theory]
+    [InlineData(3.5)]
+    [InlineData(-3.5)]
+    [InlineData(1.0 + 4.0 * Math.PI)]
+    public void KeepsTheTurnOfTheEccentricAnomaly(double eccentricAnomaly)
+    {
+        // the mean anomaly keeps its turns through Kepler's equation, the true anomaly follows it past pi
+        var trueAnomaly = TrueAnomaly.FromEccentricAnomaly(eccentricAnomaly, 0.6);
+
+        Assert.InRange(trueAnomaly - eccentricAnomaly, -Math.PI, Math.PI);
+        Assert.Equal(eccentricAnomaly, EccentricAnomaly.FromTrueAnomaly(trueAnomaly, 0.6), 12);
+    }
+
     [Fact]
     public void MatchesTheCosineRelation()
     {

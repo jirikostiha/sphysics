@@ -1,5 +1,7 @@
 using System.Numerics;
 using System.Runtime.CompilerServices;
+using SPhysics.Gravitation;
+using SPhysics.Mechanics;
 
 namespace SPhysics.CelestialMechanics;
 

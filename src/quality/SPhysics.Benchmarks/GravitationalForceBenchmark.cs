@@ -1,4 +1,5 @@
 using BenchmarkDotNet.Attributes;
+using SPhysics.Gravitation;
 
 namespace SPhysics;
 

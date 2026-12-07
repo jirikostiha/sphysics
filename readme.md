@@ -39,17 +39,18 @@ giving call sites like `GravitationalForce.Outside(m1, m2, r)` or
 
 ## Contents
 
-| Area | Types |
+| Namespace | Types |
 | --- | --- |
-| Base quantities | `Length`, `Mass`, `Time`, `ElectricCurrent`, `Temperature`, `AmountOfSubstance`, `LuminousIntensity` |
-| Mechanics | `Velocity`, `Acceleration`, `Jerk`, `Momentum`, `AngularMomentum`, `AngularVelocity`, `AngularAcceleration`, `Torque`, `Impulse`, `Force`, `FrictionForce`, `DragForce`, `MomentOfInertia`, `InertiaTensor`, `Precession`, `RadiusOfGyration`, `CenterOfMass`, `CenterOfGravity`, `ReducedMass`, `VelocityVerlet`, `ElasticCollision`, `InelasticCollision`, `Restitution`, `Bounce` |
-| Bodies | members of the SMath shapes: `Circle.Region`, `Ellipse.Region`, `Rectangle.Region`, `Square.Region`, `Triangle.Region`, `Sphere.Region`, `SphericalShell.Region`, `Ellipsoid.Region`, `Cuboid.Region`, `Cube.Region`, `Cylinder.Region`, `Cone.Region`, `Torus.Region` |
-| Energy & Power | `Energy`, `Work`, `KineticEnergy`, `PotentialEnergy`, `GravitationalEnergy`, `Power`, `ThermalRadiation`, `NBodyIrradiance`, `Heat` |
-| Gravitation | `GravitationalConstant`, `Gravity`, `GravitationalForce`, `GravitationalIntensity`, `GravitationalPotential`, `NBodyGravity` |
-| Celestial mechanics | `Barycenter`, `EscapeVelocity`, `MeanAnomaly`, `MeanMotion`, `OrbitalEccentricity`, `OrbitalPeriod`, `SemiMajorAxis`, `TrueAnomaly`, `OrbitalVelocity`, `HillSphere`, `SphereOfInfluence`, `RocheLimit`, `EccentricAnomaly`, `OrbitalStateVectors`, `MeanLongitude`, `OrbitalElements`, `SpecificOrbitalEnergy`, `SpecificAngularMomentum`, `Apsis`, `SemiLatusRectum`, `OrbitalRadius`, `FlightPathAngle`, `EccentricityVector`, `TimeOfFlight`, `MassFunction`, `TidalLockingTime`, `HyperbolicAnomaly`, `ParabolicAnomaly`, `ExcessVelocity`, `CharacteristicEnergy`, `TurnAngle`, `ImpactParameter`, `UniversalAnomaly`, `LagrangeCoefficients` |
-| Fluids | `BuoyantForce`, `ReynoldsNumber`, `Pressure.Hydrostatic`, `Pressure.Dynamic`, `Velocity.Terminal`, `Velocity.Torricelli` |
-| Constants | `SpeedOfLight`, `BoltzmannConstant`, `PlanckConstant`, `AvogadroConstant`, `WienConstant` |
-| Other | `Density`, `Volume`, `Distance`, `PlaneAngle`, `SolidAngle`, `Frequency`, `Pressure`, `AbsorbedDose` |
+| `SPhysics` | constants `GravitationalConstant`, `SpeedOfLight`, `PlanckConstant`, `BoltzmannConstant`, `AvogadroConstant`, `WienConstant`; bodies as members of the SMath shapes: `Circle.Region`, `Ellipse.Region`, `Rectangle.Region`, `Square.Region`, `Triangle.Region`, `Sphere.Region`, `SphericalShell.Region`, `Ellipsoid.Region`, `Cuboid.Region`, `Cube.Region`, `Cylinder.Region`, `Cone.Region`, `Torus.Region` |
+| `SPhysics.Mechanics` | `Length`, `Mass`, `Time`, `Distance`, `Velocity`, `Acceleration`, `Jerk`, `PlaneAngle`, `SolidAngle`, `Frequency`, `AngularVelocity`, `AngularAcceleration`, `Force`, `FrictionForce`, `Momentum`, `Impulse`, `AngularMomentum`, `Torque`, `Precession`, `Work`, `Power`, `Energy`, `KineticEnergy`, `PotentialEnergy`, `Density`, `Volume`, `CenterOfMass`, `CenterOfGravity`, `MomentOfInertia`, `InertiaTensor`, `RadiusOfGyration`, `ReducedMass` |
+| `SPhysics.Mechanics.Collisions` | `ElasticCollision`, `InelasticCollision`, `Restitution`, `Bounce` |
+| `SPhysics.Gravitation` | `Gravity`, `GravitationalForce`, `GravitationalIntensity`, `GravitationalPotential`, `GravitationalEnergy` |
+| `SPhysics.CelestialMechanics` | `Barycenter`, `EscapeVelocity`, `MeanAnomaly`, `MeanMotion`, `OrbitalEccentricity`, `OrbitalPeriod`, `SemiMajorAxis`, `TrueAnomaly`, `OrbitalVelocity`, `HillSphere`, `SphereOfInfluence`, `RocheLimit`, `EccentricAnomaly`, `OrbitalStateVectors`, `MeanLongitude`, `OrbitalElements`, `SpecificOrbitalEnergy`, `SpecificAngularMomentum`, `Apsis`, `SemiLatusRectum`, `OrbitalRadius`, `FlightPathAngle`, `EccentricityVector`, `TimeOfFlight`, `MassFunction`, `TidalLockingTime`, `HyperbolicAnomaly`, `ParabolicAnomaly`, `ExcessVelocity`, `CharacteristicEnergy`, `TurnAngle`, `ImpactParameter`, `UniversalAnomaly`, `LagrangeCoefficients` |
+| `SPhysics.Fluids` | `Pressure`, `DragForce`, `BuoyantForce`, `ReynoldsNumber`; the fluid members of mechanics stay on their quantity, `Velocity.Terminal`, `Velocity.Torricelli` |
+| `SPhysics.Thermodynamics` | `Temperature`, `AmountOfSubstance`, `Heat`, `ThermalRadiation` |
+| `SPhysics.Radiation` | `AbsorbedDose`, `LuminousIntensity` |
+| `SPhysics.Electromagnetism` | `ElectricCurrent` |
+| `SPhysics.Simulation` | `NBodyGravity`, `NBodyIrradiance`, `VelocityVerlet` |
 
 ## Setup
 
@@ -67,6 +68,7 @@ Gravitation, with the numeric type inferred from the arguments:
 ```cs
 using SPhysics;
 using SPhysics.CelestialMechanics;
+using SPhysics.Gravitation;
 
 const double G = GravitationalConstant.Value;
 
@@ -80,7 +82,8 @@ var vEsc = EscapeVelocity.FromMass(mass: 5.972e24, distance: 6.371e6, gravitatio
 Energy and motion:
 
 ```cs
-using SPhysics;
+using SPhysics.Gravitation;
+using SPhysics.Mechanics;
 
 // Linear kinetic energy
 var keLinear = KineticEnergy.Linear(mass: 1.5, velocity: 12.0);
@@ -96,6 +99,7 @@ N-body force accumulation into a stack allocated span:
 
 ```cs
 using SPhysics;
+using SPhysics.Gravitation;
 
 (double X, double Y)[] positions = [(0, 0), (3.844e8, 0), (1.496e11, 0)];
 double[] masses = [5.972e24, 7.342e22, 1.989e30];
@@ -119,7 +123,7 @@ A ball bouncing off a floor. `restitution` and `restingSpeed` are both plain num
 to keep them from being swapped unnoticed:
 
 ```cs
-using SPhysics;
+using SPhysics.Mechanics.Collisions;
 
 const double g = 9.81, dt = 0.001;
 (double X, double Y) position = (0, 0.4), velocity = (1, -3);

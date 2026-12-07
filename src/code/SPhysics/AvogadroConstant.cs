@@ -1,3 +1,5 @@
+using SPhysics.Thermodynamics;
+
 namespace SPhysics;
 
 /// <summary> Avogadro constant, exact by the definition of the mole. </summary>

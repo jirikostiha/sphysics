@@ -1,6 +1,7 @@
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using SMath.Geometry3D;
+using SPhysics.Mechanics;
 
 namespace SPhysics;
 
@@ -117,13 +118,13 @@ public static class SphericalShellRegionPhysics
             where N : INumber<N>
         {
             if (distance >= outerRadius)
-                return SPhysics.GravitationalIntensity.Scalar(mass, distance, gravitationalConstant);
+                return SPhysics.Gravitation.GravitationalIntensity.Scalar(mass, distance, gravitationalConstant);
             if (distance <= innerRadius)
                 return N.Zero;
 
             N innerCube = innerRadius * innerRadius * innerRadius;
             N enclosed = mass * (distance * distance * distance - innerCube) / (outerRadius * outerRadius * outerRadius - innerCube);
-            return SPhysics.GravitationalIntensity.Scalar(enclosed, distance, gravitationalConstant);
+            return SPhysics.Gravitation.GravitationalIntensity.Scalar(enclosed, distance, gravitationalConstant);
         }
     }
 
@@ -150,7 +151,7 @@ public static class SphericalShellRegionPhysics
             where N : INumber<N>
         {
             if (distance >= outerRadius)
-                return SPhysics.GravitationalPotential.FromMass(mass, distance, gravitationalConstant);
+                return SPhysics.Gravitation.GravitationalPotential.FromMass(mass, distance, gravitationalConstant);
 
             N r1 = innerRadius;
             N r2 = outerRadius;

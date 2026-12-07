@@ -2,6 +2,9 @@
 using System.Runtime.CompilerServices;
 using SMath.Functions1;
 using SMath.Geometry3D;
+using SPhysics.Fluids;
+using SPhysics.Mechanics;
+using SPhysics.Thermodynamics;
 
 namespace SPhysics;
 
@@ -162,7 +165,7 @@ public static class SphereRegionPhysics
             =>
             distance < radius
                 ? -gravitationalConstant * mass * distance / (radius * radius * radius)
-                : SPhysics.GravitationalIntensity.Scalar(mass, distance, gravitationalConstant);
+                : SPhysics.Gravitation.GravitationalIntensity.Scalar(mass, distance, gravitationalConstant);
     }
 
     /// <summary> Gravitational potential of a ball, inside it and around it. </summary>
@@ -184,7 +187,7 @@ public static class SphereRegionPhysics
             distance < radius
                 ? -gravitationalConstant * mass * ((N.CreateTruncating(3) * radius * radius) - (distance * distance))
                     / (N.CreateTruncating(2) * radius * radius * radius)
-                : SPhysics.GravitationalPotential.FromMass(mass, distance, gravitationalConstant);
+                : SPhysics.Gravitation.GravitationalPotential.FromMass(mass, distance, gravitationalConstant);
     }
 
     /// <summary> Drag coefficients of a ball in real world, the input of <see cref="DragForce.InFluid{N}"/>. </summary>

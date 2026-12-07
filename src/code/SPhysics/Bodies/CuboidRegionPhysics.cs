@@ -1,6 +1,7 @@
 ﻿using System.Numerics;
 using System.Runtime.CompilerServices;
 using SMath.Geometry3D;
+using SPhysics.Mechanics;
 
 namespace SPhysics;
 

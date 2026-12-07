@@ -1,3 +1,5 @@
+using SPhysics.Mechanics;
+
 namespace SPhysics;
 
 /// <summary> Newtonian constant of gravitation. </summary>

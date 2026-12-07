@@ -1,3 +1,6 @@
+using SPhysics.Mechanics;
+using SPhysics.Thermodynamics;
+
 namespace SPhysics;
 
 /// <summary> Boltzmann constant, exact by the definition of the kelvin. </summary>

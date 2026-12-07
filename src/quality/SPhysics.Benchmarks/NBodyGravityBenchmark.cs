@@ -1,4 +1,5 @@
 using BenchmarkDotNet.Attributes;
+using SPhysics.Simulation;
 
 namespace SPhysics;
 

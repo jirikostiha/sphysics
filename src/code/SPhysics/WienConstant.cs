@@ -1,3 +1,6 @@
+using SPhysics.Mechanics;
+using SPhysics.Thermodynamics;
+
 namespace SPhysics;
 
 /// <summary> Wien's displacement constant, exact as it follows from the exact Planck, Boltzmann and light speed constants. </summary>

@@ -1,3 +1,5 @@
+using SPhysics.Mechanics;
+
 namespace SPhysics;
 
 /// <summary> Speed of light in vacuum, exact by the definition of the metre. </summary>

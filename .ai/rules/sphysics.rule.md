@@ -1,6 +1,6 @@
 ---
 name: sphysics
-description: "SPhysics rules: static classes only, empty readonly structs that group the formulas of a body, and FromX names over Eval. Always in force in this repository."
+description: "SPhysics rules: static classes only, empty readonly structs that group the formulas of a body, FromX names over Eval, and namespaces by area of physics. Always in force in this repository."
 load: always
 applyTo: "**"
 ---
@@ -27,3 +27,18 @@ area or a volume, stays in SMath and is reused, not repeated.
 A formula is named `FromX` after the quantity X it computes from, `Velocity.FromMomentum(p, m)`, never the
 generic `Eval`. A variant of the quantity takes an adjective instead, `KineticEnergy.Linear`, `Force.Centripetal`,
 and a sum over spans of bodies `Total`.
+
+## SPH-04 · Namespaces are areas of physics
+
+A type lives in the namespace of its area of physics, and its file in the folder of the same path:
+`SPhysics.Mechanics`, `SPhysics.Mechanics.Collisions`, `SPhysics.Gravitation`, `SPhysics.CelestialMechanics`,
+`SPhysics.Fluids`, `SPhysics.Thermodynamics`, `SPhysics.Radiation`, `SPhysics.Electromagnetism`, `SPhysics.Simulation`.
+The tests mirror it under `SPhysics.Tests.<Area>`.
+
+- A quantity has exactly one home. A formula of another area stays on its quantity, `Velocity.Terminal` in
+  `Mechanics`, rather than a second `Velocity` class elsewhere.
+- The root `SPhysics` holds only what every user needs: the physical constants and the formulas of bodies
+  (SPH-02), so `using SPhysics;` brings `Sphere.Region.MomentOfInertia`.
+- `Simulation` holds batch kernels over spans of bodies, not single formulas.
+- A new area becomes a namespace when its types are used on their own; a sub-namespace only for a task
+  that is used on its own, as `Collisions` is.

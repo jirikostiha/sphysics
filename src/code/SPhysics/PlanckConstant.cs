@@ -1,3 +1,5 @@
+using SPhysics.Mechanics;
+
 namespace SPhysics;
 
 /// <summary> Planck constant, exact by the definition of the kilogram. </summary>

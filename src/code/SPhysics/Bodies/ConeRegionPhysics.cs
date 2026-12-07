@@ -1,6 +1,7 @@
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using SMath.Geometry3D;
+using SPhysics.Mechanics;
 
 namespace SPhysics;
 
@@ -32,7 +33,7 @@ public static class ConeRegionPhysics
     /// </summary>
     /// <remarks>
     /// About a transverse axis through the apex the moment is m * (3/20 r^2 + 3/5 h^2), about one through the base
-    /// m * (3/20 r^2 + 1/10 h^2); both follow from the transverse moment by <see cref="SPhysics.MomentOfInertia.ParallelAxis{N}"/>.
+    /// m * (3/20 r^2 + 1/10 h^2); both follow from the transverse moment by <see cref="SPhysics.Mechanics.MomentOfInertia.ParallelAxis{N}"/>.
     /// <a href="https://en.wikipedia.org/wiki/List_of_moments_of_inertia">wikipedia</a>
     /// </remarks>
     public readonly struct MomentOfInertiaFormulas

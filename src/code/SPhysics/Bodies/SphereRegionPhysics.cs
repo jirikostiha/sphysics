@@ -1,5 +1,6 @@
 ﻿using System.Numerics;
 using System.Runtime.CompilerServices;
+using SMath.Functions1;
 using SMath.Geometry3D;
 
 namespace SPhysics;
@@ -35,6 +36,9 @@ public static class SphereRegionPhysics
 
         /// <inheritdoc cref="EquilibriumTemperatureFormulas"/>
         public static EquilibriumTemperatureFormulas EquilibriumTemperature => default;
+
+        /// <inheritdoc cref="LoveNumberFormulas"/>
+        public static LoveNumberFormulas LoveNumber => default;
     }
 
     /// <summary> Mass of a solid ball. </summary>
@@ -209,5 +213,45 @@ public static class SphereRegionPhysics
         public N FromIrradiance<N>(N irradiance, N albedo, N stefanBoltzmannConstant)
             where N : IRootFunctions<N>
             => ThermalRadiation.TemperatureFromPower((N.One - albedo) * irradiance, N.CreateTruncating(4), N.One, stefanBoltzmannConstant);
+
+        /// <summary>
+        /// Under a star radiating as a black body, <c>T = T* * (1 - albedo)^(1/4) * sqrt(R* / (2 * d))</c>; the same as
+        /// <see cref="FromIrradiance{N}"/> with the irradiance of the star at the distance.
+        /// </summary>
+        /// <remarks> Needs no Stefan-Boltzmann constant and never raises a temperature to the fourth power. </remarks>
+        /// <param name="starTemperature"> Effective temperature of the star. </param>
+        /// <param name="starRadius"> Radius of the star. </param>
+        /// <param name="distance"> Distance of the ball from the centre of the star. </param>
+        /// <param name="albedo"> Share of the radiation reflected back. </param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public N FromStellarTemperature<N>(N starTemperature, N starRadius, N distance, N albedo)
+            where N : IRootFunctions<N>
+            => starTemperature * Root4.Eval(N.One - albedo) * N.Sqrt(starRadius / (N.CreateTruncating(2) * distance));
+    }
+
+    /// <summary> Love number k2 of a ball, the measure of its tidal deformation. </summary>
+    /// <remarks><a href="https://en.wikipedia.org/wiki/Love_number">wikipedia</a></remarks>
+    public readonly struct LoveNumberFormulas
+    {
+        /// <summary>
+        /// Love number k2 of a homogeneous elastic ball, <c>1.5 / (1 + 19 * mu / (2 * rho * g * R))</c>, where g is its surface gravity.
+        /// </summary>
+        /// <remarks>
+        /// <a href="https://en.wikipedia.org/wiki/Tidal_locking#Timescale">wikipedia</a>.
+        /// A fluid ball, zero rigidity, has 1.5. The rigidity of a rocky body is about 3e10 Pa, of an icy one about 4e9 Pa.
+        /// Real bodies are denser towards the centre, so the result is a rough estimate.
+        /// </remarks>
+        /// <param name="rigidity"> Rigidity, the shear modulus, of the ball. </param>
+        /// <param name="density"> Density of the ball. </param>
+        /// <param name="radius"> Radius of the ball. </param>
+        /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public N FromRigidity<N>(N rigidity, N density, N radius, N gravitationalConstant)
+            where N : IFloatingPointConstants<N>
+        {
+            N surfaceGravity = gravitationalConstant * Sphere.Region.Mass.FromDensity(density, radius) / (radius * radius);
+            return N.CreateTruncating(1.5)
+                / (N.One + N.CreateTruncating(19) * rigidity / (N.CreateTruncating(2) * density * surfaceGravity * radius));
+        }
     }
 }

@@ -1,5 +1,6 @@
 using System.Numerics;
 using System.Runtime.CompilerServices;
+using SMath.Geometry3D;
 
 namespace SPhysics.CelestialMechanics;
 
@@ -27,4 +28,29 @@ public static class OrbitalRadius
         where N : ITrigonometricFunctions<N>
         =>
         semiMajorAxis * (N.One - eccentricity * N.Cos(eccentricAnomaly));
+
+    /// <summary> Innermost stable circular orbit around a non-rotating black hole, <c>6 * G * M / c^2</c>, three Schwarzschild radii. </summary>
+    /// <remarks>
+    /// <a href="https://en.wikipedia.org/wiki/Innermost_stable_circular_orbit">wikipedia</a>.
+    /// General relativity: no circular orbit within is stable, the inner edge of an accretion disc.
+    /// </remarks>
+    /// <param name="mass"> Mass of the central body. </param>
+    /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
+    /// <param name="speedOfLight"> Speed of light, in the real world <see cref="SpeedOfLight.Value"/>. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N InnermostStable<N>(N mass, N gravitationalConstant, N speedOfLight)
+        where N : INumberBase<N>
+        =>
+        N.CreateTruncating(3) * Sphere.Region.Radius.Schwarzschild(mass, gravitationalConstant, speedOfLight);
+
+    /// <summary> Photon sphere of a non-rotating black hole, the only, unstable, circular orbit of light, <c>3 * G * M / c^2</c>. </summary>
+    /// <remarks><a href="https://en.wikipedia.org/wiki/Photon_sphere">wikipedia</a></remarks>
+    /// <param name="mass"> Mass of the central body. </param>
+    /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
+    /// <param name="speedOfLight"> Speed of light, in the real world <see cref="SpeedOfLight.Value"/>. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N PhotonSphere<N>(N mass, N gravitationalConstant, N speedOfLight)
+        where N : INumberBase<N>
+        =>
+        N.CreateTruncating(1.5) * Sphere.Region.Radius.Schwarzschild(mass, gravitationalConstant, speedOfLight);
 }

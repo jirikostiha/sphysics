@@ -5,6 +5,7 @@
     <NoWarn>CA1725,CA1716,CS1591,CA1715</NoWarn>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <IsAotCompatible>true</IsAotCompatible>
+    <Features>$(Features);nullablePublicOnly</Features>
   </PropertyGroup>
 
   <PropertyGroup>

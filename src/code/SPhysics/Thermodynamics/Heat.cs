@@ -22,16 +22,6 @@ public static class Heat
         =>
         mass * specificHeatCapacity * temperatureChange;
 
-    /// <summary> Change of the temperature of a body that takes in <paramref name="heat"/>, <c>dT = Q / (m * c)</c>. </summary>
-    /// <param name="heat"> Heat taken in, negative when given off. </param>
-    /// <param name="mass"> Mass of the body. </param>
-    /// <param name="specificHeatCapacity"> Specific heat capacity of its material. </param>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N TemperatureChange<N>(N heat, N mass, N specificHeatCapacity)
-        where N : IMultiplyOperators<N, N, N>, IDivisionOperators<N, N, N>
-        =>
-        heat / (mass * specificHeatCapacity);
-
     /// <summary> Heat a body takes in or gives off as it changes its phase at a constant temperature, <c>Q = m * L</c>. </summary>
     /// <remarks><a href="https://en.wikipedia.org/wiki/Latent_heat">wikipedia</a></remarks>
     /// <param name="mass"> Mass of the body that changes its phase. </param>

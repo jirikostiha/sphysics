@@ -137,7 +137,7 @@ public class Bodies3DTests
         var temperature = Sphere.Region.EquilibriumTemperature.FromIrradiance(irradiance, albedo, 1.0);
 
         double absorbed = (1.0 - albedo) * irradiance * Math.PI * radius * radius;
-        double radiated = ThermalRadiation.Power(4.0 * Math.PI * radius * radius, temperature, 1.0, 1.0);
+        double radiated = Power.FromTemperature(4.0 * Math.PI * radius * radius, temperature, 1.0, 1.0);
         Assert.Equal(absorbed, radiated, 10);
     }
 }

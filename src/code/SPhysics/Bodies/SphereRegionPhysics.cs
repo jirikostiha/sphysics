@@ -215,7 +215,7 @@ public static class SphereRegionPhysics
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public N FromIrradiance<N>(N irradiance, N albedo, N stefanBoltzmannConstant)
             where N : IRootFunctions<N>
-            => ThermalRadiation.TemperatureFromPower((N.One - albedo) * irradiance, N.CreateTruncating(4), N.One, stefanBoltzmannConstant);
+            => Temperature.FromPower((N.One - albedo) * irradiance, N.CreateTruncating(4), N.One, stefanBoltzmannConstant);
 
         /// <summary>
         /// Under a star radiating as a black body, <c>T = T* * (1 - albedo)^(1/4) * sqrt(R* / (2 * d))</c>; the same as

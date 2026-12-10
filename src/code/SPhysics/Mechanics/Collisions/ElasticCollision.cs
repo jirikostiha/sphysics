@@ -59,7 +59,7 @@ public static class ElasticCollision
         if (velocityAlongNormal <= N.Zero)
         {
             // the elastic change of the relative velocity, shared by the bodies; the lighter one takes more
-            N change = Restitution.NormalVelocityChange(N.One, velocityAlongNormal);
+            N change = Velocity.FromRestitution(N.One, velocityAlongNormal);
             N change1 = change * share1;
             N change2 = change * share2;
 
@@ -136,7 +136,7 @@ public static class ElasticCollision
         if (velocityAlongNormal <= N.Zero)
         {
             // the elastic change of the relative velocity, shared by the bodies; the lighter one takes more
-            N change = Restitution.NormalVelocityChange(N.One, velocityAlongNormal);
+            N change = Velocity.FromRestitution(N.One, velocityAlongNormal);
             N change1 = change * share1;
             N change2 = change * share2;
 

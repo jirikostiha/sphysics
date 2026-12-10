@@ -25,4 +25,14 @@ public static class Impulse
         where N : ISubtractionOperators<N, N, N>
         =>
         finalMomentum - initialMomentum;
+
+    /// <summary> Impulse two bodies exchange along the normal of their impact, <c>(1 + e) * mu * v_n</c>. </summary>
+    /// <param name="restitution"> Coefficient of restitution. </param>
+    /// <param name="reducedMass"> Reduced mass of the two bodies, <see cref="ReducedMass.FromMasses{N}"/>. </param>
+    /// <param name="normalVelocity"> Normal velocity of the bodies relative to each other before the impact. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N FromRestitution<N>(N restitution, N reducedMass, N normalVelocity)
+        where N : INumberBase<N>
+        =>
+        reducedMass * Velocity.FromRestitution(restitution, normalVelocity);
 }

@@ -31,4 +31,17 @@ public static class Power
         where N : IMultiplyOperators<N, N, N>
         =>
         torque * angularVelocity;
+
+    /// <summary>Power radiated by a surface, P = emissivity * sigma * A * T^4.</summary>
+    /// <param name="area"> Radiating surface area. </param>
+    /// <param name="temperature"> Absolute temperature of the surface. </param>
+    /// <param name="emissivity"> Emissivity, 1 for a black body. </param>
+    /// <param name="stefanBoltzmannConstant"> Stefan-Boltzmann constant, <see cref="Thermodynamics.ThermalRadiation.StefanBoltzmannConstant"/> in real world. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N FromTemperature<N>(N area, N temperature, N emissivity, N stefanBoltzmannConstant)
+        where N : INumberBase<N>
+    {
+        N squared = temperature * temperature;
+        return emissivity * stefanBoltzmannConstant * area * (squared * squared);
+    }
 }

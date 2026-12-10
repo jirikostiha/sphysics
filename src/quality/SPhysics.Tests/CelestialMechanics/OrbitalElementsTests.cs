@@ -86,11 +86,11 @@ public class OrbitalElementsTests
     private static ((double X, double Y, double Z) Position, (double X, double Y, double Z) Velocity) State(
         double inclination, double ascendingNode, double argumentOfPericenter, double eccentricAnomaly)
     {
-        var position = OrbitalStateVectors.Position(SemiMajorAxis, Eccentricity, eccentricAnomaly);
-        var velocity = OrbitalStateVectors.Velocity(SemiMajorAxis, Eccentricity, eccentricAnomaly, Mass, GravitationalConstant);
+        var position = OrbitalStateVectors.FromEccentricAnomaly(SemiMajorAxis, Eccentricity, eccentricAnomaly);
+        var velocity = OrbitalVelocity.FromEccentricAnomaly(SemiMajorAxis, Eccentricity, eccentricAnomaly, Mass, GravitationalConstant);
 
         return (
-            OrbitalStateVectors.ToReferenceFrame(position, ascendingNode, inclination, argumentOfPericenter),
-            OrbitalStateVectors.ToReferenceFrame(velocity, ascendingNode, inclination, argumentOfPericenter));
+            OrbitalStateVectors.FromPerifocal(position, ascendingNode, inclination, argumentOfPericenter),
+            OrbitalStateVectors.FromPerifocal(velocity, ascendingNode, inclination, argumentOfPericenter));
     }
 }

@@ -34,7 +34,7 @@ public class OrbitPropagationTests
             double trueAnomaly = TrueAnomaly.FromMeanAnomaly(startMean + meanMotion * time, eccentricity);
             var expected = OrbitalStateVectors.FromOrbitalElements(p, eccentricity, 0.4, 1.1, -0.7, trueAnomaly, Mass, GravitationalConstant);
 
-            var actual = OrbitalStateVectors.Propagate(start.Position, start.Velocity, time, Mass, GravitationalConstant);
+            var actual = OrbitalStateVectors.FromStateVectors(start.Position, start.Velocity, time, Mass, GravitationalConstant);
 
             AssertClose(expected.Position, actual.Position, 1e-9);
             AssertClose(expected.Velocity, actual.Velocity, 1e-9);
@@ -58,7 +58,7 @@ public class OrbitPropagationTests
             double trueAnomaly = TrueAnomaly.FromHyperbolicAnomaly(hyperbolicAnomaly, eccentricity);
             var expected = OrbitalStateVectors.FromOrbitalElements(p, eccentricity, 2.0, -0.3, 0.9, trueAnomaly, Mass, GravitationalConstant);
 
-            var actual = OrbitalStateVectors.Propagate(start.Position, start.Velocity, time, Mass, GravitationalConstant);
+            var actual = OrbitalStateVectors.FromStateVectors(start.Position, start.Velocity, time, Mass, GravitationalConstant);
 
             AssertClose(expected.Position, actual.Position, 1e-9);
             AssertClose(expected.Velocity, actual.Velocity, 1e-9);
@@ -79,7 +79,7 @@ public class OrbitPropagationTests
             double trueAnomaly = TrueAnomaly.FromParabolicAnomaly(ParabolicAnomaly.FromTime(Mass, p, time, GravitationalConstant));
             var expected = OrbitalStateVectors.FromOrbitalElements(p, 1.0, 0.0, 0.0, 0.0, trueAnomaly, Mass, GravitationalConstant);
 
-            var actual = OrbitalStateVectors.Propagate(position, velocity, time, Mass, GravitationalConstant);
+            var actual = OrbitalStateVectors.FromStateVectors(position, velocity, time, Mass, GravitationalConstant);
 
             AssertClose(expected.Position, actual.Position, 1e-9);
             AssertClose(expected.Velocity, actual.Velocity, 1e-9);
@@ -90,8 +90,8 @@ public class OrbitPropagationTests
     public void PropagationThereAndBackReturnsTheState()
     {
         var start = OrbitalStateVectors.FromOrbitalElements(3.0, 0.7, 0.2, 0.0, 1.0, 2.0, Mass, GravitationalConstant);
-        var there = OrbitalStateVectors.Propagate(start.Position, start.Velocity, 37.0, Mass, GravitationalConstant);
-        var back = OrbitalStateVectors.Propagate(there.Position, there.Velocity, -37.0, Mass, GravitationalConstant);
+        var there = OrbitalStateVectors.FromStateVectors(start.Position, start.Velocity, 37.0, Mass, GravitationalConstant);
+        var back = OrbitalStateVectors.FromStateVectors(there.Position, there.Velocity, -37.0, Mass, GravitationalConstant);
 
         AssertClose(start.Position, back.Position, 1e-10);
         AssertClose(start.Velocity, back.Velocity, 1e-10);
@@ -100,7 +100,7 @@ public class OrbitPropagationTests
     [Fact]
     public void PropagationInAPlaneKeepsThePlane()
     {
-        var (position, velocity) = OrbitalStateVectors.Propagate((1.0, 0.0), (0.0, Math.Sqrt(Mu)), Math.PI / Math.Sqrt(Mu), Mass, GravitationalConstant);
+        var (position, velocity) = OrbitalStateVectors.FromStateVectors((1.0, 0.0), (0.0, Math.Sqrt(Mu)), Math.PI / Math.Sqrt(Mu), Mass, GravitationalConstant);
 
         // a half turn of the circular orbit of radius 1
         Assert.Equal(-1.0, position.X, 10);

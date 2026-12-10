@@ -39,8 +39,8 @@ public class OrbitStateFromElementsTests
         const double a = 5.0, e = 0.6, eccentricAnomaly = 1.3;
         double trueAnomaly = TrueAnomaly.FromEccentricAnomaly(eccentricAnomaly, e);
         var (position, velocity) = OrbitalStateVectors.FromOrbitalElements(SemiLatusRectum.FromSemiMajorAxis(a, e), e, 0.0, 0.0, 0.0, trueAnomaly, Mass, GravitationalConstant);
-        var perifocalPosition = OrbitalStateVectors.Position(a, e, eccentricAnomaly);
-        var perifocalVelocity = OrbitalStateVectors.Velocity(a, e, eccentricAnomaly, Mass, GravitationalConstant);
+        var perifocalPosition = OrbitalStateVectors.FromEccentricAnomaly(a, e, eccentricAnomaly);
+        var perifocalVelocity = OrbitalVelocity.FromEccentricAnomaly(a, e, eccentricAnomaly, Mass, GravitationalConstant);
 
         OrbitPropagationTests.AssertClose((perifocalPosition.X, perifocalPosition.Y, 0.0), position, 1e-12);
         OrbitPropagationTests.AssertClose((perifocalVelocity.X, perifocalVelocity.Y, 0.0), velocity, 1e-12);

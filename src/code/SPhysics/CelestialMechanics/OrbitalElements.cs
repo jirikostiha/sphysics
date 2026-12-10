@@ -34,7 +34,7 @@ public static class OrbitalElements
     /// <param name="mass"> Mass of the central body; the sum of both masses for a body that is not small. </param>
     /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
     /// <returns>
-    /// Elements for <see cref="OrbitalStateVectors.ToReferenceFrame{N}"/>: the inclination is in [0, pi], the longitude of the
+    /// Elements for <see cref="OrbitalStateVectors.FromPerifocal{N}"/>: the inclination is in [0, pi], the longitude of the
     /// ascending node and the true anomaly in (-pi, pi]; the line of nodes of an orbit in the reference plane is the X axis.
     /// </returns>
     public static (N SemiMajorAxis, N Eccentricity, N Inclination, N LongitudeOfAscendingNode, N ArgumentOfPericenter, N TrueAnomaly) FromStateVectors<N>(

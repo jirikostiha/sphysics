@@ -1,5 +1,6 @@
 using System.Numerics;
 using System.Runtime.CompilerServices;
+using SMath.Geometry2D;
 
 namespace SPhysics.CelestialMechanics;
 
@@ -76,4 +77,18 @@ public static class OrbitalVelocity
         where N : IRootFunctions<N>, ITrigonometricFunctions<N>
         =>
         N.Sqrt(gravitationalConstant * mass / semiLatusRectum) * (N.One + eccentricity * N.Cos(trueAnomaly));
+
+    /// <summary>Perifocal velocity on the orbit from the eccentric anomaly, sqrt(G * M / a) / (1 - e * cos(E)) * (-sin(E), sqrt(1 - e^2) * cos(E)).</summary>
+    /// <param name="semiMajorAxis"> Semi-major axis of the orbit. </param>
+    /// <param name="eccentricity"> Orbital eccentricity, 0 &lt;= e &lt; 1. </param>
+    /// <param name="eccentricAnomaly"> Eccentric anomaly in radians, see <see cref="EccentricAnomaly.FromMeanAnomaly{N}"/>. </param>
+    /// <param name="mass"> Mass of the central body; the sum of both masses for a body that is not small. </param>
+    /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
+    public static (N X, N Y) FromEccentricAnomaly<N>(N semiMajorAxis, N eccentricity, N eccentricAnomaly, N mass, N gravitationalConstant)
+        where N : IFloatingPointIeee754<N>
+    {
+        (N sin, N cos) = N.SinCos(eccentricAnomaly);
+        N speed = OrbitalVelocity.Circular(mass, semiMajorAxis, gravitationalConstant) / (N.One - eccentricity * cos);
+        return (-speed * sin, speed * Ellipse.AxisRatio.FromEccentricity(eccentricity) * cos);
+    }
 }

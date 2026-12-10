@@ -16,8 +16,8 @@ public class EccentricityVectorTests
     [InlineData(-2.5)]
     public void PointsToThePericenterInAPlane(double eccentricAnomaly)
     {
-        var position = OrbitalStateVectors.Position(SemiMajorAxis, Eccentricity, eccentricAnomaly);
-        var velocity = OrbitalStateVectors.Velocity(SemiMajorAxis, Eccentricity, eccentricAnomaly, Mass, GravitationalConstant);
+        var position = OrbitalStateVectors.FromEccentricAnomaly(SemiMajorAxis, Eccentricity, eccentricAnomaly);
+        var velocity = OrbitalVelocity.FromEccentricAnomaly(SemiMajorAxis, Eccentricity, eccentricAnomaly, Mass, GravitationalConstant);
 
         var eccentricity = EccentricityVector.FromStateVectors(position, velocity, Mass, GravitationalConstant);
 
@@ -31,15 +31,15 @@ public class EccentricityVectorTests
     [InlineData(2.5, 3.0, 2.0, -2.0)]
     public void AgreesInAPlaneAndInSpace(double inclination, double ascendingNode, double argumentOfPericenter, double eccentricAnomaly)
     {
-        var position = OrbitalStateVectors.Position(SemiMajorAxis, Eccentricity, eccentricAnomaly);
-        var velocity = OrbitalStateVectors.Velocity(SemiMajorAxis, Eccentricity, eccentricAnomaly, Mass, GravitationalConstant);
+        var position = OrbitalStateVectors.FromEccentricAnomaly(SemiMajorAxis, Eccentricity, eccentricAnomaly);
+        var velocity = OrbitalVelocity.FromEccentricAnomaly(SemiMajorAxis, Eccentricity, eccentricAnomaly, Mass, GravitationalConstant);
 
         var eccentricity = EccentricityVector.FromStateVectors(
-            OrbitalStateVectors.ToReferenceFrame(position, ascendingNode, inclination, argumentOfPericenter),
-            OrbitalStateVectors.ToReferenceFrame(velocity, ascendingNode, inclination, argumentOfPericenter),
+            OrbitalStateVectors.FromPerifocal(position, ascendingNode, inclination, argumentOfPericenter),
+            OrbitalStateVectors.FromPerifocal(velocity, ascendingNode, inclination, argumentOfPericenter),
             Mass,
             GravitationalConstant);
-        var expected = OrbitalStateVectors.ToReferenceFrame((Eccentricity, 0.0), ascendingNode, inclination, argumentOfPericenter);
+        var expected = OrbitalStateVectors.FromPerifocal((Eccentricity, 0.0), ascendingNode, inclination, argumentOfPericenter);
 
         Assert.Equal(expected.X, eccentricity.X, 12);
         Assert.Equal(expected.Y, eccentricity.Y, 12);

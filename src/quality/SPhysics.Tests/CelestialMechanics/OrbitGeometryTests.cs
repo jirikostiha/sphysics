@@ -79,8 +79,8 @@ public class OrbitGeometryTests
     {
         double semiLatusRectum = SemiLatusRectum.FromSemiMajorAxis(SemiMajorAxis, Eccentricity);
         double trueAnomaly = TrueAnomaly.FromEccentricAnomaly(eccentricAnomaly, Eccentricity);
-        var position = OrbitalStateVectors.Position(SemiMajorAxis, Eccentricity, eccentricAnomaly);
-        var velocity = OrbitalStateVectors.Velocity(SemiMajorAxis, Eccentricity, eccentricAnomaly, Mass, GravitationalConstant);
+        var position = OrbitalStateVectors.FromEccentricAnomaly(SemiMajorAxis, Eccentricity, eccentricAnomaly);
+        var velocity = OrbitalVelocity.FromEccentricAnomaly(SemiMajorAxis, Eccentricity, eccentricAnomaly, Mass, GravitationalConstant);
         double distance = Math.Sqrt(position.X * position.X + position.Y * position.Y);
 
         double radial = OrbitalVelocity.Radial(Mass, semiLatusRectum, Eccentricity, trueAnomaly, GravitationalConstant);

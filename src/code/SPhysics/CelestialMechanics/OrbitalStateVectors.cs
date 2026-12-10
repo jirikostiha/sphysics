@@ -16,25 +16,11 @@ public static class OrbitalStateVectors
     /// <param name="semiMajorAxis"> Semi-major axis of the orbit. </param>
     /// <param name="eccentricity"> Orbital eccentricity, 0 &lt;= e &lt; 1. </param>
     /// <param name="eccentricAnomaly"> Eccentric anomaly in radians, see <see cref="EccentricAnomaly.FromMeanAnomaly{N}"/>. </param>
-    public static (N X, N Y) Position<N>(N semiMajorAxis, N eccentricity, N eccentricAnomaly)
+    public static (N X, N Y) FromEccentricAnomaly<N>(N semiMajorAxis, N eccentricity, N eccentricAnomaly)
         where N : IFloatingPointIeee754<N>
     {
         (N sin, N cos) = N.SinCos(eccentricAnomaly);
         return (semiMajorAxis * (cos - eccentricity), semiMajorAxis * Ellipse.AxisRatio.FromEccentricity(eccentricity) * sin);
-    }
-
-    /// <summary>Perifocal velocity on the orbit, sqrt(G * M / a) / (1 - e * cos(E)) * (-sin(E), sqrt(1 - e^2) * cos(E)).</summary>
-    /// <param name="semiMajorAxis"> Semi-major axis of the orbit. </param>
-    /// <param name="eccentricity"> Orbital eccentricity, 0 &lt;= e &lt; 1. </param>
-    /// <param name="eccentricAnomaly"> Eccentric anomaly in radians, see <see cref="EccentricAnomaly.FromMeanAnomaly{N}"/>. </param>
-    /// <param name="mass"> Mass of the central body; the sum of both masses for a body that is not small. </param>
-    /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
-    public static (N X, N Y) Velocity<N>(N semiMajorAxis, N eccentricity, N eccentricAnomaly, N mass, N gravitationalConstant)
-        where N : IFloatingPointIeee754<N>
-    {
-        (N sin, N cos) = N.SinCos(eccentricAnomaly);
-        N speed = OrbitalVelocity.Circular(mass, semiMajorAxis, gravitationalConstant) / (N.One - eccentricity * cos);
-        return (-speed * sin, speed * Ellipse.AxisRatio.FromEccentricity(eccentricity) * cos);
     }
 
     /// <summary>Rotates a perifocal vector into the reference frame by the orientation elements of the orbit, R_z(Omega) * R_x(i) * R_z(omega).</summary>
@@ -42,7 +28,7 @@ public static class OrbitalStateVectors
     /// <param name="longitudeOfAscendingNode"> Longitude of the ascending node in radians. </param>
     /// <param name="inclination"> Inclination in radians. </param>
     /// <param name="argumentOfPericenter"> Argument of the pericenter in radians. </param>
-    public static (N X, N Y, N Z) ToReferenceFrame<N>((N X, N Y) perifocal, N longitudeOfAscendingNode, N inclination, N argumentOfPericenter)
+    public static (N X, N Y, N Z) FromPerifocal<N>((N X, N Y) perifocal, N longitudeOfAscendingNode, N inclination, N argumentOfPericenter)
         where N : IFloatingPointIeee754<N>
     {
         (N sinInclination, N cosInclination) = N.SinCos(inclination);
@@ -58,7 +44,7 @@ public static class OrbitalStateVectors
     /// <summary> Position and velocity in the reference frame from the orbital elements, on every conic orbit. </summary>
     /// <remarks>
     /// The perifocal state <c>r = p / (1 + e * cos(v)) * (cos(v), sin(v))</c> and <c>v = sqrt(G * M / p) * (-sin(v), e + cos(v))</c>
-    /// turned by <see cref="ToReferenceFrame{N}"/>; the inverse of <see cref="OrbitalElements"/>.
+    /// turned by <see cref="FromPerifocal{N}"/>; the inverse of <see cref="OrbitalElements"/>.
     /// </remarks>
     /// <param name="semiLatusRectum"> Semi-latus rectum, see <see cref="SemiLatusRectum"/>; finite on a parabola, unlike the semi-major axis. </param>
     /// <param name="eccentricity"> Orbital eccentricity. </param>
@@ -81,8 +67,8 @@ public static class OrbitalStateVectors
             trueAnomaly);
 
         return (
-            ToReferenceFrame(position, longitudeOfAscendingNode, inclination, argumentOfPericenter),
-            ToReferenceFrame(velocity, longitudeOfAscendingNode, inclination, argumentOfPericenter));
+            FromPerifocal(position, longitudeOfAscendingNode, inclination, argumentOfPericenter),
+            FromPerifocal(velocity, longitudeOfAscendingNode, inclination, argumentOfPericenter));
     }
 
     /// <summary> Position and velocity after a time, by Kepler's problem on any conic orbit, from the position and velocity of a body in space. </summary>
@@ -96,7 +82,7 @@ public static class OrbitalStateVectors
     /// <param name="time"> Time to propagate by, negative into the past. </param>
     /// <param name="mass"> Mass of the central body; the sum of both masses for a body that is not small. </param>
     /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
-    public static ((N X, N Y, N Z) Position, (N X, N Y, N Z) Velocity) Propagate<N>(
+    public static ((N X, N Y, N Z) Position, (N X, N Y, N Z) Velocity) FromStateVectors<N>(
         (N X, N Y, N Z) position, (N X, N Y, N Z) velocity, N time, N mass, N gravitationalConstant)
         where N : IFloatingPointIeee754<N>
     {
@@ -129,11 +115,11 @@ public static class OrbitalStateVectors
     /// <param name="time"> Time to propagate by, negative into the past. </param>
     /// <param name="mass"> Mass of the central body; the sum of both masses for a body that is not small. </param>
     /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
-    public static ((N X, N Y) Position, (N X, N Y) Velocity) Propagate<N>(
+    public static ((N X, N Y) Position, (N X, N Y) Velocity) FromStateVectors<N>(
         (N X, N Y) position, (N X, N Y) velocity, N time, N mass, N gravitationalConstant)
         where N : IFloatingPointIeee754<N>
     {
-        var state = Propagate((position.X, position.Y, N.Zero), (velocity.X, velocity.Y, N.Zero), time, mass, gravitationalConstant);
+        var state = FromStateVectors((position.X, position.Y, N.Zero), (velocity.X, velocity.Y, N.Zero), time, mass, gravitationalConstant);
         return ((state.Position.X, state.Position.Y), (state.Velocity.X, state.Velocity.Y));
     }
 }

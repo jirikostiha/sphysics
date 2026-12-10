@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796759813589,
+  "lastUpdate": 1796933093462,
   "repoUrl": "https://github.com/jirikostiha/sphysics",
   "entries": {
     "Benchmark.Net": [
@@ -6686,6 +6686,36 @@ window.BENCHMARK_DATA = {
             "value": 2127854.73828125,
             "unit": "ns",
             "range": "± 27426.143874539855"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "noreply@anthropic.com",
+            "name": "Claude",
+            "username": "claude"
+          },
+          "committer": {
+            "email": "noreply@anthropic.com",
+            "name": "Claude",
+            "username": "claude"
+          },
+          "distinct": false,
+          "id": "c1c9e1c0010a5fcc0feb76fda663a4e7f73ea624",
+          "message": "refactor(api)!: OrbitalStateVectors - name formulas after quantity\n\n- Velocity moves to OrbitalVelocity\n- Propagate becomes FromStateVectors\n- ToReferenceFrame becomes FromPerifocal\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01TB7PjD1haU5f9hdvdK9WuE",
+          "timestamp": "2026-12-10T14:05:10Z",
+          "tree_id": "6abcf3377ce8486fd1968bc34bba4857bba904e0",
+          "url": "https://github.com/jirikostiha/sphysics/commit/c1c9e1c0010a5fcc0feb76fda663a4e7f73ea624"
+        },
+        "date": 1796933092987,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "SPhysics.GravitationalForceBenchmark.Outside",
+            "value": 9370.731073506673,
+            "unit": "ns",
+            "range": "± 99.4026543932031"
           }
         ]
       }

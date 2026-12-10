@@ -33,7 +33,7 @@ public class ThermalRadiationTests
     public void SunlightPeaksInVisibleGreen()
     {
         // the photosphere at 5772 K radiates the most at about 502 nm
-        var peak = Wavelength.FromTemperature(5772.0, WienConstant.Value);
+        var peak = ThermalRadiation.PeakWavelength(5772.0, WienConstant.Value);
 
         Assert.InRange(peak, 501e-9, 503e-9);
     }

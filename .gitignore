@@ -70,3 +70,6 @@ docs/web/api/.manifest
 .rtk/
 .claude/settings.local.json
 graphify-out/
+
+#---godot---
+.godot/

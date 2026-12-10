@@ -1,0 +1,18 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+
+  <!-- Draws the pictures of the readme. Run it with the Godot .NET editor, see readme.md of this folder. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>SPhysics.Examples</AssemblyName>
+    <RootNamespace>SPhysics.Examples</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="GodotSharpSome.Drawing2D" Version="0.24.0" />
+    <ProjectReference Include="..\..\src\code\SPhysics\SPhysics.csproj" />
+  </ItemGroup>
+
+</Project>

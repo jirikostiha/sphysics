@@ -480,7 +480,7 @@ public static class Bounce
             return (pushed, velocity);
 
         // v' = v - (1 + e) * (v . n) * n, with e = 0 for a slow approach so that a body resting on the surface stays there
-        N change = Restitution.NormalVelocityChange(EffectiveRestitution(approach, restitution, restingSpeed), approach);
+        N change = Velocity.FromRestitution(EffectiveRestitution(approach, restitution, restingSpeed), approach);
         return (pushed, (velocity.X - change * normal.X, velocity.Y - change * normal.Y));
     }
 
@@ -496,7 +496,7 @@ public static class Bounce
             return (pushed, velocity);
 
         // v' = v - (1 + e) * (v . n) * n, with e = 0 for a slow approach so that a body resting on the surface stays there
-        N change = Restitution.NormalVelocityChange(EffectiveRestitution(approach, restitution, restingSpeed), approach);
+        N change = Velocity.FromRestitution(EffectiveRestitution(approach, restitution, restingSpeed), approach);
         return (pushed, (velocity.X - change * normal.X, velocity.Y - change * normal.Y, velocity.Z - change * normal.Z));
     }
 

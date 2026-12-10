@@ -15,8 +15,8 @@ public class ImpactAndHeatTests
     [Fact]
     public void ElasticImpactReversesTheNormalVelocity()
     {
-        Assert.Equal(-6.0, Restitution.NormalVelocityChange(1.0, -3.0), Precision);
-        Assert.Equal(-3.0, Restitution.NormalVelocityChange(0.0, -3.0), Precision);
+        Assert.Equal(-6.0, Velocity.FromRestitution(1.0, -3.0), Precision);
+        Assert.Equal(-3.0, Velocity.FromRestitution(0.0, -3.0), Precision);
     }
 
     [Fact]
@@ -25,7 +25,7 @@ public class ImpactAndHeatTests
         // head-on: body 1 at 4 against body 2 at rest, e = 0.5
         const double mass1 = 2.0, mass2 = 6.0, restitution = 0.5;
         double approach = 0.0 - 4.0;
-        double impulse = Restitution.Impulse(restitution, ReducedMass.FromMasses(mass1, mass2), approach);
+        double impulse = Impulse.FromRestitution(restitution, ReducedMass.FromMasses(mass1, mass2), approach);
 
         double velocity1 = 4.0 + (impulse / mass1);
         double velocity2 = 0.0 - (impulse / mass2);
@@ -45,7 +45,7 @@ public class ImpactAndHeatTests
     public void AbsorbedShareIsTheEnergyAnImpactLosesInTheFrameOfTheCenterOfMass()
     {
         const double mass1 = 2.0, mass2 = 6.0, restitution = 0.5;
-        double impulse = Restitution.Impulse(restitution, ReducedMass.FromMasses(mass1, mass2), -4.0);
+        double impulse = Impulse.FromRestitution(restitution, ReducedMass.FromMasses(mass1, mass2), -4.0);
         double before = KineticEnergy.Linear(mass1, 4.0);
         double after = KineticEnergy.Linear(mass1, 4.0 + (impulse / mass1)) + KineticEnergy.Linear(mass2, -impulse / mass2);
 
@@ -55,7 +55,7 @@ public class ImpactAndHeatTests
     [Fact]
     public void MergedBodyKeepsTheMomentum()
     {
-        var velocity = InelasticCollision.MergedVelocity((4.0, 0.0), 1.0, (0.0, 2.0), 3.0);
+        var velocity = Velocity.Merged((4.0, 0.0), 1.0, (0.0, 2.0), 3.0);
 
         Assert.Equal(1.0, velocity.X, Precision);
         Assert.Equal(1.5, velocity.Y, Precision);
@@ -64,26 +64,26 @@ public class ImpactAndHeatTests
     [Fact]
     public void MergingWithAnImmovableBodyKeepsItsVelocity()
     {
-        var planar = InelasticCollision.MergedVelocity((4.0, 1.0), 2.0, (0.5, -0.5), double.PositiveInfinity);
-        var spatial = InelasticCollision.MergedVelocity((0.5, -0.5, 2.0), double.PositiveInfinity, (4.0, 1.0, 3.0), 2.0);
+        var planar = Velocity.Merged((4.0, 1.0), 2.0, (0.5, -0.5), double.PositiveInfinity);
+        var spatial = Velocity.Merged((0.5, -0.5, 2.0), double.PositiveInfinity, (4.0, 1.0, 3.0), 2.0);
 
         Assert.Equal((0.5, -0.5), planar);
         Assert.Equal((0.5, -0.5, 2.0), spatial);
-        Assert.Equal(0.0, InelasticCollision.EnergyLoss((4.0, 1.0), 2.0, (4.0, 1.0), double.PositiveInfinity), Precision);
+        Assert.Equal(0.0, KineticEnergy.Lost((4.0, 1.0), 2.0, (4.0, 1.0), double.PositiveInfinity), Precision);
     }
 
     [Fact]
     public void MergingTwoMasslessBodiesIsUndefined()
-        => Assert.True(double.IsNaN(InelasticCollision.MergedVelocity((4.0, 1.0), 0.0, (0.5, -0.5), 0.0).X));
+        => Assert.True(double.IsNaN(Velocity.Merged((4.0, 1.0), 0.0, (0.5, -0.5), 0.0).X));
 
     [Fact]
     public void MergingTurnsTheRelativeMotionIntoHeat()
     {
         (double X, double Y, double Z) velocity1 = (4.0, 0.0, 1.0), velocity2 = (0.0, 2.0, 1.0);
-        var merged = InelasticCollision.MergedVelocity(velocity1, 1.0, velocity2, 3.0);
+        var merged = Velocity.Merged(velocity1, 1.0, velocity2, 3.0);
         double before = KineticEnergy.Linear(1.0, velocity1) + KineticEnergy.Linear(3.0, velocity2);
 
-        Assert.Equal(before - KineticEnergy.Linear(4.0, merged), InelasticCollision.EnergyLoss(velocity1, 1.0, velocity2, 3.0), Precision);
+        Assert.Equal(before - KineticEnergy.Linear(4.0, merged), KineticEnergy.Lost(velocity1, 1.0, velocity2, 3.0), Precision);
     }
 
     [Fact]
@@ -115,7 +115,7 @@ public class ImpactAndHeatTests
     public void HeadOn1DOfRestitutionZeroMerges()
     {
         var (r1, r2) = InelasticCollision.HeadOn1D(1.0, 4.0, 3.0, 0.0, 0.0);
-        var merged = InelasticCollision.MergedVelocity((4.0, 0.0), 1.0, (0.0, 0.0), 3.0);
+        var merged = Velocity.Merged((4.0, 0.0), 1.0, (0.0, 0.0), 3.0);
 
         Assert.Equal(merged.X, r1, Precision);
         Assert.Equal(merged.X, r2, Precision);
@@ -189,7 +189,7 @@ public class ImpactAndHeatTests
         double heat = Heat.FromTemperatureChange(2.0, 900.0, 10.0);
 
         Assert.Equal(18000.0, heat, Precision);
-        Assert.Equal(10.0, Heat.TemperatureChange(heat, 2.0, 900.0), Precision);
+        Assert.Equal(10.0, Temperature.FromHeat(heat, 2.0, 900.0), Precision);
     }
 
     [Fact]
@@ -199,7 +199,7 @@ public class ImpactAndHeatTests
         double melting = Heat.Latent(2.0, 334_000.0);
 
         Assert.Equal(668_000.0, melting, Precision);
-        Assert.Equal(79.9, Heat.TemperatureChange(melting, 2.0, 4_180.0), 1);
+        Assert.Equal(79.9, Temperature.FromHeat(melting, 2.0, 4_180.0), 1);
     }
 
     [Fact]

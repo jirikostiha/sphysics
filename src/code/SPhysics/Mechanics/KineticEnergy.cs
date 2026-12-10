@@ -102,4 +102,24 @@ public static class KineticEnergy
 
         return total;
     }
+
+    /// <summary>
+    /// Kinetic energy the merging turns into heat in a plane, <c>mu * |v1 - v2|^2 / 2</c>: all of the energy of the
+    /// motion of the two relative to their center of mass.
+    /// </summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N Lost<N>((N X, N Y) velocity1, N mass1, (N X, N Y) velocity2, N mass2)
+        where N : INumberBase<N>
+        =>
+        KineticEnergy.Linear(ReducedMass.FromMasses(mass1, mass2), GeometricVector2.Direction.FromCartesian(velocity2, velocity1));
+
+    /// <summary>
+    /// Kinetic energy the merging turns into heat in space, <c>mu * |v1 - v2|^2 / 2</c>: all of the energy of the
+    /// motion of the two relative to their center of mass.
+    /// </summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N Lost<N>((N X, N Y, N Z) velocity1, N mass1, (N X, N Y, N Z) velocity2, N mass2)
+        where N : INumberBase<N>
+        =>
+        KineticEnergy.Linear(ReducedMass.FromMasses(mass1, mass2), GeometricVector3.Direction.FromCartesian(velocity2, velocity1));
 }

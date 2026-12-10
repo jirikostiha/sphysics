@@ -1,5 +1,7 @@
 using SMath.Geometry3D;
 using SPhysics.CelestialMechanics;
+using SPhysics.Mechanics;
+using SPhysics.Radiation;
 using SPhysics.Thermodynamics;
 using Xunit;
 
@@ -21,8 +23,8 @@ public class OrbitAstrophysicsTests
     [InlineData(3000.0, 1.0e8, 2.0e9, 0.0)]
     public void EquilibriumTemperatureFromTheStarMatchesTheIrradiance(double starTemperature, double starRadius, double distance, double albedo)
     {
-        double power = ThermalRadiation.Power(Sphere.Surface.Area.FromRadius(starRadius), starTemperature, 1.0, ThermalRadiation.StefanBoltzmannConstant);
-        double irradiance = ThermalRadiation.Irradiance(power, distance);
+        double power = Power.FromTemperature(Sphere.Surface.Area.FromRadius(starRadius), starTemperature, 1.0, ThermalRadiation.StefanBoltzmannConstant);
+        double irradiance = Irradiance.FromPower(power, distance);
 
         Assert.Equal(
             Sphere.Region.EquilibriumTemperature.FromIrradiance(irradiance, albedo, ThermalRadiation.StefanBoltzmannConstant),

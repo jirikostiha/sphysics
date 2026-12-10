@@ -48,7 +48,7 @@ giving call sites like `GravitationalForce.Outside(m1, m2, r)` or
 | `SPhysics.CelestialMechanics` | `Barycenter`, `EscapeVelocity`, `MeanAnomaly`, `MeanMotion`, `OrbitalEccentricity`, `OrbitalPeriod`, `SemiMajorAxis`, `TrueAnomaly`, `OrbitalVelocity`, `HillSphere`, `SphereOfInfluence`, `RocheLimit`, `EccentricAnomaly`, `OrbitalStateVectors`, `MeanLongitude`, `OrbitalElements`, `SpecificOrbitalEnergy`, `SpecificAngularMomentum`, `Apsis`, `SemiLatusRectum`, `OrbitalRadius`, `FlightPathAngle`, `EccentricityVector`, `TimeOfFlight`, `MassFunction`, `TidalLockingTime`, `HyperbolicAnomaly`, `ParabolicAnomaly`, `ExcessVelocity`, `CharacteristicEnergy`, `TurnAngle`, `ImpactParameter`, `UniversalAnomaly`, `LagrangeCoefficients` |
 | `SPhysics.Fluids` | `Pressure`, `DragForce`, `BuoyantForce`, `ReynoldsNumber`; the fluid members of mechanics stay on their quantity, `Velocity.Terminal`, `Velocity.Torricelli` |
 | `SPhysics.Thermodynamics` | `Temperature`, `AmountOfSubstance`, `Heat`, `ThermalRadiation` |
-| `SPhysics.Radiation` | `AbsorbedDose`, `LuminousIntensity` |
+| `SPhysics.Radiation` | `AbsorbedDose`, `Irradiance`, `LuminousIntensity`, `Wavelength` |
 | `SPhysics.Electromagnetism` | `ElectricCurrent` |
 | `SPhysics.Simulation` | `NBodyGravity`, `NBodyIrradiance`, `VelocityVerlet` |
 

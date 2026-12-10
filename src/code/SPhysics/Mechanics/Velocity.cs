@@ -1,4 +1,6 @@
-﻿using System.Numerics;
+﻿using SMath.Geometry3D;
+using SMath.Geometry2D;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 using SPhysics.Fluids;
 
@@ -127,4 +129,46 @@ public static class Velocity
         where N : IRootFunctions<N>
         =>
         N.Sqrt(N.CreateChecked(2) * gravity * depth);
+
+    /// <summary>
+    /// Change of the normal velocity in an impact, <c>(1 + e) * v_n</c>: the approach is stopped and a share
+    /// <paramref name="restitution"/> of it is returned in the opposite direction.
+    /// </summary>
+    /// <param name="restitution"> Coefficient of restitution. </param>
+    /// <param name="normalVelocity"> Normal velocity of approach, of a body against an immovable surface or of two bodies relative to each other. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N FromRestitution<N>(N restitution, N normalVelocity)
+        where N : INumberBase<N>
+        =>
+        (N.One + restitution) * normalVelocity;
+
+    /// <summary> Velocity of the merged body in a plane, the velocity of the center of mass of the two. </summary>
+    /// <remarks>
+    /// A body of infinite mass is immovable and the merged body keeps its velocity. Both massless or both infinite
+    /// leave the result undefined, NaN for a floating point type.
+    /// </remarks>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static (N X, N Y) Merged<N>((N X, N Y) velocity1, N mass1, (N X, N Y) velocity2, N mass2)
+        where N : INumberBase<N>
+    {
+        // the share of the other body is the weight of each velocity, m1 / (m1 + m2) for the first
+        var (share1, share2) = ReducedMass.Shares(mass1, mass2);
+        return ((velocity1.X * share2) + (velocity2.X * share1), (velocity1.Y * share2) + (velocity2.Y * share1));
+    }
+
+    /// <summary> Velocity of the merged body in space, the velocity of the center of mass of the two. </summary>
+    /// <remarks>
+    /// A body of infinite mass is immovable and the merged body keeps its velocity. Both massless or both infinite
+    /// leave the result undefined, NaN for a floating point type.
+    /// </remarks>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static (N X, N Y, N Z) Merged<N>((N X, N Y, N Z) velocity1, N mass1, (N X, N Y, N Z) velocity2, N mass2)
+        where N : INumberBase<N>
+    {
+        var (share1, share2) = ReducedMass.Shares(mass1, mass2);
+        return (
+            (velocity1.X * share2) + (velocity2.X * share1),
+            (velocity1.Y * share2) + (velocity2.Y * share1),
+            (velocity1.Z * share2) + (velocity2.Z * share1));
+    }
 }

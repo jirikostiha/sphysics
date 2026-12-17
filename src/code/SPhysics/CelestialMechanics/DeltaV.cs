@@ -65,7 +65,7 @@ public static class DeltaV
     /// <param name="speed"> Speed of the body where it burns. </param>
     /// <param name="angle"> Angle between the old and the new plane, in radians. </param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N PlaneChange<N>(N speed, N angle)
+    public static N FromInclinationChange<N>(N speed, N angle)
         where N : ITrigonometricFunctions<N>
         => N.CreateTruncating(2) * speed * N.Sin(angle / N.CreateTruncating(2));
 

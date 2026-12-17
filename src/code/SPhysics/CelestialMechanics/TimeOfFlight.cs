@@ -32,4 +32,30 @@ public static class TimeOfFlight
         =>
         N.Sqrt(semiLatusRectum * semiLatusRectum * semiLatusRectum / (gravitationalConstant * mass)) / N.CreateTruncating(2)
         * (parabolicAnomaly + parabolicAnomaly * parabolicAnomaly * parabolicAnomaly / N.CreateTruncating(3));
+
+    /// <summary> Time of the Hohmann transfer between two circular orbits, half the period of the ellipse that touches both. </summary>
+    /// <remarks> See <see cref="DeltaV.Hohmann{N}"/>. </remarks>
+    /// <param name="mass"> Mass of the central body. </param>
+    /// <param name="initialRadius"> Radius of the initial circular orbit. </param>
+    /// <param name="finalRadius"> Radius of the final circular orbit. </param>
+    /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
+    public static N Hohmann<N>(N mass, N initialRadius, N finalRadius, N gravitationalConstant)
+        where N : ITrigonometricFunctions<N>, IRootFunctions<N>
+        => HalfPeriod(mass, initialRadius, finalRadius, gravitationalConstant);
+
+    /// <summary> Time of the bi-elliptic transfer, half the periods of both of its ellipses. </summary>
+    /// <remarks> See <see cref="DeltaV.BiElliptic{N}"/>. </remarks>
+    /// <param name="mass"> Mass of the central body. </param>
+    /// <param name="initialRadius"> Radius of the initial circular orbit. </param>
+    /// <param name="finalRadius"> Radius of the final circular orbit. </param>
+    /// <param name="intermediateRadius"> Radius of the far apocenter of both ellipses. </param>
+    /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
+    public static N BiElliptic<N>(N mass, N initialRadius, N finalRadius, N intermediateRadius, N gravitationalConstant)
+        where N : ITrigonometricFunctions<N>, IRootFunctions<N>
+        => HalfPeriod(mass, initialRadius, intermediateRadius, gravitationalConstant) + HalfPeriod(mass, finalRadius, intermediateRadius, gravitationalConstant);
+
+    // half the period of the ellipse between the apses
+    private static N HalfPeriod<N>(N mass, N pericenter, N apocenter, N gravitationalConstant)
+        where N : ITrigonometricFunctions<N>, IRootFunctions<N>
+        => OrbitalPeriod.FromSemiMajorAxis(mass, SemiMajorAxis.FromApses(pericenter, apocenter), gravitationalConstant) / N.CreateTruncating(2);
 }

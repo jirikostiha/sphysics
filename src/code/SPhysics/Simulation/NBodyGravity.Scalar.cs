@@ -11,7 +11,7 @@ public static partial class NBodyGravity
     /// components costs more than the vectors save; slower for many bodies. The results differ from them in rounding.
     /// The sums run in a fixed order, so the results are reproducible on every machine.
     /// </remarks>
-    public static class Scalar
+    public static partial class Scalar
     {
         /// <summary>Computes gravitational accelerations for all bodies in 2D pairwise (O(n^2)), a gravitational constant per body.</summary>
         /// <typeparam name="N"> Number type. </typeparam>

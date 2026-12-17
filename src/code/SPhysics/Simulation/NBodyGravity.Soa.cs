@@ -1,4 +1,5 @@
 using System.Numerics;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
 namespace SPhysics.Simulation;
@@ -7,7 +8,7 @@ public static partial class NBodyGravity
 {
     /// <summary>
     /// Gravitational accelerations of bodies whose components are stored in separate spans (structure of arrays),
-    /// vectorized across the pairs of bodies.
+    /// vectorized across the pairs of bodies, or across the bodies for the pull of fixed sources.
     /// </summary>
     /// <remarks>
     /// One <see cref="Vector{T}"/> evaluates as many pairs as it has lanes, 8 for float and 4 for double with AVX2.
@@ -16,7 +17,7 @@ public static partial class NBodyGravity
     /// A number type without hardware vectors runs the same kernel in scalar code.
     /// The kernels over tuples copy the components into spans and run this kernel.
     /// </remarks>
-    public static class Soa
+    public static partial class Soa
     {
         /// <summary>Computes gravitational accelerations for all bodies in 2D pairwise (O(n^2)), a gravitational constant per body.</summary>
         /// <typeparam name="N"> Number type. </typeparam>
@@ -305,8 +306,7 @@ public static partial class NBodyGravity
                 var ry = Vector.LoadUnsafe(ref y0, at) - yi;
                 var rz = Vector.LoadUnsafe(ref z0, at) - zi;
                 var r2 = rx * rx + ry * ry + rz * rz;
-                var invR = Vector<N>.One / Vector.SquareRoot(r2 + vSoft2);
-                var invR3 = invR * invR * invR;
+                var invR3 = InverseCube(r2 + vSoft2);
                 if (cutoff.Limited)
                     invR3 = Vector.ConditionalSelect(Vector.LessThanOrEqual(r2, vCutoff2), invR3, Vector<N>.Zero);
 
@@ -329,8 +329,7 @@ public static partial class NBodyGravity
                 var rx = Vector.LoadUnsafe(ref x0, at) - xi;
                 var ry = Vector.LoadUnsafe(ref y0, at) - yi;
                 var r2 = rx * rx + ry * ry;
-                var invR = Vector<N>.One / Vector.SquareRoot(r2 + vSoft2);
-                var invR3 = invR * invR * invR;
+                var invR3 = InverseCube(r2 + vSoft2);
                 if (cutoff.Limited)
                     invR3 = Vector.ConditionalSelect(Vector.LessThanOrEqual(r2, vCutoff2), invR3, Vector<N>.Zero);
 
@@ -413,8 +412,7 @@ public static partial class NBodyGravity
                     var rx = Vector.LoadUnsafe(ref x0, at) - xi;
                     var ry = Vector.LoadUnsafe(ref y0, at) - yi;
                     var rz = Vector.LoadUnsafe(ref z0, at) - zi;
-                    var invR = Vector<N>.One / Vector.SquareRoot(rx * rx + ry * ry + rz * rz + vSoft2);
-                    var k = Vector.LoadUnsafe(ref m0, at) * (invR * invR * invR);
+                    var k = Vector.LoadUnsafe(ref m0, at) * InverseCube(rx * rx + ry * ry + rz * rz + vSoft2);
                     sx += rx * k;
                     sy += ry * k;
                     sz += rz * k;
@@ -427,8 +425,7 @@ public static partial class NBodyGravity
                     nuint at = (nuint)j;
                     var rx = Vector.LoadUnsafe(ref x0, at) - xi;
                     var ry = Vector.LoadUnsafe(ref y0, at) - yi;
-                    var invR = Vector<N>.One / Vector.SquareRoot(rx * rx + ry * ry + vSoft2);
-                    var k = Vector.LoadUnsafe(ref m0, at) * (invR * invR * invR);
+                    var k = Vector.LoadUnsafe(ref m0, at) * InverseCube(rx * rx + ry * ry + vSoft2);
                     sx += rx * k;
                     sy += ry * k;
                 }
@@ -449,5 +446,14 @@ public static partial class NBodyGravity
         }
 
         return (sumX, sumY, sumZ);
+    }
+
+    // 1 / r^3 from the softened squared distance in every lane, as the scalar InverseCube does
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static Vector<N> InverseCube<N>(Vector<N> squaredDistance)
+        where N : IRootFunctions<N>
+    {
+        var invR = Vector<N>.One / Vector.SquareRoot(squaredDistance);
+        return invR * invR * invR;
     }
 }

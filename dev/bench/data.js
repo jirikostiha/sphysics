@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796934393369,
+  "lastUpdate": 1797528532730,
   "repoUrl": "https://github.com/jirikostiha/sphysics",
   "entries": {
     "Benchmark.Net": [
@@ -7124,6 +7124,36 @@ window.BENCHMARK_DATA = {
             "value": 3796472.6937144888,
             "unit": "ns",
             "range": "± 92613.70193956861"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "committer": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "distinct": true,
+          "id": "b8e433d8e7e0ec63bb2a0605b5252d23969a3b0b",
+          "message": "feat: Cuboid and Rectangle regions - gravity of a box and a plate\n\n- closed form of the prism\n- thin plate in its plane\n- multipole expansion far away\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T18:16:39+01:00",
+          "tree_id": "f42a4e71c09b83360f052550cbdd1e115e9f2211",
+          "url": "https://github.com/jirikostiha/sphysics/commit/b8e433d8e7e0ec63bb2a0605b5252d23969a3b0b"
+        },
+        "date": 1797528532499,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "SPhysics.GravitationalForceBenchmark.Outside",
+            "value": 10500.571951293945,
+            "unit": "ns",
+            "range": "± 9.84708331861318"
           }
         ]
       }

@@ -112,7 +112,7 @@ public static class RectangleRegionPhysics
                     N v = CornerSums.Offset(j, b, point.Y);
                     N r = N.Sqrt(u * u + v * v);
                     // plus at the corners at the near or the far ends of both edges
-                    sum +=CornerSums.Sign<N>(i + j + 1) * (CornerSums.TimesLog(u, v, r, u * u) + CornerSums.TimesLog(v, u, r, v * v));
+                    sum += CornerSums.Sign<N>(i + j + 1) * (CornerSums.TimesLog(u, v, r, u * u) + CornerSums.TimesLog(v, u, r, v * v));
                 }
             }
 

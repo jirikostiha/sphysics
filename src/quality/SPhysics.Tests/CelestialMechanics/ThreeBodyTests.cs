@@ -76,6 +76,14 @@ public class ThreeBodyTests
     }
 
     [Fact]
+    public void MasslessSecondBodyHasL1AndL2OnItAndL3Opposite()
+    {
+        Assert.Equal(1.0, LagrangePoint.L1(1.0, 0.0, 1.0).X, 12);
+        Assert.Equal(1.0, LagrangePoint.L2(1.0, 0.0, 1.0).X, 12);
+        Assert.Equal(-1.0, LagrangePoint.L3(1.0, 0.0, 1.0).X, 12);
+    }
+
+    [Fact]
     public void JacobiConstantAtRestInL4IsThreeLessMuTimesOneLessMu()
     {
         var (x, y) = LagrangePoint.L4(Earth, Moon, EarthMoon);

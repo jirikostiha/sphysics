@@ -88,7 +88,8 @@ public static class LagrangePoint
     private static N Collinear<N>(N mu, N guess, N low, N high)
         where N : IFloatingPointIeee754<N>
     {
-        N x = guess;
+        // a guess on a bound sits on a mass when the second one has none, where the balance is 0 / 0
+        N x = guess > low && guess < high ? guess : (low + high) / N.CreateTruncating(2);
         for (int i = 0; i < 200; i++)
         {
             N toFirst = x + mu;

@@ -57,17 +57,18 @@ public static class DeltaV
             Burn(mass, finalRadius, inward, gravitationalConstant, ontoEllipse: false));
     }
 
-    /// <summary> Burn that turns the plane of an orbit by an angle at a point of the given speed, keeping the speed, <c>2 * v * sin(di / 2)</c>. </summary>
+    /// <summary> Burn that turns the plane of an orbit by an angle at a point of the given speed, keeping the speed, <c>2 * v * |sin(di / 2)|</c>. </summary>
     /// <remarks>
-    /// Its size, as the burn turns the velocity rather than lengthening it. A plane change is cheapest where the body is
-    /// slowest, at the apocenter. <a href="https://en.wikipedia.org/wiki/Orbital_inclination_change">wikipedia</a>
+    /// Its size, as the burn turns the velocity rather than lengthening it, so a turn either way costs the same. A plane
+    /// change is cheapest where the body is slowest, at the apocenter.
+    /// <a href="https://en.wikipedia.org/wiki/Orbital_inclination_change">wikipedia</a>
     /// </remarks>
     /// <param name="speed"> Speed of the body where it burns. </param>
-    /// <param name="angle"> Angle between the old and the new plane, in radians. </param>
+    /// <param name="angle"> Angle between the old and the new plane, in radians, of either sign. </param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static N FromInclinationChange<N>(N speed, N angle)
         where N : ITrigonometricFunctions<N>
-        => N.CreateTruncating(2) * speed * N.Sin(angle / N.CreateTruncating(2));
+        => N.CreateTruncating(2) * speed * N.Abs(N.Sin(angle / N.CreateTruncating(2)));
 
     // change between the circular speed at the radius and the speed of the ellipse of the semi-major axis there
     private static N Burn<N>(N mass, N radius, N semiMajorAxis, N gravitationalConstant, bool ontoEllipse)

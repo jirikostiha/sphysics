@@ -71,5 +71,6 @@ public class OrbitalManeuverTests
     {
         Assert.Equal(7_000.0 * Math.Sqrt(2.0), DeltaV.FromInclinationChange(7_000.0, Math.PI / 2), 9);
         Assert.Equal(0.0, DeltaV.FromInclinationChange(7_000.0, 0.0));
+        Assert.Equal(DeltaV.FromInclinationChange(7_000.0, 0.5), DeltaV.FromInclinationChange(7_000.0, -0.5));
     }
 }

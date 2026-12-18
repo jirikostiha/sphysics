@@ -4,7 +4,7 @@
 
 | File | Scope |
 |------|-------|
-| `.ai/rules/sphysics.rule.md` | static classes only; formulas of a body extend its SMath shape; `FromX` over `Eval`; namespaces are areas of physics |
+| `.ai/rules/sphysics.rule.md` | static classes, formulas of bodies, `FromX` naming, namespaces, quantity classes, real physics only, domains and docs |
 
 ## Skills
 

@@ -89,7 +89,7 @@ public static class LagrangePoint
         where N : IFloatingPointIeee754<N>
     {
         // a guess on a bound sits on a mass when the second one has none, where the balance is 0 / 0
-        N x = guess > low && guess < high ? guess : (low + high) / N.CreateTruncating(2);
+        N x = Inside(guess, low, high);
         for (int i = 0; i < 200; i++)
         {
             N toFirst = x + mu;
@@ -112,11 +112,7 @@ public static class LagrangePoint
             }
 
             N slope = N.One + N.CreateTruncating(2) * ((N.One - mu) / cubeFirst + mu / cubeSecond);
-            N next = x - balance / slope;
-            if (!(next > low && next < high))
-            {
-                next = (low + high) / N.CreateTruncating(2);
-            }
+            N next = Inside(x - balance / slope, low, high);
 
             // within a unit of the last place Newton's method may step back and forth for good
             if (N.Abs(next - x) <= N.BitIncrement(N.Abs(x)) - N.Abs(x))
@@ -128,5 +124,9 @@ public static class LagrangePoint
         }
 
         return x;
+
+        // the value when strictly within the bounds, else halfway between them; NaN falls to halfway too
+        static N Inside(N value, N low, N high)
+            => value > low && value < high ? value : (low + high) / N.CreateTruncating(2);
     }
 }

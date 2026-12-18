@@ -20,8 +20,8 @@ public static class DeltaV
     /// <a href="https://en.wikipedia.org/wiki/Hohmann_transfer_orbit">wikipedia</a>
     /// </remarks>
     /// <param name="mass"> Mass of the central body. </param>
-    /// <param name="initialRadius"> Radius of the initial circular orbit. </param>
-    /// <param name="finalRadius"> Radius of the final circular orbit. </param>
+    /// <param name="initialRadius"> Radius of the initial circular orbit, above zero. </param>
+    /// <param name="finalRadius"> Radius of the final circular orbit, above zero. </param>
     /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
     public static (N First, N Second) Hohmann<N>(N mass, N initialRadius, N finalRadius, N gravitationalConstant)
         where N : IRootFunctions<N>
@@ -42,9 +42,12 @@ public static class DeltaV
     /// <a href="https://en.wikipedia.org/wiki/Bi-elliptic_transfer">wikipedia</a>
     /// </remarks>
     /// <param name="mass"> Mass of the central body. </param>
-    /// <param name="initialRadius"> Radius of the initial circular orbit. </param>
-    /// <param name="finalRadius"> Radius of the final circular orbit. </param>
-    /// <param name="intermediateRadius"> Radius of the far apocenter of both ellipses, at least the larger of the two radii. </param>
+    /// <param name="initialRadius"> Radius of the initial circular orbit, above zero. </param>
+    /// <param name="finalRadius"> Radius of the final circular orbit, above zero. </param>
+    /// <param name="intermediateRadius">
+    /// Radius of the far apocenter of both ellipses, at least the larger of the two radii; below it no such transfer
+    /// exists and the burns mean nothing.
+    /// </param>
     /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
     public static (N First, N Second, N Third) BiElliptic<N>(N mass, N initialRadius, N finalRadius, N intermediateRadius, N gravitationalConstant)
         where N : IRootFunctions<N>

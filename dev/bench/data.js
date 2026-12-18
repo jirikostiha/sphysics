@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797538090001,
+  "lastUpdate": 1797567995532,
   "repoUrl": "https://github.com/jirikostiha/sphysics",
   "entries": {
     "Benchmark.Net": [
@@ -7592,6 +7592,36 @@ window.BENCHMARK_DATA = {
             "value": 13405.524270629883,
             "unit": "ns",
             "range": "± 62.661860644931956"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "committer": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "distinct": true,
+          "id": "2fed640b00d1323417eaeb047b107c4b938eddd2",
+          "message": "chore(ai): sphysics rule - quantity names, designations, domains\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-18T05:14:55+01:00",
+          "tree_id": "cdd6abd70b3085eed05dcf1a50eabf85d0c4fdd9",
+          "url": "https://github.com/jirikostiha/sphysics/commit/2fed640b00d1323417eaeb047b107c4b938eddd2"
+        },
+        "date": 1797567995134,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "SPhysics.GravitationalForceBenchmark.Outside",
+            "value": 12326.247982788085,
+            "unit": "ns",
+            "range": "± 16.522569314441498"
           }
         ]
       }

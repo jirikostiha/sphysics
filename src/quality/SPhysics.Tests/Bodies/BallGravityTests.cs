@@ -25,7 +25,7 @@ public class BallGravityTests
     [Fact]
     public void IntensityOutsideIsThatOfAPointMass()
     {
-        Assert.Equal(GravitationalIntensity.Scalar(8.0, 4.0, 2.0), Sphere.Region.GravitationalIntensity.FromMass(8.0, 2.0, 4.0, 2.0), Precision);
+        Assert.Equal(GravitationalIntensity.FromMass(8.0, 4.0, 2.0), Sphere.Region.GravitationalIntensity.FromMass(8.0, 2.0, 4.0, 2.0), Precision);
     }
 
     [Fact]
@@ -37,7 +37,7 @@ public class BallGravityTests
 
         Assert.Equal(0.0, Sphere.Region.GravitationalIntensity.FromMass(8.0, 2.0, 0.0, 1.0), Precision);
         Assert.Equal(surface / 2.0, half, Precision);
-        Assert.Equal(GravitationalIntensity.Scalar(1.0, 1.0, 1.0), half, Precision);
+        Assert.Equal(GravitationalIntensity.FromMass(1.0, 1.0, 1.0), half, Precision);
     }
 
     [Fact]

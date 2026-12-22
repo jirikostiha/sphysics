@@ -13,7 +13,7 @@ public class ShellGravityTests
     [Fact]
     public void FieldOutsideIsThatOfAPointMass()
     {
-        Assert.Equal(GravitationalIntensity.Scalar(Mass, 4.0, G), SphericalShell.Region.GravitationalIntensity.FromMass(Mass, Inner, Outer, 4.0, G), Precision);
+        Assert.Equal(GravitationalIntensity.FromMass(Mass, 4.0, G), SphericalShell.Region.GravitationalIntensity.FromMass(Mass, Inner, Outer, 4.0, G), Precision);
         Assert.Equal(GravitationalPotential.FromMass(Mass, 4.0, G), SphericalShell.Region.GravitationalPotential.FromMass(Mass, Inner, Outer, 4.0, G), Precision);
     }
 

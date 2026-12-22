@@ -50,9 +50,9 @@ internal static class CornerSums
     /// corners cancel to more digits farther away and the expansion leaves less out.
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool IsFar<N>(N squaredDistance, N squaredDiagonal)
+    public static bool IsFar<N>(N distanceSquared, N diagonalSquared)
         where N : IFloatingPointIeee754<N>
-        => squaredDistance > N.CreateTruncating(2500) * squaredDiagonal;
+        => distanceSquared > N.CreateTruncating(2500) * diagonalSquared;
 
     /// <summary>
     /// Intensity of a point mass with the quadrupole moments q along the axes, the first terms of the multipole expansion

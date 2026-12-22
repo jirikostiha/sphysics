@@ -84,8 +84,8 @@ public class GravitationalForceTests
     }
 
     [Fact]
-    public void OutsideUsesTheGravitationalConstant()
+    public void FromMassesUsesTheGravitationalConstant()
     {
-        Assert.Equal(GravitationalForce.Outside(2.0, 3.0, 4.0, GravitationalConstant.Value), GravitationalForce.Outside(2.0, 3.0, 4.0));
+        Assert.Equal(GravitationalForce.FromMasses(2.0, 3.0, 4.0, GravitationalConstant.Value), GravitationalForce.FromMasses(2.0, 3.0, 4.0));
     }
 }

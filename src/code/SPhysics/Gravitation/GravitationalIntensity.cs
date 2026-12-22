@@ -11,7 +11,7 @@ public static class GravitationalIntensity
     /// <param name="mass"> Mass of the point. </param>
     /// <param name="radius"> Distance from the point. </param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Scalar<N>(N mass, N radius)
+    public static N FromMass<N>(N mass, N radius)
         where N : INumberBase<N>
         =>
         N.CreateTruncating(-GravitationalConstant.Value) * mass / (radius * radius);
@@ -21,7 +21,7 @@ public static class GravitationalIntensity
     /// <param name="radius"> Distance from the point. </param>
     /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Scalar<N>(N mass, N radius, N gravitationalConstant)
+    public static N FromMass<N>(N mass, N radius, N gravitationalConstant)
         where N : IUnaryNegationOperators<N, N>, IMultiplyOperators<N, N, N>, IDivisionOperators<N, N, N>
         =>
         -gravitationalConstant * mass / (radius * radius);

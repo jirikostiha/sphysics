@@ -46,9 +46,9 @@ public class BasicFormulaTests
     [Fact]
     public void FrictionForcesScaleTheNormalForce()
     {
-        Assert.Equal(6.0, FrictionForce.Static(normalForce: 10.0, staticFrictionCoef: 0.6), 10);
-        Assert.Equal(4.0, FrictionForce.Kinetic(normalForce: 10.0, kineticFrictionCoef: 0.4), 10);
-        Assert.Equal(0.1, FrictionForce.Rolling(normalForce: 10.0, rollingFrictionCoef: 0.01), 10);
+        Assert.Equal(6.0, FrictionForce.Static(normalForce: 10.0, staticFrictionCoefficient: 0.6), 10);
+        Assert.Equal(4.0, FrictionForce.Kinetic(normalForce: 10.0, kineticFrictionCoefficient: 0.4), 10);
+        Assert.Equal(0.1, FrictionForce.Rolling(normalForce: 10.0, rollingFrictionCoefficient: 0.01), 10);
     }
 
     [Fact]
@@ -157,7 +157,7 @@ public class BasicFormulaTests
     {
         const double mass = 3.0;
         const double velocity = 4.0;
-        var momentum = Momentum.Scalar(mass, velocity);
+        var momentum = Momentum.FromVelocity(mass, velocity);
 
         Assert.Equal(KineticEnergy.Linear(mass, velocity), KineticEnergy.FromMomentum(momentum, mass), 10);
         Assert.Equal(24.0, KineticEnergy.FromMomentum(momentum, mass), 10);

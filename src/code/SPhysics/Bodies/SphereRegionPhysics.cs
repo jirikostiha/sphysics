@@ -171,7 +171,7 @@ public static class SphereRegionPhysics
             =>
             distance < radius
                 ? -gravitationalConstant * mass * distance / (radius * radius * radius)
-                : SPhysics.Gravitation.GravitationalIntensity.Scalar(mass, distance, gravitationalConstant);
+                : SPhysics.Gravitation.GravitationalIntensity.FromMass(mass, distance, gravitationalConstant);
     }
 
     /// <summary> Gravitational potential of a ball, inside it and around it. </summary>

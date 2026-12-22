@@ -28,7 +28,7 @@ public class RocheLimitTests
         var limit = RocheLimit.RigidFromMasses(satelliteRadius, primaryMass, satelliteMass);
 
         Assert.Equal(
-            -GravitationalIntensity.Scalar(satelliteMass, satelliteRadius, G),
+            -GravitationalIntensity.FromMass(satelliteMass, satelliteRadius, G),
             Acceleration.Tidal(primaryMass, satelliteRadius, limit, G),
             12);
     }

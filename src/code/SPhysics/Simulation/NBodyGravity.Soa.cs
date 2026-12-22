@@ -452,10 +452,10 @@ public static partial class NBodyGravity
 
     // 1 / r^3 from the softened squared distance in every lane, as the scalar InverseCube does
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private static Vector<N> InverseCube<N>(Vector<N> squaredDistance)
+    private static Vector<N> InverseCube<N>(Vector<N> distanceSquared)
         where N : IRootFunctions<N>
     {
-        var invR = Vector<N>.One / Vector.SquareRoot(squaredDistance);
+        var invR = Vector<N>.One / Vector.SquareRoot(distanceSquared);
         return invR * invR * invR;
     }
 }

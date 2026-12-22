@@ -118,13 +118,13 @@ public static class SphericalShellRegionPhysics
             where N : INumber<N>
         {
             if (distance >= outerRadius)
-                return SPhysics.Gravitation.GravitationalIntensity.Scalar(mass, distance, gravitationalConstant);
+                return SPhysics.Gravitation.GravitationalIntensity.FromMass(mass, distance, gravitationalConstant);
             if (distance <= innerRadius)
                 return N.Zero;
 
             N innerCube = innerRadius * innerRadius * innerRadius;
             N enclosed = mass * (distance * distance * distance - innerCube) / (outerRadius * outerRadius * outerRadius - innerCube);
-            return SPhysics.Gravitation.GravitationalIntensity.Scalar(enclosed, distance, gravitationalConstant);
+            return SPhysics.Gravitation.GravitationalIntensity.FromMass(enclosed, distance, gravitationalConstant);
         }
     }
 

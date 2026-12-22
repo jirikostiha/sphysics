@@ -49,11 +49,11 @@ public static class MomentOfInertia
 
     #region objects
 
-    /// <summary> Point mass at a distance from the axis of rotation.. </summary>
-    public static N Point<N>(N mass, N distanceRadius)
+    /// <summary> Point mass at a distance from the axis of rotation. </summary>
+    public static N Point<N>(N mass, N distance)
         where N : IMultiplyOperators<N, N, N>
         =>
-        mass * (distanceRadius * distanceRadius);
+        mass * (distance * distance);
 
     /// <summary>
     /// Two point masses a distance apart, about the axis through their center of mass perpendicular to the line

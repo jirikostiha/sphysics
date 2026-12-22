@@ -34,7 +34,7 @@ Values are plain scalars and tuples, so they stay on the stack and interoperate 
 other library. All entry points are static.
 
 **Names that read as the formula.** Types are named after the quantity being computed,
-giving call sites like `GravitationalForce.Outside(m1, m2, r)` or
+giving call sites like `GravitationalForce.FromMasses(m1, m2, r)` or
 `KineticEnergy.Linear(m, v)`.
 
 ## Contents
@@ -73,7 +73,7 @@ using SPhysics.Gravitation;
 const double G = GravitationalConstant.Value;
 
 // Newton's law of universal gravitation between two point bodies, negative as it attracts
-var force = GravitationalForce.Outside(mass1: 5.972e24, mass2: 7.342e22, distance: 3.844e8);
+var force = GravitationalForce.FromMasses(mass1: 5.972e24, mass2: 7.342e22, distance: 3.844e8);
 
 // Escape velocity from a spherically symmetric body of given mass and radius
 var vEsc = EscapeVelocity.FromMass(mass: 5.972e24, distance: 6.371e6, gravitationalConstant: G);

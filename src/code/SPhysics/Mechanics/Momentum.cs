@@ -12,7 +12,7 @@ public static class Momentum
     public const string Dimension = Mass.Dimension + " " + Length.Dimension + " " + Time.Dimension + "-1";
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Scalar<N>(N mass, N velocity)
+    public static N FromVelocity<N>(N mass, N velocity)
         where N : IMultiplyOperators<N, N, N>
         =>
         mass * velocity;

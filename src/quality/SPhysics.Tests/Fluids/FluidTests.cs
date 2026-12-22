@@ -63,10 +63,10 @@ public class FluidTests
     [Fact]
     public void DragAtTerminalVelocityBalancesWeight()
     {
-        const double mass = 80.0, area = 0.7, dragCoef = 1.0;
-        var terminal = Velocity.Terminal(mass, G, AirDensity, area, dragCoef);
+        const double mass = 80.0, area = 0.7, dragCoefficient = 1.0;
+        var terminal = Velocity.Terminal(mass, G, AirDensity, area, dragCoefficient);
 
-        Assert.Equal(mass * G, DragForce.InFluid(AirDensity, terminal, area, dragCoef), 8);
+        Assert.Equal(mass * G, DragForce.InFluid(AirDensity, terminal, area, dragCoefficient), 8);
     }
 
     [Fact]

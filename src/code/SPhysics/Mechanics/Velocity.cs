@@ -108,12 +108,12 @@ public static class Velocity
     /// <param name="gravity"> Gravitational acceleration. </param>
     /// <param name="fluidDensity"> Density of the fluid. </param>
     /// <param name="area"> Projected area of the body. </param>
-    /// <param name="dragCoef"> Drag coefficient. </param>
+    /// <param name="dragCoefficient"> Drag coefficient. </param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Terminal<N>(N mass, N gravity, N fluidDensity, N area, N dragCoef)
+    public static N Terminal<N>(N mass, N gravity, N fluidDensity, N area, N dragCoefficient)
         where N : IRootFunctions<N>
         =>
-        N.Sqrt(N.CreateChecked(2) * mass * gravity / (fluidDensity * area * dragCoef));
+        N.Sqrt(N.CreateChecked(2) * mass * gravity / (fluidDensity * area * dragCoefficient));
 
     /// <summary> Speed of a fluid flowing out of an opening at the given depth below its surface, <c>sqrt(2 * g * h)</c>. </summary>
     /// <remarks>

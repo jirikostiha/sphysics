@@ -8,22 +8,22 @@ namespace SPhysics.Mechanics;
 public static class FrictionForce
 {
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Static<N>(N normalForce, N staticFrictionCoef)
+    public static N Static<N>(N normalForce, N staticFrictionCoefficient)
         where N : IMultiplyOperators<N, N, N>
         =>
-        normalForce * staticFrictionCoef;
+        normalForce * staticFrictionCoefficient;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Kinetic<N>(N normalForce, N kineticFrictionCoef)
+    public static N Kinetic<N>(N normalForce, N kineticFrictionCoefficient)
         where N : IMultiplyOperators<N, N, N>
         =>
-        normalForce * kineticFrictionCoef;
+        normalForce * kineticFrictionCoefficient;
 
     /// <summary> Rolling resistance of a wheel or a ball rolling on a surface, <c>Crr * N</c>. </summary>
     /// <remarks><a href="https://en.wikipedia.org/wiki/Rolling_resistance">wikipedia</a></remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static N Rolling<N>(N normalForce, N rollingFrictionCoef)
+    public static N Rolling<N>(N normalForce, N rollingFrictionCoefficient)
         where N : IMultiplyOperators<N, N, N>
         =>
-        normalForce * rollingFrictionCoef;
+        normalForce * rollingFrictionCoefficient;
 }

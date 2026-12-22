@@ -11,11 +11,11 @@ public class GravitationalForceBenchmark
     private const double G = GravitationalConstant.Value;
 
     [Benchmark]
-    public double Outside()
+    public double FromMasses()
     {
         var sum = 0d;
         for (double i = 1; i < N; i++)
-            sum += GravitationalForce.Outside(i, i + 3, i * 10);
+            sum += GravitationalForce.FromMasses(i, i + 3, i * 10);
 
         return sum;
     }

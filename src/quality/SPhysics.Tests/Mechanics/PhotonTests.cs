@@ -31,7 +31,7 @@ public class PhotonTests
         const double electronMass = 9.1093837015e-31, velocity = 1e6;
         double wavelength = PlanckConstant.Value / (electronMass * velocity);
 
-        Assert.Equal(1.0, Momentum.FromWavelength(wavelength, PlanckConstant.Value) / Momentum.Scalar(electronMass, velocity), 12);
+        Assert.Equal(1.0, Momentum.FromWavelength(wavelength, PlanckConstant.Value) / Momentum.FromVelocity(electronMass, velocity), 12);
     }
 
     [Fact]

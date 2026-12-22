@@ -9,7 +9,7 @@ Every formula is generic over the numeric type, so the same call site works for 
 
 - **Generic over the number type:** Constraints express the physics rather than a concrete type: a formula needing a square root asks for `IRootFunctions<N>`, one needing only addition asks for `INumberBase<N>`. Passing a type that cannot support the operation is a compile error.
 - **Static and allocation free:** There are no wrapper structs for quantities or vectors. Values are plain scalars and tuples, so they stay on the stack and interoperate with any other library. All entry points are static.
-- **Names that read as the formula:** Types are named after the quantity being computed, giving call sites like `GravitationalForce.Outside(m1, m2, r)` or `KineticEnergy.Linear(m, v)`.
+- **Names that read as the formula:** Types are named after the quantity being computed, giving call sites like `GravitationalForce.FromMasses(m1, m2, r)` or `KineticEnergy.Linear(m, v)`.
 
 ---
 

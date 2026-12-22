@@ -208,7 +208,9 @@ public static partial class NBodyGravity
         if (y.Length != n || masses.Length != n || ax.Length != n || ay.Length != n
             || (perBody && gravitationalConstants.Length != n)
             || (spatial && (z.Length != n || az.Length != n)))
+        {
             throw new ArgumentException("Every span must have the same length as the x components.");
+        }
 
         N soft2 = softening * softening;
 

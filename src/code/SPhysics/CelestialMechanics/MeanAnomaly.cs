@@ -1,6 +1,5 @@
 ﻿namespace SPhysics.CelestialMechanics;
 
-using System;
 using System.Numerics;
 
 /// <summary>Mean anomaly</summary>

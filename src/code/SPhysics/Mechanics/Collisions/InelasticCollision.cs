@@ -1,9 +1,6 @@
 using System.Numerics;
 using System.Runtime.CompilerServices;
 
-using SMath.Geometry2D;
-using SMath.Geometry3D;
-
 namespace SPhysics.Mechanics.Collisions;
 
 /// <summary>

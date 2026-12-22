@@ -5,9 +5,9 @@ namespace SPhysics.Tests.Simulation;
 
 public class NBodyGravityTests
 {
-    private static readonly (double X, double Y)[] _planar = [(0.0, 0.0), (3.0, 4.0), (-2.0, 1.0), (1.5, -2.5)];
-    private static readonly (double X, double Y, double Z)[] _spatial = [(0.0, 0.0, 0.0), (1.0, 2.0, 3.0), (-2.0, 1.0, 0.5), (0.5, -1.0, -2.0)];
-    private static readonly double[] _masses = [5.0, 1.0, 2.0, 3.0];
+    private static readonly (double X, double Y)[] s_planar = [(0.0, 0.0), (3.0, 4.0), (-2.0, 1.0), (1.5, -2.5)];
+    private static readonly (double X, double Y, double Z)[] s_spatial = [(0.0, 0.0, 0.0), (1.0, 2.0, 3.0), (-2.0, 1.0, 0.5), (0.5, -1.0, -2.0)];
+    private static readonly double[] s_masses = [5.0, 1.0, 2.0, 3.0];
 
     [Fact]
     public void ComputeAccelerations3DTwoBodiesPullEachOtherAlongTheirLine()
@@ -25,12 +25,12 @@ public class NBodyGravityTests
     [Fact]
     public void ComputeAccelerations3DPlanarBodiesMatchThe2DResult()
     {
-        var planarAccelerations = new (double X, double Y)[_planar.Length];
-        var spatialAccelerations = new (double X, double Y, double Z)[_planar.Length];
-        var spatial = _planar.Select(p => (p.X, p.Y, 0.0)).ToArray();
+        var planarAccelerations = new (double X, double Y)[s_planar.Length];
+        var spatialAccelerations = new (double X, double Y, double Z)[s_planar.Length];
+        var spatial = s_planar.Select(p => (p.X, p.Y, 0.0)).ToArray();
 
-        NBodyGravity.ComputeAccelerations<double>(_planar, _masses, 1.5, 0.1, planarAccelerations);
-        NBodyGravity.ComputeAccelerations<double>(spatial, _masses, 1.5, 0.1, spatialAccelerations);
+        NBodyGravity.ComputeAccelerations<double>(s_planar, s_masses, 1.5, 0.1, planarAccelerations);
+        NBodyGravity.ComputeAccelerations<double>(spatial, s_masses, 1.5, 0.1, spatialAccelerations);
 
         Assert.Equal(planarAccelerations, spatialAccelerations.Select(a => (a.X, a.Y)));
         Assert.All(spatialAccelerations, a => Assert.Equal(0.0, a.Z));
@@ -39,23 +39,23 @@ public class NBodyGravityTests
     [Fact]
     public void ComputeAccelerations3DManyBodiesKeepTheMomentum()
     {
-        var accelerations = new (double X, double Y, double Z)[_spatial.Length];
+        var accelerations = new (double X, double Y, double Z)[s_spatial.Length];
 
-        NBodyGravity.ComputeAccelerations<double>(_spatial, _masses, 1.0, 0.1, accelerations);
+        NBodyGravity.ComputeAccelerations<double>(s_spatial, s_masses, 1.0, 0.1, accelerations);
 
-        Assert.Equal(0.0, accelerations.Select((a, i) => a.X * _masses[i]).Sum(), 12);
-        Assert.Equal(0.0, accelerations.Select((a, i) => a.Y * _masses[i]).Sum(), 12);
-        Assert.Equal(0.0, accelerations.Select((a, i) => a.Z * _masses[i]).Sum(), 12);
+        Assert.Equal(0.0, accelerations.Select((a, i) => a.X * s_masses[i]).Sum(), 12);
+        Assert.Equal(0.0, accelerations.Select((a, i) => a.Y * s_masses[i]).Sum(), 12);
+        Assert.Equal(0.0, accelerations.Select((a, i) => a.Z * s_masses[i]).Sum(), 12);
     }
 
     [Fact]
     public void ComputeAccelerations3DSameConstantForEveryBodyMatchesTheSharedConstant()
     {
-        var shared = new (double X, double Y, double Z)[_spatial.Length];
-        var perBody = new (double X, double Y, double Z)[_spatial.Length];
+        var shared = new (double X, double Y, double Z)[s_spatial.Length];
+        var perBody = new (double X, double Y, double Z)[s_spatial.Length];
 
-        NBodyGravity.ComputeAccelerations<double>(_spatial, _masses, 2.0, 0.1, shared);
-        NBodyGravity.ComputeAccelerations<double>(_spatial, _masses, [2.0, 2.0, 2.0, 2.0], 0.1, perBody);
+        NBodyGravity.ComputeAccelerations<double>(s_spatial, s_masses, 2.0, 0.1, shared);
+        NBodyGravity.ComputeAccelerations<double>(s_spatial, s_masses, [2.0, 2.0, 2.0, 2.0], 0.1, perBody);
 
         Assert.Equal(shared, perBody);
     }

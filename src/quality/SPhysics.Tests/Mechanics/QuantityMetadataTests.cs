@@ -8,7 +8,7 @@ namespace SPhysics.Tests.Mechanics;
 public class QuantityMetadataTests
 {
     // a name starts with a capital only when it starts with a proper name
-    private static readonly string[] ProperNames = ["Avogadro", "Boltzmann", "Planck", "Reynolds", "Wien"];
+    private static readonly string[] s_properNames = ["Avogadro", "Boltzmann", "Planck", "Reynolds", "Wien"];
 
     public static TheoryData<string> Quantities()
     {
@@ -25,7 +25,7 @@ public class QuantityMetadataTests
         string name = Quantity.Constant(quantity, "Name")!;
 
         Assert.False(string.IsNullOrWhiteSpace(name));
-        Assert.True(char.IsLower(name[0]) || ProperNames.Any(name.StartsWith), name);
+        Assert.True(char.IsLower(name[0]) || s_properNames.Any(name.StartsWith), name);
     }
 
     [Theory]

@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797965936752,
+  "lastUpdate": 1797974350512,
   "repoUrl": "https://github.com/jirikostiha/sphysics",
   "entries": {
     "Benchmark.Net": [
@@ -7682,6 +7682,36 @@ window.BENCHMARK_DATA = {
             "value": 14036.579870859781,
             "unit": "ns",
             "range": "± 17.66814141186622"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "committer": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "distinct": true,
+          "id": "3959ac91774d2b8649e79efb55bd206768c45c4e",
+          "message": "refactor!: consistent quantity and parameter names\n\n- Momentum.Scalar to FromVelocity\n- GravitationalIntensity.Scalar to FromMass\n- GravitationalForce.Outside to FromMasses\n- spell out coefficient parameters\n- gravity and distance parameter names\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T22:08:20+01:00",
+          "tree_id": "60229705a8a84ad6b9dbc1512173a3036b480855",
+          "url": "https://github.com/jirikostiha/sphysics/commit/3959ac91774d2b8649e79efb55bd206768c45c4e"
+        },
+        "date": 1797974349984,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "SPhysics.GravitationalForceBenchmark.FromMasses",
+            "value": 12745.862981160482,
+            "unit": "ns",
+            "range": "± 42.77183815117782"
           }
         ]
       }

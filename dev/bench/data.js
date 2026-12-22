@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797949110527,
+  "lastUpdate": 1797965936752,
   "repoUrl": "https://github.com/jirikostiha/sphysics",
   "entries": {
     "Benchmark.Net": [
@@ -7652,6 +7652,36 @@ window.BENCHMARK_DATA = {
             "value": 14033.580508931478,
             "unit": "ns",
             "range": "± 14.501911570734046"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "committer": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "distinct": true,
+          "id": "4b5e5e963905fbfa2c2e03a1a6cd4b67b12b75e5",
+          "message": "style: .editorconfig - unified minimal baseline\n\n- same baseline in all repos\n- static fields s_ prefix\n- braces on multiline statements\n- drop unused usings\n- doc file for IDE0005\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T16:47:40+01:00",
+          "tree_id": "bae487fe8361288726c31a7d5861cdeaf4051f7e",
+          "url": "https://github.com/jirikostiha/sphysics/commit/4b5e5e963905fbfa2c2e03a1a6cd4b67b12b75e5"
+        },
+        "date": 1797965936366,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "SPhysics.GravitationalForceBenchmark.Outside",
+            "value": 14036.579870859781,
+            "unit": "ns",
+            "range": "± 17.66814141186622"
           }
         ]
       }

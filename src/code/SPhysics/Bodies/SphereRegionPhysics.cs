@@ -34,6 +34,12 @@ public static class SphereRegionPhysics
         /// <inheritdoc cref="GravitationalPotentialFormulas"/>
         public static GravitationalPotentialFormulas GravitationalPotential => default;
 
+        /// <inheritdoc cref="SurfaceGravityFormulas"/>
+        public static SurfaceGravityFormulas SurfaceGravity => default;
+
+        /// <inheritdoc cref="EscapeVelocityFormulas"/>
+        public static EscapeVelocityFormulas EscapeVelocity => default;
+
         /// <inheritdoc cref="DragCoefficients"/>
         public static DragCoefficients DragCoefficient => default;
 
@@ -188,6 +194,34 @@ public static class SphereRegionPhysics
                 ? -gravitationalConstant * mass * ((N.CreateTruncating(3) * radius * radius) - (distance * distance))
                     / (N.CreateTruncating(2) * radius * radius * radius)
                 : SPhysics.Gravitation.GravitationalPotential.FromMass(mass, distance, gravitationalConstant);
+    }
+
+    /// <summary> Gravity on the surface of a ball. </summary>
+    public readonly struct SurfaceGravityFormulas
+    {
+        /// <summary> Magnitude of the acceleration on the surface, <c>G * m / R^2</c>; <see cref="GravitationalIntensityFormulas.FromMass{N}"/> on the surface, without its sign. </summary>
+        /// <remarks><a href="https://en.wikipedia.org/wiki/Surface_gravity">wikipedia</a></remarks>
+        /// <param name="mass"> Mass of the ball. </param>
+        /// <param name="radius"> Radius of the ball, above zero. </param>
+        /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public N FromMass<N>(N mass, N radius, N gravitationalConstant)
+            where N : INumberBase<N>
+            => gravitationalConstant * mass / (radius * radius);
+    }
+
+    /// <summary> Speed needed to leave a ball for good. </summary>
+    public readonly struct EscapeVelocityFormulas
+    {
+        /// <summary> Escape velocity from the surface, <c>sqrt(2 * G * m / R)</c>: <see cref="CelestialMechanics.EscapeVelocity"/> at the radius. </summary>
+        /// <remarks><a href="https://en.wikipedia.org/wiki/Escape_velocity">wikipedia</a></remarks>
+        /// <param name="mass"> Mass of the ball. </param>
+        /// <param name="radius"> Radius of the ball, above zero. </param>
+        /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public N FromMass<N>(N mass, N radius, N gravitationalConstant)
+            where N : IRootFunctions<N>
+            => CelestialMechanics.EscapeVelocity.FromMass(mass, radius, gravitationalConstant);
     }
 
     /// <summary> Drag coefficients of a ball in real world, the input of <see cref="DragForce.InFluid{N}"/>. </summary>

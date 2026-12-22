@@ -11,6 +11,18 @@ public class BallGravityTests
     private const int Precision = 12;
 
     [Fact]
+    public void SurfaceGravityIsTheMagnitudeOfTheIntensityOnTheSurface()
+    {
+        Assert.Equal(-Sphere.Region.GravitationalIntensity.FromMass(8.0, 2.0, 2.0, 3.0), Sphere.Region.SurfaceGravity.FromMass(8.0, 2.0, 3.0), Precision);
+    }
+
+    [Fact]
+    public void EscapeVelocityOfABallIsThatOfAPointMassAtTheRadius()
+    {
+        Assert.Equal(EscapeVelocity.FromMass(8.0, 2.0, 3.0), Sphere.Region.EscapeVelocity.FromMass(8.0, 2.0, 3.0), Precision);
+    }
+
+    [Fact]
     public void IntensityOutsideIsThatOfAPointMass()
     {
         Assert.Equal(GravitationalIntensity.Scalar(8.0, 4.0, 2.0), Sphere.Region.GravitationalIntensity.FromMass(8.0, 2.0, 4.0, 2.0), Precision);

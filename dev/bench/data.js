@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797567995532,
+  "lastUpdate": 1797949110527,
   "repoUrl": "https://github.com/jirikostiha/sphysics",
   "entries": {
     "Benchmark.Net": [
@@ -7622,6 +7622,36 @@ window.BENCHMARK_DATA = {
             "value": 12326.247982788085,
             "unit": "ns",
             "range": "± 16.522569314441498"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "committer": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "distinct": true,
+          "id": "119fb1c2d90850651fa8e4fa971ad114960b8280",
+          "message": "feat: Sphere.Region - surface gravity and escape velocity\n\n- add SurfaceGravity formula\n- add EscapeVelocity at radius\n- add tests\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T15:06:59+01:00",
+          "tree_id": "7e78aa1e3d9f096fae8ed25d92de5bc0e826c9c9",
+          "url": "https://github.com/jirikostiha/sphysics/commit/119fb1c2d90850651fa8e4fa971ad114960b8280"
+        },
+        "date": 1797949109868,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "SPhysics.GravitationalForceBenchmark.Outside",
+            "value": 14033.580508931478,
+            "unit": "ns",
+            "range": "± 14.501911570734046"
           }
         ]
       }

@@ -1,4 +1,4 @@
-﻿using SMath.Geometry3D;
+using SMath.Geometry3D;
 using SPhysics.Mechanics;
 using SPhysics.Thermodynamics;
 using Xunit;

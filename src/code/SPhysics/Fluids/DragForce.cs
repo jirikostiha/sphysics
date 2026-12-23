@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using SPhysics.Mechanics;
 
 namespace SPhysics.Fluids;

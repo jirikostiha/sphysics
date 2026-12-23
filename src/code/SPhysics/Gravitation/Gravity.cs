@@ -1,4 +1,4 @@
-﻿using SPhysics.Mechanics;
+using SPhysics.Mechanics;
 
 namespace SPhysics.Gravitation;
 

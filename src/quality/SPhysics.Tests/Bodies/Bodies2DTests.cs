@@ -1,4 +1,4 @@
-﻿using SMath.Geometry2D;
+using SMath.Geometry2D;
 using Xunit;
 
 namespace SPhysics.Tests.Bodies;

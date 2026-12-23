@@ -1,4 +1,4 @@
-﻿using SPhysics.Gravitation;
+using SPhysics.Gravitation;
 using SPhysics.Simulation;
 using Xunit;
 

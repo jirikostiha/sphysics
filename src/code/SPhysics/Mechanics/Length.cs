@@ -1,4 +1,4 @@
-﻿namespace SPhysics.Mechanics;
+namespace SPhysics.Mechanics;
 
 /// <summary>Length quantity.</summary>
 /// <remarks><a href="https://en.wikipedia.org/wiki/Length">wikipedia</a></remarks>

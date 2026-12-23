@@ -1,4 +1,4 @@
-﻿namespace SPhysics.Radiation;
+namespace SPhysics.Radiation;
 
 /// <summary>Luminous Intensity quantity.</summary>
 /// <remarks><a href="https://en.wikipedia.org/wiki/Luminous_intensity">wikipedia</a></remarks>

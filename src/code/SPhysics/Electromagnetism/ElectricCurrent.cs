@@ -1,4 +1,4 @@
-﻿namespace SPhysics.Electromagnetism;
+namespace SPhysics.Electromagnetism;
 
 /// <summary>Electric Current quantity.</summary>
 /// <remarks><a href="https://en.wikipedia.org/wiki/Electric_current">wikipedia</a></remarks>

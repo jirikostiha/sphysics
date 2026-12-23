@@ -1,4 +1,4 @@
-﻿namespace SPhysics.Thermodynamics;
+namespace SPhysics.Thermodynamics;
 
 /// <summary>Amount of Substance quantity.</summary>
 /// <remarks><a href="https://en.wikipedia.org/wiki/Amount_of_substance">wikipedia</a></remarks>

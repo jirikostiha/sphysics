@@ -1,4 +1,4 @@
-﻿using SPhysics.Mechanics;
+using SPhysics.Mechanics;
 using SMath.Functions1;
 using System.Runtime.CompilerServices;
 using System.Numerics;

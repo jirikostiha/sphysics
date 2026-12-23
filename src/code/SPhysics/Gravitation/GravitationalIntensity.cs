@@ -1,4 +1,4 @@
-﻿namespace SPhysics.Gravitation;
+namespace SPhysics.Gravitation;
 
 using System.Numerics;
 using System.Runtime.CompilerServices;

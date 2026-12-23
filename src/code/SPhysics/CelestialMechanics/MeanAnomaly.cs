@@ -1,4 +1,4 @@
-﻿namespace SPhysics.CelestialMechanics;
+namespace SPhysics.CelestialMechanics;
 
 using System.Numerics;
 

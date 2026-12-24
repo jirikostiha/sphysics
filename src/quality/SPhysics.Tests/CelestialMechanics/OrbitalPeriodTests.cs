@@ -51,4 +51,29 @@ public class OrbitalPeriodTests
     [Fact]
     public void SynodicPeriodOfEqualPeriodsIsInfinite()
         => Assert.Equal(double.PositiveInfinity, OrbitalPeriod.Synodic(2.0, 2.0));
+
+    [Fact]
+    public void SinglePrecisionPeriodOfAFarOrbitIsNotOverflowed()
+    {
+        // 50 astronomical units around the Sun: the cube of the axis is beyond the range of a float
+        const float sunMass = 1.98847e30f, semiMajorAxis = 7.4798e12f;
+        const double gravitationalConstant = 6.6743e-11;
+
+        float period = OrbitalPeriod.FromSemiMajorAxis(sunMass, semiMajorAxis, (float)gravitationalConstant);
+        double expected = OrbitalPeriod.FromSemiMajorAxis(1.98847e30, 7.4798e12, gravitationalConstant);
+
+        Assert.Equal(1.0, period / expected, 5);
+    }
+
+    [Fact]
+    public void SinglePrecisionMeanMotionOfAFarOrbitIsNotZero()
+    {
+        const float sunMass = 1.98847e30f, semiMajorAxis = 7.4798e12f;
+        const double gravitationalConstant = 6.6743e-11;
+
+        float meanMotion = MeanMotion.FromSemiMajorAxis(sunMass, 0f, semiMajorAxis, (float)gravitationalConstant);
+        double expected = MeanMotion.FromSemiMajorAxis(1.98847e30, 0.0, 7.4798e12, gravitationalConstant);
+
+        Assert.Equal(1.0, meanMotion / expected, 5);
+    }
 }

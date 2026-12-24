@@ -11,7 +11,7 @@ public static class OrbitalPeriod
     public static N FromSemiMajorAxis<N>(N mass, N semiMajorAxis, N gravitationalConstant)
         where N : ITrigonometricFunctions<N>, IRootFunctions<N>
         =>
-        N.CreateTruncating(2) * N.Pi * N.Sqrt(semiMajorAxis * semiMajorAxis * semiMajorAxis / (gravitationalConstant * mass));
+        N.CreateTruncating(2) * N.Pi * semiMajorAxis * N.Sqrt(semiMajorAxis) / N.Sqrt(gravitationalConstant * mass);
 
     /// <summary> Two bodies orbiting each other, Kepler's third law <c>2 * pi * sqrt(a^3 / (G * (m1 + m2)))</c>. </summary>
     /// <param name="mass1"> Mass of the first body. </param>

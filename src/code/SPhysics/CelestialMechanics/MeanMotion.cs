@@ -15,7 +15,7 @@ public static class MeanMotion
     public static N FromSemiMajorAxis<N>(N mass1, N mass2, N semiMajorAxis, N gravitationalConstant)
         where N : IRootFunctions<N>
         =>
-        N.Sqrt(gravitationalConstant * (mass1 + mass2) / N.Abs(semiMajorAxis * semiMajorAxis * semiMajorAxis));
+        N.Sqrt(gravitationalConstant * (mass1 + mass2)) / (N.Abs(semiMajorAxis) * N.Sqrt(N.Abs(semiMajorAxis)));
 
     /// <summary> Mean motion of a body of the orbital period, <c>2 * pi / T</c>. </summary>
     public static N FromOrbitalPeriod<N>(N orbitalPeriod)

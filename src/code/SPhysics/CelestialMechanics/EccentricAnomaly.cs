@@ -7,7 +7,7 @@ namespace SPhysics.CelestialMechanics;
 /// <remarks><a href="https://en.wikipedia.org/wiki/Eccentric_anomaly">wikipedia</a></remarks>
 public static class EccentricAnomaly
 {
-    private const int MaxIterations = 32;
+    private const int MaxIterations = 128;
 
     /// <summary>Eccentric anomaly from the mean anomaly, the solution of Kepler's equation M = E - e * sin(E).</summary>
     /// <remarks>

@@ -71,4 +71,13 @@ public class EccentricAnomalyTests
 
         Assert.Equal(1.0f, MeanAnomaly.FromEccentricAnomaly(eccentricAnomaly, 0.5f), 5);
     }
+
+    [Fact]
+    public void ConvergesNextToThePericenterOfAnAlmostParabolicOrbit()
+    {
+        // so near the pericenter sin(E) = E, which leaves E = M / (1 - e)
+        const double eccentricity = 1.0 - 1e-12, meanAnomaly = 1e-22;
+
+        Assert.Equal(1.0, EccentricAnomaly.FromMeanAnomaly(meanAnomaly, eccentricity) / (meanAnomaly / (1.0 - eccentricity)), 3);
+    }
 }

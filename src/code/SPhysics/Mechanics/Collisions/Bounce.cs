@@ -259,22 +259,8 @@ public static class Bounce
         N sideAB = Triangle.Region.SignedArea.FromVertices(a, b, position) * orientation;
         N sideBC = Triangle.Region.SignedArea.FromVertices(b, c, position) * orientation;
         N sideCA = Triangle.Region.SignedArea.FromVertices(c, a, position) * orientation;
-        if (sideAB < N.Zero || sideBC < N.Zero || sideCA < N.Zero)
-        {
-            // outside, the nearest point of the edges acts as a point obstacle; that covers the vertices too
-            var nearest = Line.Segment.And.Point.ClosestPoint.FromPoints(a, b, position);
-            var other = Line.Segment.And.Point.ClosestPoint.FromPoints(b, c, position);
-            if (GeometricVector2.Distance.FromCartesian(position, other) < GeometricVector2.Distance.FromCartesian(position, nearest))
-                nearest = other;
 
-            other = Line.Segment.And.Point.ClosestPoint.FromPoints(c, a, position);
-            if (GeometricVector2.Distance.FromCartesian(position, other) < GeometricVector2.Distance.FromCartesian(position, nearest))
-                nearest = other;
-
-            return OffBall(position, velocity, radius, nearest, N.Zero, restitution, restingSpeed);
-        }
-
-        // the centre leaves through the nearest edge, its distance being twice the area over the edge; of equally near edges the earlier one
+        // the depth of the centre below the nearest edge, twice the area over the edge, negative outside; of equally near edges the earlier one
         var edge = (a, b);
         N depth = sideAB / GeometricVector2.Distance.FromCartesian(a, b);
         N next = sideBC / GeometricVector2.Distance.FromCartesian(b, c);
@@ -293,6 +279,25 @@ public static class Bounce
 
         depth += depth;
         N length = GeometricVector2.Distance.FromCartesian(edge.Item1, edge.Item2);
+        N along = GeometricVector2.DotProduct.FromCartesian(
+            GeometricVector2.Direction.FromCartesian(edge.Item1, edge.Item2), GeometricVector2.Direction.FromCartesian(edge.Item1, position));
+        if (depth < N.Zero && (along < N.Zero || along > length * length))
+        {
+            // outside and beside the edge, the nearest vertex acts as a point obstacle
+            var nearest = a;
+            if (GeometricVector2.Distance.FromCartesian(position, b) < GeometricVector2.Distance.FromCartesian(position, nearest))
+                nearest = b;
+
+            if (GeometricVector2.Distance.FromCartesian(position, c) < GeometricVector2.Distance.FromCartesian(position, nearest))
+                nearest = c;
+
+            return OffBall(position, velocity, radius, nearest, N.Zero, restitution, restingSpeed);
+        }
+
+        if (depth < N.Zero && depth + radius <= N.Zero)
+            return null;
+
+        // along the normal of the edge, as the direction from the nearest point is lost to rounding for a centre on the edge
         var outward = ((edge.Item2.Y - edge.Item1.Y) * orientation / length, (edge.Item1.X - edge.Item2.X) * orientation / length);
         return Respond(position, velocity, outward, depth + radius, restitution, restingSpeed);
     }
@@ -339,19 +344,17 @@ public static class Bounce
             return OffBall(position, velocity, radius, nearest, N.Zero, restitution, restingSpeed);
         }
 
-        if (GeometricVector3.DotProduct.FromCartesian(offset, normal) != N.Zero)
-        {
-            // above or below, the foot of the perpendicular acts as a point obstacle
-            var foot = GeometricVector3.Direction.FromCartesian(GeometricVector3.Projection.FromCartesian(offset, normal), position);
-            return OffBall(position, velocity, radius, foot, N.Zero, restitution, restingSpeed);
-        }
-
-        // on the triangle itself, the body leaves on the side it came from
+        // along the normal of the face, as the direction from the nearest point is lost to rounding for a centre on the triangle
         var unit = GeometricVector3.Cartesian.Normalized(normal);
-        if (GeometricVector3.DotProduct.FromCartesian(velocity, unit) > N.Zero)
+        N height = GeometricVector3.DotProduct.FromCartesian(offset, unit);
+        if (height != N.Zero && N.Abs(height) >= radius)
+            return null;
+
+        // below it the body leaves downwards; on the triangle itself, on the side it came from
+        if (height < N.Zero || (height == N.Zero && GeometricVector3.DotProduct.FromCartesian(velocity, unit) > N.Zero))
             unit = (-unit.X, -unit.Y, -unit.Z);
 
-        return Respond(position, velocity, unit, radius, restitution, restingSpeed);
+        return Respond(position, velocity, unit, radius - N.Abs(height), restitution, restingSpeed);
     }
 
     /// <summary> Keeps a body inside an axis-aligned rectangle spanned by two opposite corners, given in any order. </summary>

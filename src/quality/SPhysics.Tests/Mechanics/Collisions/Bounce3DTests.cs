@@ -147,6 +147,29 @@ public class Bounce3DTests
         AssertClose((0.0, 0.0, expectedSide), result.Value.Velocity);
     }
 
+    // most points of a slanted triangle are not exact numbers, so they lie a rounding error above it or below it
+    [Fact]
+    public void OffTrianglePushesACentreOnASlantedTriangleAlongItsNormal()
+    {
+        // the vertices lie in the plane 2x + 3y + 6z = 6, whose unit normal is (2, 3, 6) / 7
+        (double X, double Y, double Z) normal = (2.0 / 7.0, 3.0 / 7.0, 6.0 / 7.0);
+
+        for (int i = 1; i < 10; i++)
+        {
+            for (int j = 1; j < 10 - i; j++)
+            {
+                (double X, double Y, double Z) position = (3.0 * i / 10.0, 2.0 * j / 10.0, 1.0 - (i / 10.0) - (j / 10.0));
+
+                var result = Bounce.OffTriangle(position, (0.0, 0.0, 0.0), 1.0, (3.0, 0.0, 0.0), (0.0, 2.0, 0.0), (0.0, 0.0, 1.0), 1.0, 0.0);
+
+                // the rounding decides the side
+                Assert.NotNull(result);
+                double side = Math.Sign(result.Value.Position.Z - position.Z);
+                AssertClose((position.X + (side * normal.X), position.Y + (side * normal.Y), position.Z + (side * normal.Z)), result.Value.Position);
+            }
+        }
+    }
+
     [Fact]
     public void OffTriangleRejectsVerticesOnOneLine()
     {

@@ -400,6 +400,27 @@ public class BounceTests
         Assert.Null(Bounce.OffTriangle((1.0, 5.0), (0.0, -1.0), 1.0, (0.0, 0.0), (4.0, 0.0), (0.0, 4.0), 1.0, 0.0));
     }
 
+    // most points of a slanted edge are not exact numbers, so they lie a rounding error in front of the edge or behind it
+    [Fact]
+    public void OffTrianglePushesACentreOnAnEdgeAlongItsNormal()
+    {
+        (double X, double Y) a = (0.1, 0.2), b = (3.7, 1.3);
+        double length = Math.Sqrt((3.6 * 3.6) + (1.1 * 1.1));
+        (double X, double Y) normal = (1.1 / length, -3.6 / length);
+
+        for (int i = 1; i < 100; i++)
+        {
+            double share = i / 100.0;
+            (double X, double Y) position = (a.X + ((b.X - a.X) * share), a.Y + ((b.Y - a.Y) * share));
+
+            var result = Bounce.OffTriangle(position, (-2 * normal.X, -2 * normal.Y), 1.0, a, b, (0.9, 4.1), 1.0, 0.0);
+
+            Assert.NotNull(result);
+            AssertClose((position.X + normal.X, position.Y + normal.Y), result.Value.Position);
+            AssertClose((2 * normal.X, 2 * normal.Y), result.Value.Velocity);
+        }
+    }
+
     [Fact]
     public void OffTriangleRejectsVerticesOnOneLine()
     {

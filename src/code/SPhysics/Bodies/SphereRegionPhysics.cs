@@ -97,7 +97,7 @@ public static class SphereRegionPhysics
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public N FromMass<N>(N mass, N radius)
             where N : INumberBase<N>
-            => N.CreateChecked(2) * mass * radius * radius / N.CreateChecked(5);
+            => mass * radius * radius / N.CreateChecked(5) * N.CreateChecked(2);
 
         /// <summary> Moment of inertia of a ball of the density and the radius. </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -127,8 +127,8 @@ public static class SphereRegionPhysics
             where N : IFloatingPointConstants<N>
         {
             N squaredRadius = radius * radius;
-            return N.CreateTruncating(3) * gravitationalConstant * mass * mass
-                / (N.CreateTruncating(8) * N.Pi * squaredRadius * squaredRadius);
+            N massOverSquaredRadius = mass / squaredRadius;
+            return N.CreateTruncating(3) * gravitationalConstant / (N.CreateTruncating(8) * N.Pi) * massOverSquaredRadius * massOverSquaredRadius;
         }
     }
 
@@ -201,7 +201,7 @@ public static class SphereRegionPhysics
         public N FromMass<N>(N mass, N radius, N gravitationalConstant)
             where N : INumberBase<N>
             =>
-            -(N.CreateChecked(3) / N.CreateChecked(5)) * gravitationalConstant * mass * mass / radius;
+            -(N.CreateChecked(3) / N.CreateChecked(5)) * (gravitationalConstant * mass) * (mass / radius);
     }
 
     /// <summary> Gravitational field of a ball, inside it and around it. </summary>

@@ -186,4 +186,36 @@ public class Bodies3DTests
         double radiated = Power.FromTemperature(4.0 * Math.PI * radius * radius, temperature, 1.0, 1.0);
         Assert.Equal(absorbed, radiated, 10);
     }
+
+    [Fact]
+    public void SinglePrecisionCentralPressureOfTheEarthIsNotOverflowed()
+    {
+        // the square of the mass of the Earth is beyond the range of a float
+        const double gravitationalConstant = 6.6743e-11;
+
+        float pressure = Sphere.Region.CentralPressure.FromMass(5.972e24f, 6.371e6f, (float)gravitationalConstant);
+        double expected = Sphere.Region.CentralPressure.FromMass(5.972e24, 6.371e6, gravitationalConstant);
+
+        Assert.Equal(1.0, pressure / expected, 5);
+    }
+
+    [Fact]
+    public void SinglePrecisionBindingEnergyOfTheEarthIsNotOverflowed()
+    {
+        const double gravitationalConstant = 6.6743e-11;
+
+        float energy = Sphere.Region.GravitationalEnergy.FromMass(5.972e24f, 6.371e6f, (float)gravitationalConstant);
+        double expected = Sphere.Region.GravitationalEnergy.FromMass(5.972e24, 6.371e6, gravitationalConstant);
+
+        Assert.Equal(1.0, energy / expected, 5);
+    }
+
+    [Fact]
+    public void SinglePrecisionMomentOfTheEarthIsNotOverflowed()
+    {
+        // the moment, 9.7e37, fits into a float, five times as much does not
+        float moment = Sphere.Region.MomentOfInertia.FromMass(5.972e24f, 6.371e6f);
+
+        Assert.Equal(1.0, moment / Sphere.Region.MomentOfInertia.FromMass(5.972e24, 6.371e6), 5);
+    }
 }

@@ -83,6 +83,52 @@ public class Bodies3DTests
     }
 
     [Fact]
+    public void PressureOfAUniformSphereFallsFromTheCentralOneToZeroAtTheSurface()
+    {
+        double central = Sphere.Region.CentralPressure.FromMass(3.0, 2.0, 5.0);
+
+        Assert.Equal(central, Sphere.Region.Pressure.FromMass(3.0, 2.0, 0.0, 5.0), Precision);
+        Assert.Equal(0.75 * central, Sphere.Region.Pressure.FromMass(3.0, 2.0, 1.0, 5.0), Precision);
+        Assert.Equal(0.0, Sphere.Region.Pressure.FromMass(3.0, 2.0, 2.0, 5.0), Precision);
+    }
+
+    [Fact]
+    public void PressureOfOneLayerFromTheCentreIsThatOfTheUniformSphere()
+    {
+        double density = Density.Average(Sphere.Region.Volume.FromRadius(2.0), 3.0);
+
+        Assert.Equal(
+            Sphere.Region.Pressure.FromMass(3.0, 2.0, 0.7, 5.0),
+            Sphere.Region.Pressure.FromDensity(density, 0.0, 0.0, 2.0, 0.7, 5.0),
+            Precision);
+    }
+
+    /// <summary> Splitting a uniform sphere into a core and a mantle of the same density stacks to the same pressure. </summary>
+    [Fact]
+    public void PressureOfStackedLayersOfOneDensityIsThatOfTheUniformSphere()
+    {
+        double density = Density.Average(Sphere.Region.Volume.FromRadius(2.0), 3.0);
+        double coreMass = Sphere.Region.Mass.FromDensity(density, 1.0);
+        double atBoundary = Sphere.Region.Pressure.FromDensity(density, coreMass, 1.0, 2.0, 1.0, 5.0);
+
+        Assert.Equal(Sphere.Region.Pressure.FromMass(3.0, 2.0, 1.5, 5.0), Sphere.Region.Pressure.FromDensity(density, coreMass, 1.0, 2.0, 1.5, 5.0), Precision);
+        Assert.Equal(Sphere.Region.Pressure.FromMass(3.0, 2.0, 0.5, 5.0), atBoundary + Sphere.Region.Pressure.FromDensity(density, 0.0, 0.0, 1.0, 0.5, 5.0), Precision);
+    }
+
+    /// <summary> A core of 10 710 kg/m³ under a mantle of 4 488 kg/m³ presses 319 GPa in the centre of the Earth, which has 364. </summary>
+    [Fact]
+    public void PressureOfADenseCoreUnderALightMantleIsHigherThanOfTheUniformSphere()
+    {
+        const double g = GravitationalConstant.Value;
+        double coreMass = Sphere.Region.Mass.FromDensity(10_710.0, 3.492e6);
+        double atBoundary = Sphere.Region.Pressure.FromDensity(4_488.0, coreMass, 3.492e6, 6.371e6, 3.492e6, g);
+        double central = atBoundary + Sphere.Region.Pressure.FromDensity(10_710.0, 0.0, 0.0, 3.492e6, 0.0, g);
+
+        Assert.InRange(atBoundary, 1.21e11, 1.25e11);
+        Assert.InRange(central, 3.17e11, 3.21e11);
+    }
+
+    [Fact]
     public void CentralPressureOfTheEarthIsAbout170Gigapascals()
     {
         var pressure = Sphere.Region.CentralPressure.FromMass(5.972e24, 6.371e6, GravitationalConstant.Value);

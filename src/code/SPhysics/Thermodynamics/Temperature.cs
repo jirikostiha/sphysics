@@ -28,4 +28,22 @@ public static class Temperature
         where N : IRootFunctions<N>
         =>
         Root4.Eval(power / (emissivity * stefanBoltzmannConstant * area));
+
+    /// <summary>
+    /// Surface temperature under a grey atmosphere in radiative equilibrium, in the Eddington approximation,
+    /// <c>T_s = T_e (1 + 3 tau / 4)^(1/4)</c>.
+    /// </summary>
+    /// <remarks>
+    /// The atmosphere absorbs the thermal radiation of every wavelength alike and lets the sunlight through, so the surface
+    /// warms until the top of the atmosphere radiates with the effective temperature.
+    /// <a href="https://en.wikipedia.org/wiki/Idealized_greenhouse_model">idealized greenhouse model</a>,
+    /// <a href="https://en.wikipedia.org/wiki/Temperature">wikipedia</a>
+    /// </remarks>
+    /// <param name="effectiveTemperature"> Effective temperature, the one the body radiates to space with, zero or above. </param>
+    /// <param name="opticalDepth"> Optical depth of the atmosphere for thermal radiation, zero or above. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N GreyAtmosphere<N>(N effectiveTemperature, N opticalDepth)
+        where N : IRootFunctions<N>
+        =>
+        effectiveTemperature * Root4.Eval(N.One + (N.CreateTruncating(3) * opticalDepth / N.CreateTruncating(4)));
 }

@@ -58,6 +58,17 @@ public static class Velocity
         =>
         N.Exp(-(dragCoefficient * time / mass));
 
+    /// <summary> Most probable speed of the particles of a gas, the peak of the Maxwell-Boltzmann distribution, <c>sqrt(2 k T / m)</c>. </summary>
+    /// <remarks> <a href="https://en.wikipedia.org/wiki/Thermal_velocity">wikipedia</a> </remarks>
+    /// <param name="temperature"> Temperature of the gas, zero or above. </param>
+    /// <param name="particleMass"> Mass of one particle, above zero. </param>
+    /// <param name="boltzmannConstant"> Boltzmann constant, in the real world <see cref="BoltzmannConstant.Value"/>. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N MostProbable<N>(N temperature, N particleMass, N boltzmannConstant)
+        where N : IRootFunctions<N>
+        =>
+        N.Sqrt((N.One + N.One) * boltzmannConstant * temperature / particleMass);
+
     /// <summary> Average velocity over a distance travelled in a time span. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static N Average<N>(N distance, N time)

@@ -8,7 +8,7 @@ namespace SPhysics.Tests.Mechanics;
 public class QuantityMetadataTests
 {
     // a name starts with a capital only when it starts with a proper name
-    private static readonly string[] s_properNames = ["Avogadro", "Boltzmann", "Planck", "Reynolds", "Wien"];
+    private static readonly string[] s_properNames = ["Avogadro", "Boltzmann", "Jeans", "Planck", "Reynolds", "Wien"];
 
     public static TheoryData<string> Quantities()
     {

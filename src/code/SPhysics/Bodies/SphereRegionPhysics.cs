@@ -25,6 +25,9 @@ public static class SphereRegionPhysics
         /// <inheritdoc cref="CentralPressureFormulas"/>
         public static CentralPressureFormulas CentralPressure => default;
 
+        /// <inheritdoc cref="PressureFormulas"/>
+        public static PressureFormulas Pressure => default;
+
         /// <inheritdoc cref="GravitationalEnergyFormulas"/>
         public static GravitationalEnergyFormulas GravitationalEnergy => default;
 
@@ -126,6 +129,58 @@ public static class SphereRegionPhysics
             N squaredRadius = radius * radius;
             return N.CreateTruncating(3) * gravitationalConstant * mass * mass
                 / (N.CreateTruncating(8) * N.Pi * squaredRadius * squaredRadius);
+        }
+    }
+
+    /// <summary> Pressure inside a self-gravitating ball in hydrostatic equilibrium, by the distance from its centre. </summary>
+    public readonly struct PressureFormulas
+    {
+        /// <summary>
+        /// Pressure at a distance from the centre of a self-gravitating sphere of uniform density,
+        /// <c>P = 3 G M^2 / (8 pi R^4) * (1 - r^2 / R^2)</c>.
+        /// </summary>
+        /// <remarks>
+        /// The hydrostatic equilibrium <c>dP/dr = -G m(r) rho / r^2</c> integrated from the surface, where the pressure is zero;
+        /// at the centre it is <see cref="CentralPressureFormulas.FromMass{N}"/>.
+        /// <a href="https://en.wikipedia.org/wiki/Hydrostatic_equilibrium">wikipedia</a>
+        /// </remarks>
+        /// <param name="mass"> Mass of the sphere, above zero. </param>
+        /// <param name="radius"> Radius of the sphere, above zero. </param>
+        /// <param name="distance"> Distance from the centre, from zero to the radius. </param>
+        /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public N FromMass<N>(N mass, N radius, N distance, N gravitationalConstant)
+            where N : IFloatingPointConstants<N>
+            => Sphere.Region.CentralPressure.FromMass(mass, radius, gravitationalConstant) * (N.One - (distance * distance / (radius * radius)));
+
+        /// <summary>
+        /// Pressure that a spherical layer of uniform density adds at a distance within it, the weight of the layer above that
+        /// distance: <c>P = G rho [(m_a - 4/3 pi rho a^3) (1/r - 1/b) + 2/3 pi rho (b^2 - r^2)]</c>.
+        /// </summary>
+        /// <remarks>
+        /// The hydrostatic equilibrium <c>dP/dr = -G m(r) rho / r^2</c> integrated from the outer radius <c>b</c> of the layer down
+        /// to <c>r</c>, with <c>m(r) = m_a + 4/3 pi rho (r^3 - a^3)</c>, where <c>m_a</c> is the mass inside its inner radius
+        /// <c>a</c>. Add the pressure at the outer radius for the absolute one; stacked from the surface in, the layers give the
+        /// pressure of any ball whose density is uniform in each layer. One layer from the centre to the surface is
+        /// <see cref="FromMass{N}"/>.
+        /// <a href="https://en.wikipedia.org/wiki/Hydrostatic_equilibrium">wikipedia</a>
+        /// </remarks>
+        /// <param name="density"> Density of the layer, zero or above. </param>
+        /// <param name="innerMass"> Mass inside the inner radius, zero or above. </param>
+        /// <param name="innerRadius"> Inner radius of the layer, zero or above. </param>
+        /// <param name="outerRadius"> Outer radius of the layer, above the inner radius. </param>
+        /// <param name="distance"> Distance from the centre, from the inner to the outer radius; above zero unless the layer starts at the centre. </param>
+        /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public N FromDensity<N>(N density, N innerMass, N innerRadius, N outerRadius, N distance, N gravitationalConstant)
+            where N : IFloatingPointConstants<N>
+        {
+            // The point mass the inner part acts as, beyond the material of this density it would hold; zero for a layer that
+            // starts at the centre, where 1/r is infinite.
+            N pointMass = innerMass - Sphere.Region.Mass.FromDensity(density, innerRadius);
+            N fromPointMass = pointMass == N.Zero ? N.Zero : pointMass * ((N.One / distance) - (N.One / outerRadius));
+            N fromOwnMass = N.CreateTruncating(2) / N.CreateTruncating(3) * N.Pi * density * ((outerRadius * outerRadius) - (distance * distance));
+            return gravitationalConstant * density * (fromPointMass + fromOwnMass);
         }
     }
 

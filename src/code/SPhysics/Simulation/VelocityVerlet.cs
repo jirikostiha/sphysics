@@ -74,10 +74,6 @@ public static partial class VelocityVerlet
         if (subSteps < 1)
             throw new ArgumentOutOfRangeException(nameof(subSteps), subSteps, "subSteps must be at least 1.");
 
-        int n = positions.Length;
-        if (n < 2)
-            return;
-
         N h = timeDelta / N.CreateTruncating(subSteps);
 
         // The accelerations at the end of a sub-step are the ones the next sub-step starts from.
@@ -157,10 +153,6 @@ public static partial class VelocityVerlet
     {
         if (subSteps < 1)
             throw new ArgumentOutOfRangeException(nameof(subSteps), subSteps, "subSteps must be at least 1.");
-
-        int n = positions.Length;
-        if (n < 2)
-            return;
 
         N h = timeDelta / N.CreateTruncating(subSteps);
 

@@ -53,6 +53,30 @@ public class VelocityVerletTests
     }
 
     [Fact]
+    public void StepGravityMovesALoneBodyAtItsVelocity()
+    {
+        (double X, double Y)[] positions = [(1.0, 0.0)];
+        (double X, double Y)[] velocities = [(1.0, 0.0)];
+
+        VelocityVerlet.StepGravity<double>(positions, velocities, new (double X, double Y)[1], [1.0], 1.0, 0.0, 1.0);
+
+        Assert.Equal((2.0, 0.0), positions[0]);
+        Assert.Equal((1.0, 0.0), velocities[0]);
+    }
+
+    [Fact]
+    public void StepGravity3DMovesALoneBodyAtItsVelocity()
+    {
+        (double X, double Y, double Z)[] positions = [(1.0, 0.0, 0.0)];
+        (double X, double Y, double Z)[] velocities = [(1.0, 0.0, 0.0)];
+
+        VelocityVerlet.StepGravity<double>(positions, velocities, new (double X, double Y, double Z)[1], [1.0], 1.0, 0.0, 1.0);
+
+        Assert.Equal((2.0, 0.0, 0.0), positions[0]);
+        Assert.Equal((1.0, 0.0, 0.0), velocities[0]);
+    }
+
+    [Fact]
     public void StepGravity3DNoSubStepsThrows()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>

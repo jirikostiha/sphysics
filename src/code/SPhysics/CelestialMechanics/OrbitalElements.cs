@@ -52,13 +52,15 @@ public static class OrbitalElements
             elements.TrueAnomaly);
     }
 
-    // the elements within the plane of the orbit, with the angular momentum and the line of nodes that orient it
+    // the elements within the plane of the orbit, with the direction of the angular momentum and the line of nodes that orient it
     private static (N SemiMajorAxis, N Eccentricity, N ArgumentOfPericenter, N TrueAnomaly, (N X, N Y, N Z) Momentum, (N X, N Y, N Z) Node) InOrbitalPlane<N>(
         (N X, N Y, N Z) position, (N X, N Y, N Z) velocity, N mass, N gravitationalConstant)
         where N : IFloatingPointIeee754<N>
     {
         N distance = GeometricVector3.Magnitude.FromCartesian(position);
-        var momentum = SpecificAngularMomentum.FromStateVectors(position, velocity);
+
+        // only its direction matters; of the unit position, so that the products of the angles stay in the range of a float
+        var momentum = SpecificAngularMomentum.FromStateVectors((position.X / distance, position.Y / distance, position.Z / distance), velocity);
         var eccentricity = EccentricityVector.FromStateVectors(position, velocity, mass, gravitationalConstant);
 
         // the line of nodes Z x h points to the ascending node

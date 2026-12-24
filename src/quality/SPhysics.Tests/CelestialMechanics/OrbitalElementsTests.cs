@@ -93,4 +93,19 @@ public class OrbitalElementsTests
             OrbitalStateVectors.FromPerifocal(position, ascendingNode, inclination, argumentOfPericenter),
             OrbitalStateVectors.FromPerifocal(velocity, ascendingNode, inclination, argumentOfPericenter));
     }
+
+    [Fact]
+    public void SinglePrecisionElementsOfAPlanetAreNotOverflowed()
+    {
+        // the orbit of the Earth: the angular momentum squared times the distance is beyond the range of a float
+        const float sunMass = 1.98847e30f, semiLatusRectum = 1.4956e11f, eccentricity = 0.0167f, g = 6.6743e-11f;
+        var (position, velocity) = OrbitalStateVectors.FromOrbitalElements(semiLatusRectum, eccentricity, 0.5f, 1.0f, 0.7f, 1.2f, sunMass, g);
+
+        var elements = OrbitalElements.FromStateVectors(position, velocity, sunMass, g);
+
+        Assert.Equal(0.5f, elements.Inclination, 1e-4f);
+        Assert.Equal(1.0f, elements.LongitudeOfAscendingNode, 1e-4f);
+        Assert.Equal(0.7f, elements.ArgumentOfPericenter, 1e-3f);
+        Assert.Equal(1.2f, elements.TrueAnomaly, 1e-3f);
+    }
 }

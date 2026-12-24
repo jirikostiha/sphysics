@@ -30,7 +30,7 @@ public static class TimeOfFlight
     public static N FromParabolicAnomaly<N>(N mass, N semiLatusRectum, N parabolicAnomaly, N gravitationalConstant)
         where N : IRootFunctions<N>
         =>
-        N.Sqrt(semiLatusRectum * semiLatusRectum * semiLatusRectum / (gravitationalConstant * mass)) / N.CreateTruncating(2)
+        semiLatusRectum * N.Sqrt(semiLatusRectum) / N.Sqrt(gravitationalConstant * mass) / N.CreateTruncating(2)
         * (parabolicAnomaly + parabolicAnomaly * parabolicAnomaly * parabolicAnomaly / N.CreateTruncating(3));
 
     /// <summary> Time of the Hohmann transfer between two circular orbits, half the period of the ellipse that touches both. </summary>

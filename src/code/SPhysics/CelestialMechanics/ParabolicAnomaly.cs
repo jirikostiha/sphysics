@@ -26,7 +26,7 @@ public static class ParabolicAnomaly
     public static N FromTime<N>(N mass, N semiLatusRectum, N time, N gravitationalConstant)
         where N : IFloatingPointIeee754<N>
     {
-        N b = N.CreateTruncating(3) * N.Sqrt(gravitationalConstant * mass / (semiLatusRectum * semiLatusRectum * semiLatusRectum)) * time;
+        N b = N.CreateTruncating(3) * N.Sqrt(gravitationalConstant * mass) / (semiLatusRectum * N.Sqrt(semiLatusRectum)) * time;
         return N.CreateTruncating(2) * N.Sinh(N.Asinh(b) / N.CreateTruncating(3));
     }
 }

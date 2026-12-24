@@ -19,8 +19,8 @@ public static class SemiMajorAxis
     public static N FromOrbitalPeriod<N>(N mass, N orbitalPeriod, N gravitationalConstant)
         where N : ITrigonometricFunctions<N>, IPowerFunctions<N>
         =>
-        N.Pow(gravitationalConstant * mass * (orbitalPeriod * orbitalPeriod)
-            / (N.CreateTruncating(4) * N.Pi * N.Pi), N.CreateTruncating(1 / 3d));
+        N.Pow(gravitationalConstant * mass / (N.CreateTruncating(4) * N.Pi * N.Pi), N.CreateTruncating(1 / 3d))
+        * N.Pow(N.Abs(orbitalPeriod), N.CreateTruncating(2 / 3d));
 
     /// <summary> Semi-major axis of a small body orbiting a central body, from its specific orbital energy, -G * M / (2 * epsilon). </summary>
     /// <remarks> Negative on a hyperbolic orbit and infinite on a parabolic one. </remarks>

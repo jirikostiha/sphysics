@@ -46,4 +46,17 @@ public class SemiMajorAxisTests
 
         Assert.Equal(semiMajorAxis, SemiMajorAxis.FromSpecificOrbitalEnergy(mass, energy, gravitationalConstant), 12);
     }
+
+    [Fact]
+    public void SinglePrecisionAxisOfANeptuneLikePeriodIsNotOverflowed()
+    {
+        // 164.8 years around the Sun: the square of the period is beyond the range of a float
+        const float sunMass = 1.98847e30f, period = 5.2e9f;
+        const double gravitationalConstant = 6.6743e-11;
+
+        float axis = SemiMajorAxis.FromOrbitalPeriod(sunMass, period, (float)gravitationalConstant);
+        double expected = SemiMajorAxis.FromOrbitalPeriod(1.98847e30, 5.2e9, gravitationalConstant);
+
+        Assert.Equal(1.0, axis / expected, 5);
+    }
 }

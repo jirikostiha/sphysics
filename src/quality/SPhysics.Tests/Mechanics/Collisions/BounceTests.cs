@@ -332,6 +332,17 @@ public class BounceTests
     }
 
     [Fact]
+    public void ObstacleAndContainerOfRadiusMinusZeroAreTheOnesOfRadiusZero()
+    {
+        Assert.Equal(
+            Bounce.OffBall((0.5, 0.0), (-1.0, 0.0), 1.0, (0.0, 0.0), 0.0, 1.0, 0.0),
+            Bounce.OffBall((0.5, 0.0), (-1.0, 0.0), 1.0, (0.0, 0.0), -0.0, 1.0, 0.0));
+        Assert.Equal(
+            Bounce.InsideBall((0.5, 0.0, 0.0), (1.0, 0.0, 0.0), 1.0, (0.0, 0.0, 0.0), 0.0, 1.0, 0.0),
+            Bounce.InsideBall((0.5, 0.0, 0.0), (1.0, 0.0, 0.0), 1.0, (0.0, 0.0, 0.0), -0.0, 1.0, 0.0));
+    }
+
+    [Fact]
     public void OffTriangleBouncesOffALeg()
     {
         var result = Bounce.OffTriangle((1.0, -0.5), (0.5, 2.0), 1.0, (0.0, 0.0), (4.0, 0.0), (0.0, 4.0), 1.0, 0.0);

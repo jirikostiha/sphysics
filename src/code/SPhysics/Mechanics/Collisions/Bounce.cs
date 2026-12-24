@@ -35,7 +35,7 @@ public static class Bounce
         (N X, N Y) center, N obstacleRadius, N restitution, N restingSpeed)
         where N : IRootFunctions<N>, IComparisonOperators<N, N, bool>
     {
-        ArgumentOutOfRangeException.ThrowIfNegative(obstacleRadius);
+        ThrowIfInvalidRadius(obstacleRadius);
         ThrowIfInvalidSurface(restitution, restingSpeed);
 
         var offset = GeometricVector2.Direction.FromCartesian(center, position);
@@ -62,7 +62,7 @@ public static class Bounce
         (N X, N Y, N Z) center, N obstacleRadius, N restitution, N restingSpeed)
         where N : IRootFunctions<N>, IComparisonOperators<N, N, bool>
     {
-        ArgumentOutOfRangeException.ThrowIfNegative(obstacleRadius);
+        ThrowIfInvalidRadius(obstacleRadius);
         ThrowIfInvalidSurface(restitution, restingSpeed);
 
         var offset = GeometricVector3.Direction.FromCartesian(center, position);
@@ -416,7 +416,7 @@ public static class Bounce
         (N X, N Y) center, N containerRadius, N restitution, N restingSpeed)
         where N : INumber<N>, IRootFunctions<N>
     {
-        ArgumentOutOfRangeException.ThrowIfNegative(containerRadius);
+        ThrowIfInvalidRadius(containerRadius);
         ThrowIfInvalidSurface(restitution, restingSpeed);
 
         var offset = GeometricVector2.Direction.FromCartesian(center, position);
@@ -444,7 +444,7 @@ public static class Bounce
         (N X, N Y, N Z) center, N containerRadius, N restitution, N restingSpeed)
         where N : INumber<N>, IRootFunctions<N>
     {
-        ArgumentOutOfRangeException.ThrowIfNegative(containerRadius);
+        ThrowIfInvalidRadius(containerRadius);
         ThrowIfInvalidSurface(restitution, restingSpeed);
 
         var offset = GeometricVector3.Direction.FromCartesian(center, position);
@@ -466,6 +466,14 @@ public static class Bounce
 
         if (!(restingSpeed >= N.Zero))
             throw new ArgumentOutOfRangeException(nameof(restingSpeed), restingSpeed, "The resting speed must be zero or more.");
+    }
+
+    // As above; ArgumentOutOfRangeException.ThrowIfNegative would reject -0 too.
+    private static void ThrowIfInvalidRadius<N>(N radius, [CallerArgumentExpression(nameof(radius))] string? paramName = null)
+        where N : INumberBase<N>, IComparisonOperators<N, N, bool>
+    {
+        if (!(radius >= N.Zero))
+            throw new ArgumentOutOfRangeException(paramName, radius, "The radius must be zero or more.");
     }
 
     // Pushes the body along the unit normal by the depth and reflects its normal velocity when it approaches the surface.

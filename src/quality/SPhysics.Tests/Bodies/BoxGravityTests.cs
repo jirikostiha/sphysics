@@ -166,6 +166,42 @@ public class BoxGravityTests
         Assert.Equal(-pull * point.Z, intensity.Z, 1e-9 * pull * r);
     }
 
+    [Theory]
+    [InlineData(5.0)]
+    [InlineData(20.0)]
+    [InlineData(49.0)]
+    [InlineData(1e3)]
+    [InlineData(1e8)]
+    public void SinglePrecisionFieldAwayFromTheBodyKeepsItsDigits(double diagonals)
+    {
+        // a body the size of an asteroid
+        const double mass = 1e15, a = 1e4, b = 1.5e4, c = 2e4;
+        double r = diagonals * Math.Sqrt(a * a + b * b + c * c);
+        var point = (X: 0.6 * r, Y: -0.48 * r, Z: 0.64 * r);
+        var single = (X: (float)point.X, Y: (float)point.Y, Z: (float)point.Z);
+
+        var box = Cuboid.Region.GravitationalIntensity.FromMass(mass, a, b, c, point, G);
+        var boxSingle = Cuboid.Region.GravitationalIntensity.FromMass((float)mass, (float)a, (float)b, (float)c, single, (float)G);
+        var plate = Rectangle.Region.GravitationalIntensity.FromMass(mass, a, b, (point.X, point.Y), G);
+        var plateSingle = Rectangle.Region.GravitationalIntensity.FromMass((float)mass, (float)a, (float)b, (single.X, single.Y), (float)G);
+
+        Assert.Equal(1.0, boxSingle.X / box.X, 1e-4);
+        Assert.Equal(1.0, boxSingle.Y / box.Y, 1e-4);
+        Assert.Equal(1.0, boxSingle.Z / box.Z, 1e-4);
+        Assert.Equal(1.0, plateSingle.X / plate.X, 1e-4);
+        Assert.Equal(1.0, plateSingle.Y / plate.Y, 1e-4);
+        Assert.Equal(
+            1.0,
+            Cuboid.Region.GravitationalPotential.FromMass((float)mass, (float)a, (float)b, (float)c, single, (float)G)
+                / Cuboid.Region.GravitationalPotential.FromMass(mass, a, b, c, point, G),
+            1e-4);
+        Assert.Equal(
+            1.0,
+            Rectangle.Region.GravitationalPotential.FromMass((float)mass, (float)a, (float)b, (single.X, single.Y), (float)G)
+                / Rectangle.Region.GravitationalPotential.FromMass(mass, a, b, (point.X, point.Y), G),
+            1e-4);
+    }
+
     [Fact]
     public void PlatePullsNothingAtItsCentre()
     {

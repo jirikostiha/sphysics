@@ -45,49 +45,59 @@ internal static class CornerSums
         => N.IsZero(factor) ? N.Zero : factor * N.Atan(numerator / (denominator * r));
 
     /// <summary>
-    /// Whether the point at the squared distance from the centre lies beyond fifty diagonals of the box, where
-    /// <see cref="FarIntensity"/> takes over: there the expansion and the closed form agree best, as the terms of the
-    /// corners cancel to more digits farther away and the expansion leaves less out.
+    /// Whether the point at the squared distance from the centre lies so far that <see cref="FarIntensity"/> takes over:
+    /// there the expansion and the closed form agree best, as the terms of the corners cancel to more digits farther away
+    /// and the expansion leaves less out. The fewer digits the number has, the nearer it is: about fifty diagonals of the
+    /// box for a double, four for a float.
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool IsFar<N>(N distanceSquared, N diagonalSquared)
         where N : IFloatingPointIeee754<N>
-        => distanceSquared > N.CreateTruncating(2500) * diagonalSquared;
+    {
+        N ratio = distanceSquared / diagonalSquared;
+        N precision = N.BitIncrement(N.One) - N.One;
+
+        // 2500^4 * 2^-52, the value of a double at fifty diagonals
+        return ratio * ratio * ratio * ratio * precision > N.CreateTruncating(0.008673617379884035);
+    }
 
     /// <summary>
-    /// Intensity of a point mass with the quadrupole moments q along the axes, the first terms of the multipole expansion
-    /// of a body symmetric to the planes through its centre: <c>-G m p / r^3 + G q_k p_k / r^5 - 5/2 G S p / r^7</c>,
-    /// where <c>S = sum q_k p_k^2</c>. The terms of odd order vanish by the symmetry, so the next one is smaller than the
-    /// first by the fourth power of the size over the distance.
+    /// Intensity of a point mass with the quadrupole moments q per unit of its mass along the axes, the first terms of the
+    /// multipole expansion of a body symmetric to the planes through its centre:
+    /// <c>-G m p / r^3 + G m q_k p_k / r^5 - 5/2 G m S p / r^7</c>, where <c>S = sum q_k p_k^2</c>. The terms of odd order
+    /// vanish by the symmetry, so the next one is smaller than the first by the fourth power of the size over the distance.
     /// </summary>
     /// <remarks><a href="https://en.wikipedia.org/wiki/Multipole_expansion">wikipedia</a></remarks>
     public static (N X, N Y, N Z) FarIntensity<N>(N mass, (N X, N Y, N Z) q, (N X, N Y, N Z) p, N gravitationalConstant)
         where N : IFloatingPointIeee754<N>
     {
         N r2 = p.X * p.X + p.Y * p.Y + p.Z * p.Z;
-        N inverse5 = N.One / (r2 * r2 * N.Sqrt(r2));
-        N s = q.X * p.X * p.X + q.Y * p.Y * p.Y + q.Z * p.Z * p.Z;
-        N common = -gravitationalConstant * (mass * r2 + N.CreateTruncating(2.5) * s / r2) * inverse5;
-        N quadrupole = gravitationalConstant * inverse5;
-        return ((common + quadrupole * q.X) * p.X, (common + quadrupole * q.Y) * p.Y, (common + quadrupole * q.Z) * p.Z);
+        N r = N.Sqrt(r2);
+        (N X, N Y, N Z) unit = (p.X / r, p.Y / r, p.Z / r);
+        N s = (q.X * unit.X * unit.X + q.Y * unit.Y * unit.Y + q.Z * unit.Z * unit.Z) / r2;
+        N common = N.One + N.CreateTruncating(2.5) * s;
+        N scale = -gravitationalConstant * mass / r2;
+        return (scale * (common - q.X / r2) * unit.X, scale * (common - q.Y / r2) * unit.Y, scale * (common - q.Z / r2) * unit.Z);
     }
 
-    /// <summary> Potential of the expansion of <see cref="FarIntensity"/>, <c>-G m / r - G S / (2 r^5)</c>. </summary>
+    /// <summary> Potential of the expansion of <see cref="FarIntensity"/>, <c>-G m / r - G m S / (2 r^5)</c>. </summary>
     public static N FarPotential<N>(N mass, (N X, N Y, N Z) q, (N X, N Y, N Z) p, N gravitationalConstant)
         where N : IFloatingPointIeee754<N>
     {
         N r2 = p.X * p.X + p.Y * p.Y + p.Z * p.Z;
-        N s = q.X * p.X * p.X + q.Y * p.Y * p.Y + q.Z * p.Z * p.Z;
-        return -gravitationalConstant * (mass + s / (N.CreateTruncating(2) * r2 * r2)) / N.Sqrt(r2);
+        N r = N.Sqrt(r2);
+        (N X, N Y, N Z) unit = (p.X / r, p.Y / r, p.Z / r);
+        N s = (q.X * unit.X * unit.X + q.Y * unit.Y * unit.Y + q.Z * unit.Z * unit.Z) / r2;
+        return -gravitationalConstant * mass / r * (N.One + s / N.CreateTruncating(2));
     }
 
-    /// <summary> Quadrupole moments of a uniform box or plate along its edges, <c>m (2 a^2 - b^2 - c^2) / 12</c> and its turns; a plate has c = 0. </summary>
-    public static (N X, N Y, N Z) Quadrupole<N>(N mass, N a, N b, N c)
+    /// <summary> Quadrupole moments of a uniform box or plate along its edges per unit of its mass, <c>(2 a^2 - b^2 - c^2) / 12</c> and its turns; a plate has c = 0. </summary>
+    public static (N X, N Y, N Z) Quadrupole<N>(N a, N b, N c)
         where N : IFloatingPointIeee754<N>
     {
         var (a2, b2, c2) = (a * a, b * b, c * c);
-        N twelfth = mass / N.CreateTruncating(12);
-        return (twelfth * (a2 + a2 - b2 - c2), twelfth * (b2 + b2 - a2 - c2), twelfth * (c2 + c2 - a2 - b2));
+        N twelve = N.CreateTruncating(12);
+        return ((a2 + a2 - b2 - c2) / twelve, (b2 + b2 - a2 - c2) / twelve, (c2 + c2 - a2 - b2) / twelve);
     }
 
     /// <summary>

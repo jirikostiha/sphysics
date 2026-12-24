@@ -58,8 +58,9 @@ public static class CuboidRegionPhysics
     /// The field of a rectangular prism of uniform density, as geophysics computes the gravity of terrain and of bodies of
     /// ore: <a href="https://doi.org/10.1007/s001900000116">Nagy, Papp and Benedek (2000), The gravitational potential and
     /// its derivatives for the prism</a>. A logarithm of a negative offset is taken in the form that does not cancel.
-    /// Beyond fifty diagonals of the box, where the terms of the corners cancel to the last digits, the multipole
-    /// expansion up to the quadrupole takes over; it differs from the closed form there by a few billionths.
+    /// Far from the box, where the terms of the corners cancel to the last digits, the multipole expansion up to the
+    /// quadrupole takes over: beyond about fifty diagonals of the box for a double, where it differs from the closed form by
+    /// a few billionths, and beyond about four for a float.
     /// </remarks>
     public readonly struct GravitationalIntensityFormulas
     {
@@ -77,7 +78,7 @@ public static class CuboidRegionPhysics
             where N : IFloatingPointIeee754<N>
         {
             if (CornerSums.IsFar(point.X * point.X + point.Y * point.Y + point.Z * point.Z, a * a + b * b + c * c))
-                return CornerSums.FarIntensity(mass, CornerSums.Quadrupole(mass, a, b, c), point, gravitationalConstant);
+                return CornerSums.FarIntensity(mass, CornerSums.Quadrupole(a, b, c), point, gravitationalConstant);
 
             var (x, y, z) = (N.Zero, N.Zero, N.Zero);
             for (int i = 0; i < 2; i++)
@@ -118,7 +119,7 @@ public static class CuboidRegionPhysics
             where N : IFloatingPointIeee754<N>
         {
             if (CornerSums.IsFar(point.X * point.X + point.Y * point.Y + point.Z * point.Z, a * a + b * b + c * c))
-                return CornerSums.FarPotential(mass, CornerSums.Quadrupole(mass, a, b, c), point, gravitationalConstant);
+                return CornerSums.FarPotential(mass, CornerSums.Quadrupole(a, b, c), point, gravitationalConstant);
 
             N half = N.One / N.CreateTruncating(2);
             N sum = N.Zero;

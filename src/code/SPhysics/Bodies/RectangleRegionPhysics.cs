@@ -72,7 +72,7 @@ public static class RectangleRegionPhysics
         {
             if (CornerSums.IsFar(point.X * point.X + point.Y * point.Y, a * a + b * b))
             {
-                var far = CornerSums.FarIntensity(mass, CornerSums.Quadrupole(mass, a, b, N.Zero), (point.X, point.Y, N.Zero), gravitationalConstant);
+                var far = CornerSums.FarIntensity(mass, CornerSums.Quadrupole(a, b, N.Zero), (point.X, point.Y, N.Zero), gravitationalConstant);
                 return (far.X, far.Y);
             }
 
@@ -101,7 +101,7 @@ public static class RectangleRegionPhysics
             where N : IFloatingPointIeee754<N>
         {
             if (CornerSums.IsFar(point.X * point.X + point.Y * point.Y, a * a + b * b))
-                return CornerSums.FarPotential(mass, CornerSums.Quadrupole(mass, a, b, N.Zero), (point.X, point.Y, N.Zero), gravitationalConstant);
+                return CornerSums.FarPotential(mass, CornerSums.Quadrupole(a, b, N.Zero), (point.X, point.Y, N.Zero), gravitationalConstant);
 
             N sum = N.Zero;
             for (int i = 0; i < 2; i++)

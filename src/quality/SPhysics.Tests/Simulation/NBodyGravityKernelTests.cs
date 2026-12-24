@@ -262,6 +262,20 @@ public class NBodyGravityKernelTests
     }
 
     [Fact]
+    public void MinusZeroCutoffIsTheZeroCutoffAndSkipsEveryPair()
+    {
+        // -0 is zero, not a negative distance: as 0 it skips every pair apart
+        double[] two = [0, 1];
+        var accelerations = new double[2];
+        var accelerationsY = new double[2];
+
+        NBodyGravity.Soa.ComputeAccelerations<double>(two, two, two, two, 0.0, -0.0, accelerations, accelerationsY);
+
+        Assert.All(accelerations, a => Assert.Equal(0.0, a));
+        Assert.All(accelerationsY, a => Assert.Equal(0.0, a));
+    }
+
+    [Fact]
     public void RangesOfTargetsMatchTheDirectSumUpToRounding()
     {
         var random = new Random(31);

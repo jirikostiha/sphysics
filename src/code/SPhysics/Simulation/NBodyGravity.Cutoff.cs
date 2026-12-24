@@ -17,7 +17,7 @@ public static partial class NBodyGravity
         /// <exception cref="ArgumentOutOfRangeException"> <paramref name="distance"/> is negative or NaN. </exception>
         public static Cutoff<N> Of(N distance)
         {
-            if (N.IsNaN(distance) || N.IsNegative(distance))
+            if (N.IsNaN(distance) || (N.IsNegative(distance) && !N.IsZero(distance)))
                 throw new ArgumentOutOfRangeException(nameof(distance), distance, "A cutoff is a distance, not negative.");
 
             return N.IsPositiveInfinity(distance) ? None : new(distance * distance, true);

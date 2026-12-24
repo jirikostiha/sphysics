@@ -99,7 +99,7 @@ public class FluidTests
     }
 
     [Fact]
-    public void CubeTurnedToTheFlowByAnEdgeFallsFasterThanFaceOn()
+    public void CubeTurnedToTheFlowByAnEdgeFallsSlowerThanFaceOn()
     {
         // a 10 cm steel cube in air; turned by 45 degrees it shows sqrt(2) times the area but has less drag per area
         const double edge = 0.1, mass = 7.87;

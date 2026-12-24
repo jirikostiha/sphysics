@@ -36,7 +36,7 @@ public static class MassFunction
         where N : ITrigonometricFunctions<N>
     {
         N projected = companionMass * N.Sin(inclination);
-        N total = observedMass + companionMass;
-        return projected * projected * projected / (total * total);
+        N share = projected / (observedMass + companionMass);
+        return projected * share * share;
     }
 }

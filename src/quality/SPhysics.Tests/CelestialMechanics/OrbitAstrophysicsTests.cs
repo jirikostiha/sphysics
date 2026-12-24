@@ -105,4 +105,14 @@ public class OrbitAstrophysicsTests
             OrbitalRadius.PhotonSphere(mass, GravitationalConstant.Value, SpeedOfLight.Value),
             6);
     }
+
+    [Fact]
+    public void SinglePrecisionMassFunctionOfTheSunAndJupiterIsNotOverflowed()
+    {
+        // the cube of the mass of Jupiter and the squared mass of the Sun are beyond the range of a float
+        float single = MassFunction.FromMasses(1.98847e30f, 1.898e27f, 1.2f);
+        double expected = MassFunction.FromMasses(1.98847e30, 1.898e27, 1.2);
+
+        Assert.Equal(1.0, single / expected, 5);
+    }
 }

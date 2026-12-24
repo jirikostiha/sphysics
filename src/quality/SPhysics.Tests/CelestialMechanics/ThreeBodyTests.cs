@@ -112,4 +112,17 @@ public class ThreeBodyTests
         4 => LagrangePoint.L4(mass1, mass2, distance),
         _ => LagrangePoint.L5(mass1, mass2, distance),
     };
+
+    [Fact]
+    public void SinglePrecisionJacobiConstantOfAFarBinaryIsNotOverflowed()
+    {
+        // two suns 50 astronomical units apart: the cube of the distance is beyond the range of a float
+        const float mass = 1.98847e30f, distance = 7.4798e12f;
+        const double gravitationalConstant = 6.6743e-11;
+
+        float single = JacobiConstant.FromStateVectors(mass, mass, distance, (3.0e12f, 4.0e12f, 0f), (1.0e3f, 0f, 0f), (float)gravitationalConstant);
+        double expected = JacobiConstant.FromStateVectors(1.98847e30, 1.98847e30, 7.4798e12, (3.0e12, 4.0e12, 0), (1.0e3, 0, 0), gravitationalConstant);
+
+        Assert.Equal(1.0, single / expected, 4);
+    }
 }

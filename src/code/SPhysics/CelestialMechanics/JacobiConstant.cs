@@ -25,7 +25,7 @@ public static class JacobiConstant
         where N : IRootFunctions<N>
     {
         N total = mass1 + mass2;
-        N angularVelocitySquared = gravitationalConstant * total / (distance * distance * distance);
+        N angularVelocitySquared = gravitationalConstant * total / distance / distance / distance;
         N first = -Barycenter.FromMasses(mass1, mass2, distance);
         N second = distance + first;
         N toFirst = GeometricVector3.Magnitude.FromCartesian((position.X - first, position.Y, position.Z));

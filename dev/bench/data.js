@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798058418412,
+  "lastUpdate": 1798113307830,
   "repoUrl": "https://github.com/jirikostiha/sphysics",
   "entries": {
     "Benchmark.Net": [
@@ -7772,6 +7772,36 @@ window.BENCHMARK_DATA = {
             "value": 14029.534004211426,
             "unit": "ns",
             "range": "± 21.90649092624523"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "committer": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "distinct": true,
+          "id": "412a37728888a3d16d249e08d0561bc92ac30b2b",
+          "message": "feat: gas, atmosphere and interior pressure formulas\n\n- MolarGasConstant\n- Velocity.MostProbable\n- JeansParameter, JeansEscape\n- BoilingPoint.ClausiusClapeyron\n- grey atmosphere temperature, OpticalDepth\n- layered sphere pressure\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T12:14:44+01:00",
+          "tree_id": "bf8d29992018851e6690ce43e0a1993bc449764a",
+          "url": "https://github.com/jirikostiha/sphysics/commit/412a37728888a3d16d249e08d0561bc92ac30b2b"
+        },
+        "date": 1798113307533,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "SPhysics.GravitationalForceBenchmark.FromMasses",
+            "value": 14023.661760770357,
+            "unit": "ns",
+            "range": "± 15.587745541505937"
           }
         ]
       }

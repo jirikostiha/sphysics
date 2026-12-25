@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798209521616,
+  "lastUpdate": 1798218582621,
   "repoUrl": "https://github.com/jirikostiha/sphysics",
   "entries": {
     "Benchmark.Net": [
@@ -7832,6 +7832,36 @@ window.BENCHMARK_DATA = {
             "value": 14022.247616359165,
             "unit": "ns",
             "range": "± 11.516303274204148"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "committer": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "distinct": true,
+          "id": "4eb3b7c767ba2f796e2b510b19c0571e05ae85cf",
+          "message": "docs: list new and missing types\n\n- update readme type table\n- update web documentation\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T17:59:03+01:00",
+          "tree_id": "c74b76aad2ecc78c5b87e4f2b0f8a294673f1e8f",
+          "url": "https://github.com/jirikostiha/sphysics/commit/4eb3b7c767ba2f796e2b510b19c0571e05ae85cf"
+        },
+        "date": 1798218582179,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "SPhysics.GravitationalForceBenchmark.FromMasses",
+            "value": 12326.878892008464,
+            "unit": "ns",
+            "range": "± 29.422121807406665"
           }
         ]
       }

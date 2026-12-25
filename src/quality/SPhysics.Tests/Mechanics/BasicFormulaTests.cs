@@ -194,6 +194,14 @@ public class BasicFormulaTests
     }
 
     [Fact]
+    public void KineticEnergyOfIntegersIsNotZero()
+    {
+        Assert.Equal(9, KineticEnergy.Linear(2, 3));
+        Assert.Equal(25, KineticEnergy.Linear(2, (3, 4)));
+        Assert.Equal(9, KineticEnergy.Spinning(2, 3));
+    }
+
+    [Fact]
     public void ReducedMassOfTheSunAndTheEarthFitsFloat()
         => Assert.Equal(1.0, ReducedMass.FromMasses(1.989e30f, 5.972e24f) / 5.972e24, 5);
 

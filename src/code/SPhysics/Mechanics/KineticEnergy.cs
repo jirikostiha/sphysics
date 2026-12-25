@@ -15,28 +15,28 @@ public static class KineticEnergy
     public static N Linear<N>(N mass, N velocity)
         where N : INumberBase<N>
         =>
-        N.CreateTruncating(0.5) * mass * (velocity * velocity);
+        mass * (velocity * velocity) / N.CreateTruncating(2);
 
     /// <summary> Kinetic energy of a body moving at a velocity in a plane, <c>m * |v|^2 / 2</c>, without a square root. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static N Linear<N>(N mass, (N X, N Y) velocity)
         where N : INumberBase<N>
         =>
-        N.CreateTruncating(0.5) * mass * GeometricVector2.DotProduct.FromCartesian(velocity, velocity);
+        mass * GeometricVector2.DotProduct.FromCartesian(velocity, velocity) / N.CreateTruncating(2);
 
     /// <summary> Kinetic energy of a body moving at a velocity in space, <c>m * |v|^2 / 2</c>, without a square root. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static N Linear<N>(N mass, (N X, N Y, N Z) velocity)
         where N : INumberBase<N>
         =>
-        N.CreateTruncating(0.5) * mass * GeometricVector3.DotProduct.FromCartesian(velocity, velocity);
+        mass * GeometricVector3.DotProduct.FromCartesian(velocity, velocity) / N.CreateTruncating(2);
 
     /// <summary>Kinetic energy of spinning motion.</summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static N Spinning<N>(N momentOfInertia, N angularVelocity)
         where N : INumberBase<N>
         =>
-        N.CreateTruncating(0.5) * momentOfInertia * (angularVelocity * angularVelocity);
+        momentOfInertia * (angularVelocity * angularVelocity) / N.CreateTruncating(2);
 
     /// <summary> Kinetic energy of a rigid body in space spinning at an angular velocity, <c>omega^T * I * omega / 2</c>. </summary>
     /// <param name="inertiaTensor"> Inertia tensor of the body, in the frame of the angular velocity. </param>
@@ -45,7 +45,7 @@ public static class KineticEnergy
     public static N Spinning<N>((N XX, N YY, N ZZ, N XY, N XZ, N YZ) inertiaTensor, (N X, N Y, N Z) angularVelocity)
         where N : INumberBase<N>
         =>
-        N.CreateTruncating(0.5) * GeometricVector3.DotProduct.FromCartesian(angularVelocity, InertiaTensor.Apply(inertiaTensor, angularVelocity));
+        GeometricVector3.DotProduct.FromCartesian(angularVelocity, InertiaTensor.Apply(inertiaTensor, angularVelocity)) / N.CreateTruncating(2);
 
     /// <summary>
     /// Kinetic energy of a body rolling without slipping, <c>m * v^2 / 2 + I * (v / r)^2 / 2</c>: the sum of

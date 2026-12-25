@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798223629655,
+  "lastUpdate": 1798223667254,
   "repoUrl": "https://github.com/jirikostiha/sphysics",
   "entries": {
     "Benchmark.Net": [
@@ -7892,6 +7892,36 @@ window.BENCHMARK_DATA = {
             "value": 14043.447233072917,
             "unit": "ns",
             "range": "± 19.086173735509785"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "committer": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "distinct": true,
+          "id": "36a01fd946c928461c277d3c7e37eefa685b9e33",
+          "message": "product: bump to version 0.19.0-dev",
+          "timestamp": "2026-12-25T19:22:22+01:00",
+          "tree_id": "1492a4282f0bb6060ea832f1ef0e10e185b93b27",
+          "url": "https://github.com/jirikostiha/sphysics/commit/36a01fd946c928461c277d3c7e37eefa685b9e33"
+        },
+        "date": 1798223666884,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "SPhysics.GravitationalForceBenchmark.FromMasses",
+            "value": 14029.490734980656,
+            "unit": "ns",
+            "range": "± 16.772945340394163"
           }
         ]
       }

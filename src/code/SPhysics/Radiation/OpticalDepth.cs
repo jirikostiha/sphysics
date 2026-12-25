@@ -24,4 +24,24 @@ public static class OpticalDepth
         where N : INumberBase<N>
         =>
         N.CreateTruncating(4) / N.CreateTruncating(3) * (Power4.Eval(surfaceTemperature / effectiveTemperature) - N.One);
+
+    /// <summary> Optical depth of a uniform medium along a path, <c>kappa rho s</c>. </summary>
+    /// <remarks> <a href="https://en.wikipedia.org/wiki/Optical_depth">wikipedia</a> </remarks>
+    /// <param name="opacity"> Opacity of the medium, its absorption cross section per mass, zero or above. </param>
+    /// <param name="density"> Density of the medium, zero or above. </param>
+    /// <param name="pathLength"> Length of the path through it, zero or above. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N FromOpacity<N>(N opacity, N density, N pathLength)
+        where N : IMultiplyOperators<N, N, N>
+        =>
+        opacity * density * pathLength;
+
+    /// <summary> Optical depth of a medium that lets a share of the radiation through, <c>-ln T</c>; the inverse of <see cref="Transmittance.FromOpticalDepth{N}"/>. </summary>
+    /// <remarks> <a href="https://en.wikipedia.org/wiki/Optical_depth">wikipedia</a> </remarks>
+    /// <param name="transmittance"> Share of the radiation that passes through, above zero, at most one. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N FromTransmittance<N>(N transmittance)
+        where N : ILogarithmicFunctions<N>
+        =>
+        -N.Log(transmittance);
 }

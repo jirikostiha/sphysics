@@ -31,6 +31,16 @@ public static class KineticEnergy
         =>
         mass * GeometricVector3.DotProduct.FromCartesian(velocity, velocity) / N.CreateTruncating(2);
 
+    /// <summary> Mean kinetic energy of the linear motion of a gas particle, <c>3/2 k T</c>. </summary>
+    /// <remarks> <a href="https://en.wikipedia.org/wiki/Kinetic_theory_of_gases">wikipedia</a> </remarks>
+    /// <param name="temperature"> Temperature of the gas, zero or above. </param>
+    /// <param name="boltzmannConstant"> Boltzmann constant, in the real world <see cref="BoltzmannConstant.Value"/>. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N FromTemperature<N>(N temperature, N boltzmannConstant)
+        where N : INumberBase<N>
+        =>
+        N.CreateTruncating(3) * boltzmannConstant * temperature / N.CreateTruncating(2);
+
     /// <summary>Kinetic energy of spinning motion.</summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static N Spinning<N>(N momentOfInertia, N angularVelocity)

@@ -69,6 +69,31 @@ public static class Velocity
         =>
         N.Sqrt((N.One + N.One) * boltzmannConstant * temperature / particleMass);
 
+    /// <summary> Mean speed of the particles of a gas with the Maxwell-Boltzmann distribution, <c>sqrt(8 k T / (pi m))</c>. </summary>
+    /// <remarks> <a href="https://en.wikipedia.org/wiki/Maxwell%E2%80%93Boltzmann_distribution">wikipedia</a> </remarks>
+    /// <param name="temperature"> Temperature of the gas, zero or above. </param>
+    /// <param name="particleMass"> Mass of one particle, above zero. </param>
+    /// <param name="boltzmannConstant"> Boltzmann constant, in the real world <see cref="BoltzmannConstant.Value"/>. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N MeanThermal<N>(N temperature, N particleMass, N boltzmannConstant)
+        where N : IRootFunctions<N>
+        =>
+        N.Sqrt(N.CreateTruncating(8) * boltzmannConstant * temperature / (N.Pi * particleMass));
+
+    /// <summary> Root mean square speed of the particles of a gas, <c>sqrt(3 k T / m)</c>, the speed of their mean kinetic energy. </summary>
+    /// <remarks>
+    /// The mean kinetic energy is <see cref="KineticEnergy.FromTemperature{N}"/>.
+    /// <a href="https://en.wikipedia.org/wiki/Maxwell%E2%80%93Boltzmann_distribution">wikipedia</a>
+    /// </remarks>
+    /// <param name="temperature"> Temperature of the gas, zero or above. </param>
+    /// <param name="particleMass"> Mass of one particle, above zero. </param>
+    /// <param name="boltzmannConstant"> Boltzmann constant, in the real world <see cref="BoltzmannConstant.Value"/>. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N RootMeanSquare<N>(N temperature, N particleMass, N boltzmannConstant)
+        where N : IRootFunctions<N>
+        =>
+        N.Sqrt(N.CreateTruncating(3) * boltzmannConstant * temperature / particleMass);
+
     /// <summary> Average velocity over a distance travelled in a time span. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static N Average<N>(N distance, N time)

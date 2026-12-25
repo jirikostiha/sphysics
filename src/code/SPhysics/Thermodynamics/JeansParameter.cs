@@ -22,4 +22,18 @@ public static class JeansParameter
         N ratio = escapeVelocity / mostProbableSpeed;
         return ratio * ratio;
     }
+
+    /// <summary> Jeans escape parameter from the mass of the body, <c>G M m / (k T r)</c>, the same value as <see cref="FromVelocities{N}"/>. </summary>
+    /// <remarks> <a href="https://en.wikipedia.org/wiki/Jeans_escape">wikipedia</a> </remarks>
+    /// <param name="mass"> Mass of the body, zero or above. </param>
+    /// <param name="distance"> Distance of the exobase from the centre of the body, above zero. </param>
+    /// <param name="temperature"> Temperature of the gas at the exobase, above zero. </param>
+    /// <param name="particleMass"> Mass of one particle, zero or above. </param>
+    /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
+    /// <param name="boltzmannConstant"> Boltzmann constant, in the real world <see cref="BoltzmannConstant.Value"/>. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N FromMass<N>(N mass, N distance, N temperature, N particleMass, N gravitationalConstant, N boltzmannConstant)
+        where N : IMultiplyOperators<N, N, N>, IDivisionOperators<N, N, N>
+        =>
+        gravitationalConstant * mass / distance * (particleMass / (boltzmannConstant * temperature));
 }

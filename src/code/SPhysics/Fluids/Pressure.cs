@@ -1,6 +1,7 @@
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using SPhysics.Mechanics;
+using SPhysics.Thermodynamics;
 
 namespace SPhysics.Fluids;
 
@@ -62,4 +63,37 @@ public static class Pressure
         where N : IMultiplyOperators<N, N, N>, IDivisionOperators<N, N, N>
         =>
         amountOfSubstance * avogadroConstant * boltzmannConstant * temperature / volume;
+
+    /// <summary> Pressure at a height in an atmosphere of one temperature, the barometric formula <c>p_0 e^(-h / H)</c>. </summary>
+    /// <remarks>
+    /// Holds for an ideal gas in a uniform gravity.
+    /// <a href="https://en.wikipedia.org/wiki/Barometric_formula">wikipedia</a>
+    /// </remarks>
+    /// <param name="surfacePressure"> Pressure at the height zero. </param>
+    /// <param name="height"> Height above the surface. </param>
+    /// <param name="scaleHeight"> Scale height of the atmosphere, above zero, see <see cref="ScaleHeight.FromTemperature{N}"/>. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N Barometric<N>(N surfacePressure, N height, N scaleHeight)
+        where N : IExponentialFunctions<N>
+        =>
+        surfacePressure * N.Exp(-height / scaleHeight);
+
+    /// <summary>
+    /// Pressure at a height in an atmosphere whose temperature falls evenly with height, the barometric formula
+    /// <c>p_0 (1 - Gamma h / T_0)^(T_0 / (Gamma H))</c>.
+    /// </summary>
+    /// <remarks>
+    /// Holds for an ideal gas in a uniform gravity, up to the height where the temperature would fall to zero.
+    /// <a href="https://en.wikipedia.org/wiki/Barometric_formula">wikipedia</a>
+    /// </remarks>
+    /// <param name="surfacePressure"> Pressure at the height zero. </param>
+    /// <param name="height"> Height above the surface, at most <c>T_0 / Gamma</c>. </param>
+    /// <param name="scaleHeight"> Scale height at the surface temperature, above zero, see <see cref="ScaleHeight.FromTemperature{N}"/>. </param>
+    /// <param name="surfaceTemperature"> Temperature at the height zero, above zero. </param>
+    /// <param name="lapseRate"> Fall of the temperature with height, not zero, see <see cref="LapseRate"/>. </param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N Barometric<N>(N surfacePressure, N height, N scaleHeight, N surfaceTemperature, N lapseRate)
+        where N : IPowerFunctions<N>
+        =>
+        surfacePressure * N.Pow(N.One - (lapseRate * height / surfaceTemperature), surfaceTemperature / (lapseRate * scaleHeight));
 }

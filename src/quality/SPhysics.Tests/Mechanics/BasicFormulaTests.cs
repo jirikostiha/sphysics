@@ -196,4 +196,18 @@ public class BasicFormulaTests
     [Fact]
     public void ReducedMassOfTheSunAndTheEarthFitsFloat()
         => Assert.Equal(1.0, ReducedMass.FromMasses(1.989e30f, 5.972e24f) / 5.972e24, 5);
+
+    [Fact]
+    public void FromGravitationInvertsTheForceOfEitherSign()
+    {
+        const double sun = 1.989e30, earth = 5.972e24, distance = 1.496e11, g = GravitationalConstant.Value;
+        double force = SPhysics.Gravitation.GravitationalForce.FromMasses(sun, earth, distance);
+
+        Assert.True(force < 0.0);
+        Assert.Equal(1.0, Distance.FromGravitation(sun, earth, force, g) / distance, 12);
+        Assert.Equal(1.0, Distance.FromGravitation(sun, earth, -force, g) / distance, 12);
+        Assert.Equal(1.0, Mass.FromGravitation(force, distance, earth, g) / sun, 12);
+        Assert.Equal(1.0, Distance.FromGravitation((float)sun, (float)earth, (float)force, (float)g) / distance, 5);
+        Assert.Equal(1.0, Mass.FromGravitation((float)force, (float)distance, (float)earth, (float)g) / sun, 5);
+    }
 }

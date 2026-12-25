@@ -11,11 +11,17 @@ public static class Distance
     public const string DefaultSymbol = "d";
     public const string Dimension = Length.Dimension;
 
+    /// <summary> Distance of two bodies that attract each other by the given gravitational force, <c>sqrt(G * m1 * m2 / |F|)</c>. </summary>
+    /// <param name="mass1"> Mass of body 1. </param>
+    /// <param name="mass2"> Mass of body 2. </param>
+    /// <param name="force"> Force between the bodies, of either sign; <see cref="Gravitation.GravitationalForce"/> gives a negative one. </param>
+    /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static N FromGravitation<N>(N mass1, N mass2, N force, N gravitationalConstant)
         where N : IRootFunctions<N>
         =>
-        N.Sqrt(gravitationalConstant * mass1 * mass2 / force);
+        // divided before the second mass, the product of the masses alone would leave float
+        N.Sqrt(gravitationalConstant * mass1 / N.Abs(force) * mass2);
 
     /// <summary> Distance travelled at a constant velocity over a time span. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

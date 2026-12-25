@@ -32,7 +32,7 @@ public static class HyperbolicAnomaly
 
         for (int i = 0; i < MaxIterations; i++)
         {
-            N next = anomaly - (eccentricity * N.Sinh(anomaly) - anomaly - mean) / (eccentricity * N.Cosh(anomaly) - N.One);
+            N next = anomaly - (MeanAnomaly.FromHyperbolicAnomaly(anomaly, eccentricity) - mean) / MeanAnomaly.RateByHyperbolicAnomaly(anomaly, eccentricity);
             if (!(next < anomaly))
             {
                 break;

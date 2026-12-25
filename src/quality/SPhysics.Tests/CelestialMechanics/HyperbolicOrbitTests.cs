@@ -89,4 +89,23 @@ public class HyperbolicOrbitTests
     [Fact]
     public void MeanMotionOfAHyperbolaUsesTheMagnitudeOfTheSemiMajorAxis()
         => Assert.Equal(MeanMotion.FromSemiMajorAxis(1.0, 2.0, 4.0, 1.5), MeanMotion.FromSemiMajorAxis(1.0, 2.0, -4.0, 1.5), 15);
+
+    [Theory]
+    [InlineData(1e-6)]
+    [InlineData(1e-10)]
+    [InlineData(1e-14)]
+    public void HyperbolicAnomalyKeepsThePrecisionNextToThePericenterOfAnAlmostParabolicOrbit(double excess)
+    {
+        double eccentricity = 1.0 + excess;
+        excess = eccentricity - 1.0; // as the number holds it
+        foreach (double anomaly in new[] { 1e-6, 1e-5, 1e-4, 1e-3, 0.01 })
+        {
+            // M = (e - 1) * H + e * (H^3 / 6 + H^5 / 120 + H^7 / 5040)
+            double square = anomaly * anomaly;
+            double mean = anomaly * (excess + eccentricity * square / 6.0 * (1.0 + square / 20.0 * (1.0 + square / 42.0)));
+
+            Assert.Equal(1.0, MeanAnomaly.FromHyperbolicAnomaly(anomaly, eccentricity) / mean, 13);
+            Assert.Equal(1.0, HyperbolicAnomaly.FromMeanAnomaly(mean, eccentricity) / anomaly, 13);
+        }
+    }
 }

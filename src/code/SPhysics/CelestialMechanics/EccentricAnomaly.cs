@@ -29,8 +29,7 @@ public static class EccentricAnomaly
         N anomaly = reduced + N.CreateTruncating(0.85) * eccentricity * N.CopySign(N.One, reduced);
         for (int i = 0; i < MaxIterations; i++)
         {
-            (N sin, N cos) = N.SinCos(anomaly);
-            N next = anomaly - (anomaly - eccentricity * sin - reduced) / (N.One - eccentricity * cos);
+            N next = anomaly - (MeanAnomaly.FromEccentricAnomaly(anomaly, eccentricity) - reduced) / MeanAnomaly.RateByEccentricAnomaly(anomaly, eccentricity);
             if (next == anomaly)
             {
                 break;

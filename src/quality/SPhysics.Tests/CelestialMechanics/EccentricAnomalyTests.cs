@@ -80,4 +80,23 @@ public class EccentricAnomalyTests
 
         Assert.Equal(1.0, EccentricAnomaly.FromMeanAnomaly(meanAnomaly, eccentricity) / (meanAnomaly / (1.0 - eccentricity)), 3);
     }
+
+    [Theory]
+    [InlineData(1e-6)]
+    [InlineData(1e-10)]
+    [InlineData(1e-14)]
+    public void KeepsThePrecisionNextToThePericenterOfAnAlmostParabolicOrbit(double deficit)
+    {
+        double eccentricity = 1.0 - deficit;
+        deficit = 1.0 - eccentricity; // as the number holds it
+        foreach (double anomaly in new[] { 1e-6, 1e-5, 1e-4, 1e-3, 0.01 })
+        {
+            // M = (1 - e) * E + e * (E^3 / 6 - E^5 / 120 + E^7 / 5040)
+            double square = anomaly * anomaly;
+            double mean = anomaly * (deficit + eccentricity * square / 6.0 * (1.0 - square / 20.0 * (1.0 - square / 42.0)));
+
+            Assert.Equal(1.0, MeanAnomaly.FromEccentricAnomaly(anomaly, eccentricity) / mean, 13);
+            Assert.Equal(1.0, EccentricAnomaly.FromMeanAnomaly(mean, eccentricity) / anomaly, 13);
+        }
+    }
 }

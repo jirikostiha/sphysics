@@ -13,9 +13,9 @@ A namespace is an area of physics; a quantity lives in exactly one of them.
 - **`SPhysics.Mechanics.Collisions`**: Elastic and inelastic collisions, restitution and bounces off balls, segments, planes, boxes and triangles.
 - **`SPhysics.Gravitation`**: Newtonian gravity: gravity, gravitational force, intensity, potential and energy.
 - **`SPhysics.CelestialMechanics`**: Orbits on every conic: anomalies (mean, eccentric, true, hyperbolic, parabolic, universal), orbital elements and state vectors, propagation, apsides, orbital period, velocity and energy, flybys, Hill sphere, sphere of influence, Roche limit, binary mass function and tidal locking.
-- **`SPhysics.Fluids`**: Pressure, drag, buoyancy and the Reynolds number.
-- **`SPhysics.Thermodynamics`**: Temperature, amount of substance, heat and thermal radiation.
-- **`SPhysics.Radiation`**: Absorbed dose and luminous intensity.
+- **`SPhysics.Fluids`**: Pressure, drag, buoyancy, the Reynolds number and the speed of sound.
+- **`SPhysics.Thermodynamics`**: Temperature, amount of substance, heat, thermal radiation, phase changes, gas kinetics and atmospheres.
+- **`SPhysics.Radiation`**: Absorbed dose, irradiance, luminous intensity, optical depth and transmittance.
 - **`SPhysics.Electromagnetism`**: Electric current.
 - **`SPhysics.Simulation`**: Batch kernels over many bodies: N-body gravity and irradiance, velocity Verlet integration.
 

@@ -41,14 +41,14 @@ giving call sites like `GravitationalForce.FromMasses(m1, m2, r)` or
 
 | Namespace | Types |
 | --- | --- |
-| `SPhysics` | constants `GravitationalConstant`, `SpeedOfLight`, `PlanckConstant`, `BoltzmannConstant`, `AvogadroConstant`, `WienConstant`; bodies as members of the SMath shapes: `Circle.Region`, `Ellipse.Region`, `Rectangle.Region`, `Square.Region`, `Triangle.Region`, `Sphere.Region`, `SphericalShell.Region`, `Ellipsoid.Region`, `Cuboid.Region`, `Cube.Region`, `Cylinder.Region`, `Cone.Region`, `Torus.Region` |
+| `SPhysics` | constants `GravitationalConstant`, `SpeedOfLight`, `PlanckConstant`, `BoltzmannConstant`, `AvogadroConstant`, `MolarGasConstant`, `WienConstant`; bodies as members of the SMath shapes: `Circle.Region`, `Ellipse.Region`, `Rectangle.Region`, `Square.Region`, `Triangle.Region`, `Sphere.Region`, `SphericalShell.Region`, `Ellipsoid.Region`, `Cuboid.Region`, `Cube.Region`, `Cylinder.Region`, `Cone.Region`, `Torus.Region` |
 | `SPhysics.Mechanics` | `Length`, `Mass`, `Time`, `Distance`, `Velocity`, `Acceleration`, `Jerk`, `PlaneAngle`, `SolidAngle`, `Frequency`, `AngularVelocity`, `AngularAcceleration`, `Force`, `FrictionForce`, `Momentum`, `Impulse`, `AngularMomentum`, `Torque`, `Precession`, `Work`, `Power`, `Energy`, `KineticEnergy`, `PotentialEnergy`, `Density`, `Volume`, `CenterOfMass`, `CenterOfGravity`, `MomentOfInertia`, `InertiaTensor`, `RadiusOfGyration`, `ReducedMass` |
 | `SPhysics.Mechanics.Collisions` | `ElasticCollision`, `InelasticCollision`, `Restitution`, `Bounce` |
 | `SPhysics.Gravitation` | `Gravity`, `GravitationalForce`, `GravitationalIntensity`, `GravitationalPotential`, `GravitationalEnergy` |
 | `SPhysics.CelestialMechanics` | `Barycenter`, `EscapeVelocity`, `MeanAnomaly`, `MeanMotion`, `OrbitalEccentricity`, `OrbitalPeriod`, `SemiMajorAxis`, `TrueAnomaly`, `OrbitalVelocity`, `HillSphere`, `SphereOfInfluence`, `RocheLimit`, `EccentricAnomaly`, `OrbitalStateVectors`, `MeanLongitude`, `OrbitalElements`, `SpecificOrbitalEnergy`, `SpecificAngularMomentum`, `Apsis`, `SemiLatusRectum`, `OrbitalRadius`, `FlightPathAngle`, `EccentricityVector`, `TimeOfFlight`, `MassFunction`, `TidalLockingTime`, `HyperbolicAnomaly`, `ParabolicAnomaly`, `ExcessVelocity`, `CharacteristicEnergy`, `TurnAngle`, `ImpactParameter`, `UniversalAnomaly`, `LagrangeCoefficients`, `DeltaV`, `LagrangePoint`, `JacobiConstant` |
-| `SPhysics.Fluids` | `Pressure`, `DragForce`, `BuoyantForce`, `ReynoldsNumber`; the fluid members of mechanics stay on their quantity, `Velocity.Terminal`, `Velocity.Torricelli` |
-| `SPhysics.Thermodynamics` | `Temperature`, `AmountOfSubstance`, `Heat`, `ThermalRadiation` |
-| `SPhysics.Radiation` | `AbsorbedDose`, `Irradiance`, `LuminousIntensity` |
+| `SPhysics.Fluids` | `Pressure`, `DragForce`, `BuoyantForce`, `ReynoldsNumber`, `SpeedOfSound`; the fluid members of mechanics stay on their quantity, `Velocity.Terminal`, `Velocity.Torricelli` |
+| `SPhysics.Thermodynamics` | `Temperature`, `AmountOfSubstance`, `NumberDensity`, `MeanFreePath`, `Heat`, `ThermalRadiation`, `BoilingPoint`, `MeltingPoint`, `VaporPressure`, `ScaleHeight`, `LapseRate`, `JeansParameter`, `JeansEscape` |
+| `SPhysics.Radiation` | `AbsorbedDose`, `Irradiance`, `LuminousIntensity`, `OpticalDepth`, `Transmittance` |
 | `SPhysics.Electromagnetism` | `ElectricCurrent` |
 | `SPhysics.Simulation` | `NBodyGravity`, `NBodyIrradiance`, `VelocityVerlet` |
 

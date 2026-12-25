@@ -280,14 +280,17 @@ public static class SphereRegionPhysics
     }
 
     /// <summary> Drag coefficients of a ball in real world, the input of <see cref="DragForce.InFluid{N}"/>. </summary>
-    /// <remarks><a href="https://en.wikipedia.org/wiki/Drag_coefficient">wikipedia</a></remarks>
+    /// <remarks>
+    /// <a href="https://en.wikipedia.org/wiki/Drag_coefficient">wikipedia</a>, whose 0.47 of the rough sphere is 0.40 in its source,
+    /// <a href="https://web.archive.org/web/20070715171817/http://aerodyn.org/Drag/tables.html">the table of shapes</a>.
+    /// </remarks>
     public readonly struct DragCoefficients
     {
         /// <summary> Smooth sphere at the Reynolds number 10^6. </summary>
         public double Smooth => 0.1;
 
         /// <summary> Rough sphere at the Reynolds number 10^6. </summary>
-        public double Rough => 0.47;
+        public double Rough => 0.4;
     }
 
     /// <summary> Equilibrium temperature of a fast rotating ball under the radiation of a distant source. </summary>

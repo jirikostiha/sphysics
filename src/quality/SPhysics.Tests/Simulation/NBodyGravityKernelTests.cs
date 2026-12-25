@@ -368,4 +368,41 @@ public class NBodyGravityKernelTests
 
     internal static double[] Values(Random random, int n)
         => Enumerable.Range(0, n).Select(_ => (random.NextDouble() * 200) - 100).ToArray();
+
+    [Theory]
+    [InlineData(3)]
+    [InlineData(40)] // whole vectors too
+    public void BodiesAtTheSamePlaceDoNotPullOnEachOtherWithoutSoftening(int n)
+    {
+        // the first two bodies share a place, so the others pull both the same and the pair adds nothing
+        var random = new Random(3);
+        var (x, y, z) = (Values(random, n), Values(random, n), Values(random, n));
+        (x[1], y[1], z[1]) = (x[0], y[0], z[0]);
+        var masses = Enumerable.Repeat(2.0, n).ToArray();
+        var constants = Enumerable.Repeat(1.0, n).ToArray();
+        var (ax, ay, az) = (new double[n], new double[n], new double[n]);
+
+        void AssertPairAgrees()
+        {
+            Assert.All(ax.Concat(ay).Concat(az), a => Assert.True(double.IsFinite(a)));
+            Assert.Equal(ax[0], ax[1], 9);
+            Assert.Equal(ay[0], ay[1], 9);
+            Assert.Equal(az[0], az[1], 9);
+        }
+
+        NBodyGravity.Soa.ComputeAccelerations<double>(x, y, masses, constants, 0.0, ax, ay);
+        AssertPairAgrees();
+        NBodyGravity.Soa.ComputeAccelerations<double>(x, y, z, masses, constants, 0.0, ax, ay, az);
+        AssertPairAgrees();
+        NBodyGravity.Soa.ComputeAccelerations<double>(x, y, z, masses, constants, 0.0, .., ax, ay, az);
+        AssertPairAgrees();
+
+        var planar = new (double X, double Y)[n];
+        NBodyGravity.Scalar.ComputeAccelerations<double>(x.Zip(y).ToArray(), masses, constants, 0.0, planar);
+        Assert.All(planar, a => Assert.True(double.IsFinite(a.X) && double.IsFinite(a.Y)));
+
+        var spatial = new (double X, double Y, double Z)[n];
+        NBodyGravity.Scalar.ComputeAccelerations<double>(Spatial(x, y, z), masses, constants, 0.0, spatial);
+        Assert.All(spatial, a => Assert.True(double.IsFinite(a.X) && double.IsFinite(a.Y) && double.IsFinite(a.Z)));
+    }
 }

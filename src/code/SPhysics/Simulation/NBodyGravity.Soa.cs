@@ -456,6 +456,6 @@ public static partial class NBodyGravity
         where N : IRootFunctions<N>
     {
         var invR = Vector<N>.One / Vector.SquareRoot(distanceSquared);
-        return invR * invR * invR;
+        return Vector.ConditionalSelect(Vector.Equals(distanceSquared, Vector<N>.Zero), Vector<N>.Zero, invR * invR * invR);
     }
 }

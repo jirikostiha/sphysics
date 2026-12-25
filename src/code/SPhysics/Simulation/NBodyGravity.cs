@@ -11,6 +11,7 @@ namespace SPhysics.Simulation;
 /// The overloads over tuples copy the components into separate spans and run the vectorized kernel of <see cref="Soa"/>;
 /// the copies cost O(n) against the O(n^2) pairs.
 /// </para>
+/// <para> Two bodies at the same place without softening do not pull on each other, as the direction is undefined there. </para>
 /// <para>
 /// <b>Cutoff.</b> The overloads with a cutoff skip every pair of bodies farther apart than it: neither pulls on the
 /// other. The distance compared is the plain one, r, not the softened one, and a pair exactly at the cutoff still

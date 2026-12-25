@@ -328,8 +328,7 @@ public static partial class NBodyGravity
     private static N SourceFactor<N>(N r2, N g, N mass, N soft2, Cutoff<N> cutoff)
         where N : IRootFunctions<N>
     {
-        N r2s = r2 + soft2;
-        return cutoff.Skips(r2) || N.IsZero(r2s) ? N.Zero : g * mass * InverseCube(r2s);
+        return cutoff.Skips(r2) ? N.Zero : g * mass * InverseCube(r2 + soft2);
     }
 
     // z, the z of the sources and az are read only when spatial
@@ -461,14 +460,12 @@ public static partial class NBodyGravity
         return i;
     }
 
-    // 1 / r^3 from the softened squared distance, zero in a lane the scalar loop skips: beyond the cutoff, or on an
-    // unsoftened source, where 1 / 0 would turn the pull into NaN
+    // 1 / r^3 from the softened squared distance, zero in a lane the scalar loop skips
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static Vector<N> SourceInverseCube<N>(Vector<N> r2, Vector<N> soft2, Vector<N> cutoff2, bool limited)
         where N : IRootFunctions<N>
     {
-        var r2s = r2 + soft2;
-        var invR3 = Vector.ConditionalSelect(Vector.Equals(r2s, Vector<N>.Zero), Vector<N>.Zero, InverseCube(r2s));
+        var invR3 = InverseCube(r2 + soft2);
         return limited ? Vector.ConditionalSelect(Vector.LessThanOrEqual(r2, cutoff2), invR3, Vector<N>.Zero) : invR3;
     }
 }

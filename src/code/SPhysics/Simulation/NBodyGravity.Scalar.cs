@@ -152,11 +152,15 @@ public static partial class NBodyGravity
         }
     }
 
-    // 1 / r^3 from the softened squared distance
+    // 1 / r^3 from the softened squared distance; 0 for two bodies at the same place without softening, which pull in no
+    // direction and would turn into NaN
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static N InverseCube<N>(N distanceSquared)
         where N : IRootFunctions<N>
     {
+        if (N.IsZero(distanceSquared))
+            return N.Zero;
+
         N invR = N.One / N.Sqrt(distanceSquared);
         return invR * invR * invR;
     }

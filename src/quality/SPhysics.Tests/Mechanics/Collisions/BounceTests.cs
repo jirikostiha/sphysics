@@ -443,4 +443,33 @@ public class BounceTests
         Assert.Equal(expected.X, actual.X, Precision);
         Assert.Equal(expected.Y, actual.Y, Precision);
     }
+
+    [Fact]
+    public void OffASlantedSegmentACentreOnItBouncesAlongTheNormal()
+    {
+        var (start, end) = ((X: 0.1, Y: 0.2), (X: 3.4, Y: 1.9));
+        double length = Math.Sqrt(3.3 * 3.3 + 1.7 * 1.7);
+        var (nx, ny) = (-1.7 / length, 3.3 / length);
+        for (double share = 0.05; share < 1.0; share += 0.05)
+        {
+            var position = (X: start.X + 3.3 * share, Y: start.Y + 1.7 * share);
+
+            var result = Bounce.OffSegment(position, (-nx, -ny), 0.5, start, end, 1.0, 0.0);
+
+            Assert.NotNull(result);
+            double height = (result.Value.Position.X - position.X) * nx + (result.Value.Position.Y - position.Y) * ny;
+            Assert.Equal(0.5, Math.Abs(height), Precision);
+            AssertClose((position.X + nx * height, position.Y + ny * height), result.Value.Position);
+        }
+    }
+
+    [Fact]
+    public void OffSegmentWithTheCentreOnItLeavesOnTheSideItCameFrom()
+    {
+        var result = Bounce.OffSegment((1.0, 0.0), (0.5, -2.0), 1.0, (0.0, 0.0), (4.0, 0.0), 1.0, 0.0);
+
+        Assert.NotNull(result);
+        AssertClose((1.0, 1.0), result.Value.Position);
+        AssertClose((0.5, 2.0), result.Value.Velocity);
+    }
 }

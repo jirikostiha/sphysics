@@ -200,4 +200,21 @@ public class Bounce3DTests
         Assert.Equal(expected.Y, actual.Y, Precision);
         Assert.Equal(expected.Z, actual.Z, Precision);
     }
+
+    [Fact]
+    public void OffASlantedSegmentACentreAlmostOnItIsPushedSquareToIt()
+    {
+        var (start, end) = ((X: 0.1, Y: 0.2, Z: 0.3), (X: 3.4, Y: 1.9, Z: 2.2));
+        for (double share = 0.05; share < 1.0; share += 0.05)
+        {
+            var position = (X: start.X + 3.3 * share, Y: start.Y + 1.7 * share, Z: start.Z + 1.9 * share + 1e-15);
+
+            var result = Bounce.OffSegment(position, (0.0, 0.0, 0.0), 0.5, start, end, 1.0, 0.0);
+            if (result is not { } bounce)
+                continue; // rounded onto the segment itself, where no side is defined
+
+            double along = (bounce.Position.X - position.X) * 3.3 + (bounce.Position.Y - position.Y) * 1.7 + (bounce.Position.Z - position.Z) * 1.9;
+            Assert.Equal(0.0, along, 12);
+        }
+    }
 }

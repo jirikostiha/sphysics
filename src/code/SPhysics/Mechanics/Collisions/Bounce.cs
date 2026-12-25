@@ -75,7 +75,7 @@ public static class Bounce
     }
 
     /// <summary> Bounces a body off a line segment, a wall of no thickness at any angle. </summary>
-    /// <remarks> Null also when the body's centre lies on the segment, as the side to push it to is then undefined. </remarks>
+    /// <remarks> A body whose centre lies on the segment leaves on the side it came from. </remarks>
     /// <typeparam name="N"> Number type. </typeparam>
     /// <param name="position"> Body position. </param>
     /// <param name="velocity"> Body velocity. </param>
@@ -89,8 +89,28 @@ public static class Bounce
         (N X, N Y) start, (N X, N Y) end, N restitution, N restingSpeed)
         where N : INumber<N>, IRootFunctions<N>
     {
-        // the segment touches the body at its nearest point, which acts as a point obstacle
-        return OffBall(position, velocity, radius, Line.Segment.And.Point.ClosestPoint.FromPoints(start, end, position), N.Zero, restitution, restingSpeed);
+        ThrowIfInvalidSurface(restitution, restingSpeed);
+        var direction = GeometricVector2.Direction.FromCartesian(start, end);
+        var offset = GeometricVector2.Direction.FromCartesian(start, position);
+        N along = GeometricVector2.DotProduct.FromCartesian(direction, offset);
+        N lengthSquared = GeometricVector2.DotProduct.FromCartesian(direction, direction);
+
+        // beside the segment, its nearer end acts as a point obstacle
+        if (!(along > N.Zero && along < lengthSquared))
+            return OffBall(position, velocity, radius, along > N.Zero ? end : start, N.Zero, restitution, restingSpeed);
+
+        // along the normal of the segment, as the direction from the nearest point is lost to rounding for a centre on the segment
+        N length = N.Sqrt(lengthSquared);
+        var unit = (X: -direction.Y / length, Y: direction.X / length);
+        N height = GeometricVector2.DotProduct.FromCartesian(offset, unit);
+        if (N.Abs(height) >= radius)
+            return null;
+
+        // below it the body leaves downwards; on the segment itself, on the side it came from
+        if (height < N.Zero || (height == N.Zero && GeometricVector2.DotProduct.FromCartesian(velocity, unit) > N.Zero))
+            unit = (-unit.X, -unit.Y);
+
+        return Respond(position, velocity, unit, radius - N.Abs(height), restitution, restingSpeed);
     }
 
     /// <summary> Bounces a body off a line segment in space, a rod of no thickness. </summary>
@@ -108,8 +128,26 @@ public static class Bounce
         (N X, N Y, N Z) start, (N X, N Y, N Z) end, N restitution, N restingSpeed)
         where N : INumber<N>, IRootFunctions<N>
     {
-        // the segment touches the body at its nearest point, which acts as a point obstacle
-        return OffBall(position, velocity, radius, Line3.Segment.And.Point.ClosestPoint.FromPoints(start, end, position), N.Zero, restitution, restingSpeed);
+        ThrowIfInvalidSurface(restitution, restingSpeed);
+        var direction = GeometricVector3.Direction.FromCartesian(start, end);
+        var offset = GeometricVector3.Direction.FromCartesian(start, position);
+        N along = GeometricVector3.DotProduct.FromCartesian(direction, offset);
+        N lengthSquared = GeometricVector3.DotProduct.FromCartesian(direction, direction);
+
+        // beside the segment, its nearer end acts as a point obstacle
+        if (!(along > N.Zero && along < lengthSquared))
+            return OffBall(position, velocity, radius, along > N.Zero ? end : start, N.Zero, restitution, restingSpeed);
+
+        // from the nearest point, turned square to the segment, as rounding tilts it for a centre almost on the segment
+        N share = along / lengthSquared;
+        var away = (X: offset.X - direction.X * share, Y: offset.Y - direction.Y * share, Z: offset.Z - direction.Z * share);
+        N tilt = GeometricVector3.DotProduct.FromCartesian(away, direction) / lengthSquared;
+        away = (away.X - direction.X * tilt, away.Y - direction.Y * tilt, away.Z - direction.Z * tilt);
+        N distance = GeometricVector3.Magnitude.FromCartesian(away);
+        if (distance >= radius || distance <= N.Zero)
+            return null;
+
+        return Respond(position, velocity, (away.X / distance, away.Y / distance, away.Z / distance), radius - distance, restitution, restingSpeed);
     }
 
     /// <summary> Bounces a body off a half-plane: the line through <paramref name="point"/> is its edge and everything behind it is solid. </summary>

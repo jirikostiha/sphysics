@@ -21,9 +21,13 @@ public static class OrbitalEccentricity
     /// <param name="inverseSquare"> Constant of the inverse square force, <c>G * m1 * m2</c> for gravity. </param>
     public static N FromOrbitalEnergy<N>(N reducedMass, N totalOrbitalEnergy, N angularMomentum, N inverseSquare)
         where N : IRootFunctions<N>, INumber<N>
-        =>
-        N.Sqrt(N.Max(N.Zero, N.One + N.CreateTruncating(2) * totalOrbitalEnergy * (angularMomentum * angularMomentum)
+    {
+        if (NarrowFloat.Is<N>())
+            return N.CreateTruncating(FromOrbitalEnergy(double.CreateTruncating(reducedMass), double.CreateTruncating(totalOrbitalEnergy), double.CreateTruncating(angularMomentum), double.CreateTruncating(inverseSquare)));
+
+        return N.Sqrt(N.Max(N.Zero, N.One + N.CreateTruncating(2) * totalOrbitalEnergy * (angularMomentum * angularMomentum)
             / (reducedMass * (inverseSquare * inverseSquare))));
+    }
 
     /// <summary> Eccentricity of an elliptic orbit from its apsides, <c>(r_a - r_p) / (r_a + r_p)</c>. </summary>
     /// <remarks> The inverse of <see cref="Apsis.Pericenter{N}"/> and <see cref="Apsis.Apocenter{N}"/>. </remarks>

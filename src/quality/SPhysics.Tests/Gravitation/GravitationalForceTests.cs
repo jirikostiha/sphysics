@@ -88,4 +88,18 @@ public class GravitationalForceTests
     {
         Assert.Equal(GravitationalForce.FromMasses(2.0, 3.0, 4.0, GravitationalConstant.Value), GravitationalForce.FromMasses(2.0, 3.0, 4.0));
     }
+
+    [Fact]
+    public void ForceAndEnergyOfTheSunAndTheEarthFitFloat()
+    {
+        const float sun = 1.989e30f, earth = 5.972e24f, distance = 1.496e11f;
+        double force = GravitationalForce.FromMasses((double)sun, earth, distance);
+
+        Assert.Equal(1.0, GravitationalForce.FromMasses(sun, earth, distance) / force, 5);
+        Assert.Equal(1.0, GravitationalEnergy.FromMasses(sun, earth, distance) / GravitationalEnergy.FromMasses((double)sun, earth, distance), 5);
+
+        var (fx, fy) = GravitationalForce.FromBodies<float>([(0f, 0f), (distance, 0f)], [earth, sun], 0, (float)GravitationalConstant.Value);
+        Assert.Equal(1.0, fx / -force, 5);
+        Assert.Equal(0f, fy);
+    }
 }

@@ -192,4 +192,8 @@ public class BasicFormulaTests
         // A metre long pendulum on the Earth swings in about 2 s
         Assert.Equal(2.006, Time.FromFrequency(Frequency.Pendulum(1.0, 9.81)), 3);
     }
+
+    [Fact]
+    public void ReducedMassOfTheSunAndTheEarthFitsFloat()
+        => Assert.Equal(1.0, ReducedMass.FromMasses(1.989e30f, 5.972e24f) / 5.972e24, 5);
 }

@@ -24,7 +24,7 @@ public static class GravitationalEnergy
     public static N FromMasses<N>(N mass1, N mass2, N distance)
         where N : INumberBase<N>
         =>
-        N.CreateTruncating(-GravitationalConstant.Value) * mass1 * mass2 / distance;
+        FromMasses(mass1, mass2, distance, N.CreateTruncating(GravitationalConstant.Value));
 
     /// <summary>Evaluate gravitational energy of two bodies.</summary>
     /// <typeparam name="N"> Number type </typeparam>
@@ -34,9 +34,13 @@ public static class GravitationalEnergy
     /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static N FromMasses<N>(N mass1, N mass2, N distance, N gravitationalConstant)
-        where N : IMultiplyOperators<N, N, N>, IDivisionOperators<N, N, N>, IUnaryNegationOperators<N, N>
-        =>
-        -gravitationalConstant * mass1 * mass2 / distance;
+        where N : INumberBase<N>
+    {
+        if (NarrowFloat.Is<N>())
+            return N.CreateTruncating(FromMasses(double.CreateTruncating(mass1), double.CreateTruncating(mass2), double.CreateTruncating(distance), double.CreateTruncating(gravitationalConstant)));
+
+        return -gravitationalConstant * mass1 * mass2 / distance;
+    }
 
     /// <summary>
     /// Softened gravitational energy of two bodies, <c>-G * m1 * m2 / sqrt(r^2 + softening^2)</c>, the energy of the

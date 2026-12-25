@@ -19,7 +19,7 @@ public static class GravitationalForce
     public static N FromMasses<N>(N mass1, N mass2, N distance)
         where N : INumberBase<N>
         =>
-        N.CreateTruncating(-GravitationalConstant.Value) * mass1 * mass2 / (distance * distance);
+        FromMasses(mass1, mass2, distance, N.CreateTruncating(GravitationalConstant.Value));
 
     /// <summary>
     /// Gravitational force between two bodies outside each other, <c>-G * m1 * m2 / r^2</c>, Newton's law of universal
@@ -32,9 +32,13 @@ public static class GravitationalForce
     /// <param name="gravitationalConstant"> Gravitational constant, in the real world <see cref="GravitationalConstant.Value"/>. </param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static N FromMasses<N>(N mass1, N mass2, N distance, N gravitationalConstant)
-        where N : IMultiplyOperators<N, N, N>, IDivisionOperators<N, N, N>, IUnaryNegationOperators<N, N>
-        =>
-        -gravitationalConstant * mass1 * mass2 / (distance * distance);
+        where N : INumberBase<N>
+    {
+        if (NarrowFloat.Is<N>())
+            return N.CreateTruncating(FromMasses(double.CreateTruncating(mass1), double.CreateTruncating(mass2), double.CreateTruncating(distance), double.CreateTruncating(gravitationalConstant)));
+
+        return -gravitationalConstant * mass1 * mass2 / (distance * distance);
+    }
 
     /// <summary> Gravitational force on the body at <paramref name="index"/> from all the other bodies in a plane. </summary>
     /// <param name="positions"> Positions of the bodies. </param>
@@ -74,8 +78,7 @@ public static class GravitationalForce
             if (r2 == N.Zero) continue; // Avoid division by zero (the target itself, or a body at its place)
 
             N invR = N.One / N.Sqrt(r2);
-            N invR3 = invR * invR * invR;
-            N F_over_r = GmTarget * masses[i] * invR3; // Force magnitude divided by the distance, so multiplying by dx/dy gives the components
+            N F_over_r = (GmTarget * invR) * (masses[i] * invR) * invR; // Force magnitude divided by the distance, so multiplying by dx/dy gives the components; the product of the masses alone would leave float
 
             Fx += F_over_r * dx;
             Fy += F_over_r * dy;

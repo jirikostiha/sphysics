@@ -4,7 +4,7 @@ using Xunit;
 
 namespace SPhysics.Tests.Bodies;
 
-/// <summary> Gravitational field and self energy of a uniform spherical shell. </summary>
+/// <summary> Gravitational field and self energy of a uniform spherical SphericalShell.Region. </summary>
 public class ShellGravityTests
 {
     private const int Precision = 12;
@@ -91,5 +91,15 @@ public class ShellGravityTests
         }
 
         Assert.Equal(energy, SphericalShell.Region.GravitationalEnergy.FromMass(Mass, Inner, Outer, G), 8);
+    }
+
+    [Fact]
+    public void ShellOfTheSizeOfTheEarthFitsFloat()
+    {
+        const float mass = 4e24f, inner = 3.48e6f, outer = 6.37e6f, distance = 5e6f, g = 6.6743e-11f;
+        Assert.Equal(1.0, SphericalShell.Region.MomentOfInertia.FromMass(mass, inner, outer) / SphericalShell.Region.MomentOfInertia.FromMass((double)mass, inner, outer), 5);
+        Assert.Equal(1.0, SphericalShell.Region.GravitationalEnergy.FromMass(mass, inner, outer, g) / SphericalShell.Region.GravitationalEnergy.FromMass((double)mass, inner, outer, g), 5);
+        Assert.Equal(1.0, SphericalShell.Region.GravitationalIntensity.FromMass(mass, inner, outer, distance, g) / SphericalShell.Region.GravitationalIntensity.FromMass((double)mass, inner, outer, distance, g), 5);
+        Assert.Equal(1.0, SphericalShell.Region.GravitationalPotential.FromMass(mass, inner, outer, distance, g) / SphericalShell.Region.GravitationalPotential.FromMass((double)mass, inner, outer, distance, g), 5);
     }
 }

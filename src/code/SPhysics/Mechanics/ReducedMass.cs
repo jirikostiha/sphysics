@@ -26,6 +26,9 @@ public static class ReducedMass
         if (N.IsZero(mass1) || N.IsZero(mass2))
             return N.Zero;
 
+        if (NarrowFloat.Is<N>())
+            return N.CreateTruncating(FromMasses(double.CreateTruncating(mass1), double.CreateTruncating(mass2)));
+
         return mass1 * mass2 / (mass1 + mass2);
     }
 

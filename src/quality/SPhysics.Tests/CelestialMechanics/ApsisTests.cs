@@ -58,4 +58,19 @@ public class ApsisTests
     [Fact]
     public void PericenterOfAHyperbolaIsPositive()
         => Assert.Equal(2.0, Apsis.Pericenter(-2.0, 2.0), 12);
+
+    [Fact]
+    public void EccentricityFromOrbitalEnergyFitsFloat()
+    {
+        const double sun = 1.989e30, earth = 5.972e24, pericenter = 1.471e11, speed = 3.029e4;
+        double reducedMass = ReducedMass.FromMasses(sun, earth);
+        double energy = KineticEnergy.Linear(reducedMass, speed) + GravitationalEnergy.FromMasses(sun, earth, pericenter);
+        double momentum = 1e-9 * reducedMass * speed * pericenter; // a lighter pair with the same shape of the orbit fits float
+        double alpha = 1e-9 * GravitationalConstant.Value * sun * earth;
+
+        Assert.Equal(
+            OrbitalEccentricity.FromOrbitalEnergy(1e-9 * reducedMass, 1e-9 * energy, momentum, alpha),
+            OrbitalEccentricity.FromOrbitalEnergy((float)(1e-9 * reducedMass), (float)(1e-9 * energy), (float)momentum, (float)alpha),
+            4);
+    }
 }

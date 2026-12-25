@@ -49,6 +49,9 @@ public static class SphericalShellRegionPhysics
         public N FromMass<N>(N mass, N innerRadius, N outerRadius)
             where N : INumberBase<N>
         {
+            if (NarrowFloat.Is<N>())
+                return N.CreateTruncating(FromMass(double.CreateTruncating(mass), double.CreateTruncating(innerRadius), double.CreateTruncating(outerRadius)));
+
             N r1 = innerRadius;
             N r2 = outerRadius;
             N r1Squared = r1 * r1;
@@ -86,6 +89,9 @@ public static class SphericalShellRegionPhysics
         public N FromMass<N>(N mass, N innerRadius, N outerRadius, N gravitationalConstant)
             where N : INumberBase<N>
         {
+            if (NarrowFloat.Is<N>())
+                return N.CreateTruncating(FromMass(double.CreateTruncating(mass), double.CreateTruncating(innerRadius), double.CreateTruncating(outerRadius), double.CreateTruncating(gravitationalConstant)));
+
             N r1 = innerRadius;
             N r2 = outerRadius;
             N cubics = N.CreateChecked(3) * r1 * r1 * r1 + N.CreateChecked(6) * r2 * r1 * r1
@@ -122,6 +128,9 @@ public static class SphericalShellRegionPhysics
             if (distance <= innerRadius)
                 return N.Zero;
 
+            if (NarrowFloat.Is<N>())
+                return N.CreateTruncating(FromMass(double.CreateTruncating(mass), double.CreateTruncating(innerRadius), double.CreateTruncating(outerRadius), double.CreateTruncating(distance), double.CreateTruncating(gravitationalConstant)));
+
             N innerCube = innerRadius * innerRadius * innerRadius;
             N enclosed = mass * (distance * distance * distance - innerCube) / (outerRadius * outerRadius * outerRadius - innerCube);
             return SPhysics.Gravitation.GravitationalIntensity.FromMass(enclosed, distance, gravitationalConstant);
@@ -152,6 +161,9 @@ public static class SphericalShellRegionPhysics
         {
             if (distance >= outerRadius)
                 return SPhysics.Gravitation.GravitationalPotential.FromMass(mass, distance, gravitationalConstant);
+
+            if (NarrowFloat.Is<N>())
+                return N.CreateTruncating(FromMass(double.CreateTruncating(mass), double.CreateTruncating(innerRadius), double.CreateTruncating(outerRadius), double.CreateTruncating(distance), double.CreateTruncating(gravitationalConstant)));
 
             N r1 = innerRadius;
             N r2 = outerRadius;

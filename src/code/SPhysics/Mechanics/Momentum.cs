@@ -33,7 +33,7 @@ public static class Momentum
     public static (N X, N Y) Total<N>(ReadOnlySpan<(N X, N Y)> velocities, ReadOnlySpan<N> masses)
         where N : INumberBase<N>
         =>
-        SystemSpans.MassWeighted(velocities, masses).Sum;
+        SystemSpans.MassWeighted<N, N>(velocities, masses).Sum;
 
     /// <summary> Total momentum of bodies in space, <c>sum(m * v)</c>. </summary>
     /// <param name="velocities"> Velocities of the bodies. </param>
@@ -41,5 +41,5 @@ public static class Momentum
     public static (N X, N Y, N Z) Total<N>(ReadOnlySpan<(N X, N Y, N Z)> velocities, ReadOnlySpan<N> masses)
         where N : INumberBase<N>
         =>
-        SystemSpans.MassWeighted(velocities, masses).Sum;
+        SystemSpans.MassWeighted<N, N>(velocities, masses).Sum;
 }

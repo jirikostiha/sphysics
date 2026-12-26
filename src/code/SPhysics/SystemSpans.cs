@@ -50,40 +50,48 @@ internal static class SystemSpans
     }
 
     /// <summary> Sum of the vectors weighted by the masses, <c>sum(m * v)</c>, and the sum of the masses. </summary>
-    public static ((N X, N Y) Sum, N Mass) MassWeighted<N>(ReadOnlySpan<(N X, N Y)> vectors, ReadOnlySpan<N> masses)
+    /// <typeparam name="N"> Number type of the bodies. </typeparam>
+    /// <typeparam name="A"> Number type of the sums. </typeparam>
+    public static ((A X, A Y) Sum, A Mass) MassWeighted<N, A>(ReadOnlySpan<(N X, N Y)> vectors, ReadOnlySpan<N> masses)
         where N : INumberBase<N>
+        where A : INumberBase<A>
     {
         RequireLengths(vectors.Length, masses.Length);
 
-        N totalMass = N.Zero;
-        N x = N.Zero;
-        N y = N.Zero;
+        A totalMass = A.Zero;
+        A x = A.Zero;
+        A y = A.Zero;
         for (int i = 0; i < vectors.Length; i++)
         {
-            totalMass += masses[i];
-            x += vectors[i].X * masses[i];
-            y += vectors[i].Y * masses[i];
+            A mass = A.CreateTruncating(masses[i]);
+            totalMass += mass;
+            x += A.CreateTruncating(vectors[i].X) * mass;
+            y += A.CreateTruncating(vectors[i].Y) * mass;
         }
 
         return ((x, y), totalMass);
     }
 
     /// <summary> Sum of the vectors weighted by the masses, <c>sum(m * v)</c>, and the sum of the masses. </summary>
-    public static ((N X, N Y, N Z) Sum, N Mass) MassWeighted<N>(ReadOnlySpan<(N X, N Y, N Z)> vectors, ReadOnlySpan<N> masses)
+    /// <typeparam name="N"> Number type of the bodies. </typeparam>
+    /// <typeparam name="A"> Number type of the sums. </typeparam>
+    public static ((A X, A Y, A Z) Sum, A Mass) MassWeighted<N, A>(ReadOnlySpan<(N X, N Y, N Z)> vectors, ReadOnlySpan<N> masses)
         where N : INumberBase<N>
+        where A : INumberBase<A>
     {
         RequireLengths(vectors.Length, masses.Length);
 
-        N totalMass = N.Zero;
-        N x = N.Zero;
-        N y = N.Zero;
-        N z = N.Zero;
+        A totalMass = A.Zero;
+        A x = A.Zero;
+        A y = A.Zero;
+        A z = A.Zero;
         for (int i = 0; i < vectors.Length; i++)
         {
-            totalMass += masses[i];
-            x += vectors[i].X * masses[i];
-            y += vectors[i].Y * masses[i];
-            z += vectors[i].Z * masses[i];
+            A mass = A.CreateTruncating(masses[i]);
+            totalMass += mass;
+            x += A.CreateTruncating(vectors[i].X) * mass;
+            y += A.CreateTruncating(vectors[i].Y) * mass;
+            z += A.CreateTruncating(vectors[i].Z) * mass;
         }
 
         return ((x, y, z), totalMass);

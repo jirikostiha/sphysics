@@ -58,4 +58,18 @@ public class CenterOfMassTests
         Assert.Equal(-0.75, vy, 10);
         Assert.Equal(1.0, vz, 10);
     }
+
+    // m * r of the Sun at the distance of the Earth is 3e41 and leaves float
+    [Fact]
+    public void FloatHoldsTheMassOfAStarAtTheDistanceOfAPlanet()
+    {
+        (float X, float Y) star = (1.5e11f, 0f), planet = (0f, 1.5e11f);
+        (float X, float Y, float Z) star3 = (1.5e11f, 0f, -1.5e11f), planet3 = (0f, 1.5e11f, -1.5e11f);
+        const float mass = 2e30f;
+
+        Assert.Equal((7.5e10f, 7.5e10f), CenterOfMass.FromPositions(star, mass, planet, mass));
+        Assert.Equal((7.5e10f, 7.5e10f, -1.5e11f), CenterOfMass.FromPositions(star3, mass, planet3, mass));
+        Assert.Equal((7.5e10f, 7.5e10f), CenterOfMass.FromPositions<float>([star, planet], [mass, mass]));
+        Assert.Equal((7.5e10f, 7.5e10f, -1.5e11f), CenterOfMass.FromPositions<float>([star3, planet3], [mass, mass]));
+    }
 }

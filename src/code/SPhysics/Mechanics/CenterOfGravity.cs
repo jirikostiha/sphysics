@@ -15,19 +15,26 @@ public static class CenterOfGravity
     {
         SystemSpans.RequireLengths(positions.Length, masses.Length, gravities.Length);
 
-        N totalWeight = N.Zero;
-        N x = N.Zero;
-        N y = N.Zero;
+        // the moment of the weight of a star about the origin leaves float
+        return NarrowFloat.Is<N>() ? Center<double>(positions, masses, gravities) : Center<N>(positions, masses, gravities);
 
-        for (int i = 0; i < positions.Length; i++)
+        static (N X, N Y) Center<A>(ReadOnlySpan<(N X, N Y)> positions, ReadOnlySpan<N> masses, ReadOnlySpan<N> gravities)
+            where A : INumberBase<A>
         {
-            N weight = masses[i] * gravities[i];
+            A totalWeight = A.Zero;
+            A x = A.Zero;
+            A y = A.Zero;
 
-            totalWeight += weight;
-            x += positions[i].X * weight;
-            y += positions[i].Y * weight;
+            for (int i = 0; i < positions.Length; i++)
+            {
+                A weight = A.CreateTruncating(masses[i]) * A.CreateTruncating(gravities[i]);
+
+                totalWeight += weight;
+                x += A.CreateTruncating(positions[i].X) * weight;
+                y += A.CreateTruncating(positions[i].Y) * weight;
+            }
+
+            return (N.CreateTruncating(x / totalWeight), N.CreateTruncating(y / totalWeight));
         }
-
-        return (x / totalWeight, y / totalWeight);
     }
 }

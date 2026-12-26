@@ -30,4 +30,10 @@ public class CenterOfGravityTests
 
         Assert.Equal(3.0, x, 10);
     }
+
+    [Fact]
+    public void FloatHoldsTheMassOfAStarAtTheDistanceOfAPlanet()
+    {
+        Assert.Equal((7.5e10f, 7.5e10f), CenterOfGravity.FromPositions<float>([(1.5e11f, 0f), (0f, 1.5e11f)], [2e30f, 2e30f], [1f, 1f]));
+    }
 }

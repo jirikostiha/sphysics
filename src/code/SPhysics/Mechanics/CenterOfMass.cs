@@ -16,8 +16,15 @@ public static class CenterOfMass
     public static (N X, N Y) FromPositions<N>(ReadOnlySpan<(N X, N Y)> positions, ReadOnlySpan<N> masses)
         where N : INumberBase<N>
     {
-        var (sum, mass) = SystemSpans.MassWeighted(positions, masses);
-        return (sum.X / mass, sum.Y / mass);
+        // m * r of the Sun at the distance of a planet leaves float
+        return NarrowFloat.Is<N>() ? Center<double>(positions, masses) : Center<N>(positions, masses);
+
+        static (N X, N Y) Center<A>(ReadOnlySpan<(N X, N Y)> positions, ReadOnlySpan<N> masses)
+            where A : INumberBase<A>
+        {
+            var (sum, mass) = SystemSpans.MassWeighted<N, A>(positions, masses);
+            return (N.CreateTruncating(sum.X / mass), N.CreateTruncating(sum.Y / mass));
+        }
     }
 
     /// <summary> Center of mass of points in space, <c>sum(m * r) / sum(m)</c>. </summary>
@@ -26,8 +33,14 @@ public static class CenterOfMass
     public static (N X, N Y, N Z) FromPositions<N>(ReadOnlySpan<(N X, N Y, N Z)> positions, ReadOnlySpan<N> masses)
         where N : INumberBase<N>
     {
-        var (sum, mass) = SystemSpans.MassWeighted(positions, masses);
-        return (sum.X / mass, sum.Y / mass, sum.Z / mass);
+        return NarrowFloat.Is<N>() ? Center<double>(positions, masses) : Center<N>(positions, masses);
+
+        static (N X, N Y, N Z) Center<A>(ReadOnlySpan<(N X, N Y, N Z)> positions, ReadOnlySpan<N> masses)
+            where A : INumberBase<A>
+        {
+            var (sum, mass) = SystemSpans.MassWeighted<N, A>(positions, masses);
+            return (N.CreateTruncating(sum.X / mass), N.CreateTruncating(sum.Y / mass), N.CreateTruncating(sum.Z / mass));
+        }
     }
 
     /// <summary> Center of mass of two points in a plane, <c>(m1 * r1 + m2 * r2) / (m1 + m2)</c>. </summary>
@@ -35,6 +48,9 @@ public static class CenterOfMass
     public static (N X, N Y) FromPositions<N>((N X, N Y) position1, N mass1, (N X, N Y) position2, N mass2)
         where N : INumberBase<N>
     {
+        if (NarrowFloat.Is<N>())
+            return FromPositions<N>([position1, position2], [mass1, mass2]);
+
         N mass = mass1 + mass2;
         return (((position1.X * mass1) + (position2.X * mass2)) / mass, ((position1.Y * mass1) + (position2.Y * mass2)) / mass);
     }
@@ -44,6 +60,9 @@ public static class CenterOfMass
     public static (N X, N Y, N Z) FromPositions<N>((N X, N Y, N Z) position1, N mass1, (N X, N Y, N Z) position2, N mass2)
         where N : INumberBase<N>
     {
+        if (NarrowFloat.Is<N>())
+            return FromPositions<N>([position1, position2], [mass1, mass2]);
+
         N mass = mass1 + mass2;
         return (
             ((position1.X * mass1) + (position2.X * mass2)) / mass,

@@ -95,7 +95,7 @@ var keSpin = KineticEnergy.Spinning(momentOfInertia: 0.4, angularVelocity: 3.0);
 var epg = GravitationalEnergy.FromMasses(mass1: 5.972e24, mass2: 1.5, distance: 6.371e6);
 ```
 
-N-body force accumulation into a stack allocated span:
+Net gravitational force on one body from all the others:
 
 ```cs
 using SPhysics;

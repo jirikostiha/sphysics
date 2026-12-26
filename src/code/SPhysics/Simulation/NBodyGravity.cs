@@ -36,7 +36,7 @@ public static partial class NBodyGravity
     /// Computes gravitational accelerations for all bodies pairwise (O(n^2)).
     /// Uses Newton's third law so each pair is evaluated once.
     /// A per-body gravitational constant lets bodies in different regions/environments
-    /// experience different G values (positional G-field), matching CpuGravitySolver semantics.
+    /// experience different G values (positional G-field).
     /// </summary>
     /// <typeparam name="N"> Number type. </typeparam>
     /// <param name="positions"> Body positions. </param>

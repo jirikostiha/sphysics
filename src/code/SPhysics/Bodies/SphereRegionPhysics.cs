@@ -354,7 +354,7 @@ public static class SphereRegionPhysics
         public N FromRigidity<N>(N rigidity, N density, N radius, N gravitationalConstant)
             where N : IFloatingPointConstants<N>
         {
-            N surfaceGravity = gravitationalConstant * Sphere.Region.Mass.FromDensity(density, radius) / (radius * radius);
+            N surfaceGravity = Sphere.Region.SurfaceGravity.FromMass(Sphere.Region.Mass.FromDensity(density, radius), radius, gravitationalConstant);
             return N.CreateTruncating(1.5)
                 / (N.One + N.CreateTruncating(19) * rigidity / (N.CreateTruncating(2) * density * surfaceGravity * radius));
         }

@@ -15,7 +15,7 @@ public static class ExcessVelocity
     public static N FromSemiMajorAxis<N>(N mass, N semiMajorAxis, N gravitationalConstant)
         where N : IRootFunctions<N>
         =>
-        N.Sqrt(-gravitationalConstant * mass / semiMajorAxis);
+        N.Sqrt(CharacteristicEnergy.FromSemiMajorAxis(mass, semiMajorAxis, gravitationalConstant));
 
     /// <summary> From the specific orbital energy, <c>sqrt(2 * epsilon)</c>, all of it kinetic far away. </summary>
     /// <param name="specificOrbitalEnergy"> Specific orbital energy, positive on a hyperbolic orbit, see <see cref="SpecificOrbitalEnergy"/>. </param>
@@ -23,5 +23,5 @@ public static class ExcessVelocity
     public static N FromSpecificOrbitalEnergy<N>(N specificOrbitalEnergy)
         where N : IRootFunctions<N>
         =>
-        N.Sqrt(N.CreateTruncating(2) * specificOrbitalEnergy);
+        N.Sqrt(CharacteristicEnergy.FromSpecificOrbitalEnergy(specificOrbitalEnergy));
 }

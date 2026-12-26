@@ -1,5 +1,6 @@
 using System.Numerics;
 using System.Runtime.CompilerServices;
+using SMath.Functions1;
 
 namespace SPhysics.Mechanics;
 
@@ -40,8 +41,6 @@ public static class Power
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static N FromTemperature<N>(N area, N temperature, N emissivity, N stefanBoltzmannConstant)
         where N : INumberBase<N>
-    {
-        N squared = temperature * temperature;
-        return emissivity * stefanBoltzmannConstant * area * (squared * squared);
-    }
+        =>
+        emissivity * stefanBoltzmannConstant * area * Power4.Eval(temperature);
 }

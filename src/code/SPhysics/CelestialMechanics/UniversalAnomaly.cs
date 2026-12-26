@@ -94,7 +94,7 @@ public static class UniversalAnomaly
     }
 
     // the distance to the next representable number above |x|
-    private static N Ulp<N>(N x)
+    internal static N Ulp<N>(N x)
         where N : IFloatingPointIeee754<N>
     {
         N magnitude = N.Abs(x);

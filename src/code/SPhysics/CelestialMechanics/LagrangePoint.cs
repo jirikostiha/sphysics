@@ -115,7 +115,7 @@ public static class LagrangePoint
             N next = Inside(x - balance / slope, low, high);
 
             // within a unit of the last place Newton's method may step back and forth for good
-            if (N.Abs(next - x) <= N.BitIncrement(N.Abs(x)) - N.Abs(x))
+            if (N.Abs(next - x) <= UniversalAnomaly.Ulp(x))
             {
                 return next;
             }

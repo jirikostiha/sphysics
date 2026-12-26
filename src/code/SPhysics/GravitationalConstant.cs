@@ -3,7 +3,7 @@ using SPhysics.Mechanics;
 namespace SPhysics;
 
 /// <summary> Newtonian constant of gravitation. </summary>
-/// <remarks><a href="https://physics.nist.gov/cgi-bin/cuu/Value?bg">CODATA 2018, NIST</a></remarks>
+/// <remarks><a href="https://physics.nist.gov/cgi-bin/cuu/Value?bg">CODATA 2022, NIST</a></remarks>
 public static class GravitationalConstant
 {
     public const string Name = "gravitational constant";

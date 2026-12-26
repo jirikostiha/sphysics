@@ -4,7 +4,7 @@ using SPhysics.Thermodynamics;
 namespace SPhysics;
 
 /// <summary> Molar gas constant, the Boltzmann constant taken over a mole, <c>R = k N_A</c>; exact, as both are. </summary>
-/// <remarks> <a href="https://physics.nist.gov/cgi-bin/cuu/Value?r">CODATA 2018, NIST</a> </remarks>
+/// <remarks> <a href="https://physics.nist.gov/cgi-bin/cuu/Value?r">CODATA 2022, NIST</a> </remarks>
 public static class MolarGasConstant
 {
     public const string Name = "molar gas constant";

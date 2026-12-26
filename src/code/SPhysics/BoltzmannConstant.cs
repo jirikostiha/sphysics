@@ -4,7 +4,7 @@ using SPhysics.Thermodynamics;
 namespace SPhysics;
 
 /// <summary> Boltzmann constant, exact by the definition of the kelvin. </summary>
-/// <remarks><a href="https://physics.nist.gov/cgi-bin/cuu/Value?k">CODATA 2018, NIST</a></remarks>
+/// <remarks><a href="https://physics.nist.gov/cgi-bin/cuu/Value?k">CODATA 2022, NIST</a></remarks>
 public static class BoltzmannConstant
 {
     public const string Name = "Boltzmann constant";

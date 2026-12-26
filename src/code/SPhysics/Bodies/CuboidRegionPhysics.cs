@@ -98,9 +98,13 @@ public static class CuboidRegionPhysics
                         N w = CornerSums.Offset(k, c, point.Z);
                         N r = N.Sqrt(u * u + v * v + w * w);
                         N sign = CornerSums.Sign<N>(i + j + k);
-                        x += sign * (CornerSums.TimesLog(v, w, r, u * u + v * v) + CornerSums.TimesLog(w, v, r, u * u + w * w) - CornerSums.TimesAtan(u, v * w, u, r));
-                        y += sign * (CornerSums.TimesLog(w, u, r, v * v + w * w) + CornerSums.TimesLog(u, w, r, u * u + v * v) - CornerSums.TimesAtan(v, w * u, v, r));
-                        z += sign * (CornerSums.TimesLog(u, v, r, u * u + w * w) + CornerSums.TimesLog(v, u, r, v * v + w * w) - CornerSums.TimesAtan(w, u * v, w, r));
+                        // each logarithm belongs to the edge along its axis and serves both components across it
+                        N logU = CornerSums.LogOfSum(u, r, v * v + w * w);
+                        N logV = CornerSums.LogOfSum(v, r, u * u + w * w);
+                        N logW = CornerSums.LogOfSum(w, r, u * u + v * v);
+                        x += sign * (CornerSums.Times(v, logW) + CornerSums.Times(w, logV) - CornerSums.TimesAtan(u, v * w, u, r));
+                        y += sign * (CornerSums.Times(w, logU) + CornerSums.Times(u, logW) - CornerSums.TimesAtan(v, w * u, v, r));
+                        z += sign * (CornerSums.Times(u, logV) + CornerSums.Times(v, logU) - CornerSums.TimesAtan(w, u * v, w, r));
                     }
                 }
             }

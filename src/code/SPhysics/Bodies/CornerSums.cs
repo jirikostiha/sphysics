@@ -32,17 +32,23 @@ internal static class CornerSums
         where N : IFloatingPointIeee754<N>
         => N.IsNegative(w) ? N.Log(rest / (r - w)) : N.Log(w + r);
 
+    /// <summary> factor * term, zero when the factor is. </summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static N Times<N>(N factor, N term)
+        where N : IFloatingPointIeee754<N>
+        => N.IsZero(factor) ? N.Zero : factor * term;
+
     /// <summary> factor * ln(w + r), zero when the factor is. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static N TimesLog<N>(N factor, N w, N r, N rest)
         where N : IFloatingPointIeee754<N>
-        => N.IsZero(factor) ? N.Zero : factor * LogOfSum(w, r, rest);
+        => Times(factor, LogOfSum(w, r, rest));
 
     /// <summary> factor * atan(numerator / (denominator * r)), zero when the factor is. </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static N TimesAtan<N>(N factor, N numerator, N denominator, N r)
         where N : IFloatingPointIeee754<N>
-        => N.IsZero(factor) ? N.Zero : factor * N.Atan(numerator / (denominator * r));
+        => Times(factor, N.Atan(numerator / (denominator * r)));
 
     /// <summary>
     /// Whether the point at the squared distance from the centre lies so far that <see cref="FarIntensity"/> takes over:

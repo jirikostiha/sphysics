@@ -71,8 +71,7 @@ public static partial class VelocityVerlet
         int subSteps = 1)
         where N : IRootFunctions<N>
     {
-        if (subSteps < 1)
-            throw new ArgumentOutOfRangeException(nameof(subSteps), subSteps, "subSteps must be at least 1.");
+        ArgumentOutOfRangeException.ThrowIfLessThan(subSteps, 1);
 
         N h = timeDelta / N.CreateTruncating(subSteps);
 
@@ -151,8 +150,7 @@ public static partial class VelocityVerlet
         int subSteps = 1)
         where N : IRootFunctions<N>
     {
-        if (subSteps < 1)
-            throw new ArgumentOutOfRangeException(nameof(subSteps), subSteps, "subSteps must be at least 1.");
+        ArgumentOutOfRangeException.ThrowIfLessThan(subSteps, 1);
 
         N h = timeDelta / N.CreateTruncating(subSteps);
 

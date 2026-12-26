@@ -95,4 +95,12 @@ public class GravitationalEnergyTests
         return KineticEnergy.Total<double>(velocities, masses)
             + GravitationalEnergy.Total<double>(positions, masses, gravitationalConstant, 0.0);
     }
+
+    // the square of the softening underflows to zero, so the pair is as good as unsoftened
+    [Fact]
+    public void TotalLeavesOutCoincidentBodiesWhoseSofteningVanishes()
+    {
+        Assert.Equal(0f, GravitationalEnergy.Total<float>([(1f, 1f), (1f, 1f)], [1f, 1f], 1f, softening: 1e-23f));
+        Assert.Equal(0f, GravitationalEnergy.Total<float>([(1f, 1f, 1f), (1f, 1f, 1f)], [1f, 1f], 1f, softening: 1e-23f));
+    }
 }

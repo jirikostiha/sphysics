@@ -77,7 +77,7 @@ public static class GravitationalEnergy
             {
                 var separation = GeometricVector2.Direction.FromCartesian(positions[i], positions[j]);
                 N r2 = GeometricVector2.DotProduct.FromCartesian(separation, separation);
-                if (r2 != N.Zero || softening != N.Zero)
+                if (r2 + softening * softening != N.Zero)
                     potential += GravitationalPotential.Softened(masses[j], r2, softening, gravitationalConstant);
             }
 
@@ -107,7 +107,7 @@ public static class GravitationalEnergy
             {
                 var separation = GeometricVector3.Direction.FromCartesian(positions[i], positions[j]);
                 N r2 = GeometricVector3.DotProduct.FromCartesian(separation, separation);
-                if (r2 != N.Zero || softening != N.Zero)
+                if (r2 + softening * softening != N.Zero)
                     potential += GravitationalPotential.Softened(masses[j], r2, softening, gravitationalConstant);
             }
 

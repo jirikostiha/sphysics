@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798223667254,
+  "lastUpdate": 1798313482978,
   "repoUrl": "https://github.com/jirikostiha/sphysics",
   "entries": {
     "Benchmark.Net": [
@@ -7922,6 +7922,36 @@ window.BENCHMARK_DATA = {
             "value": 14029.490734980656,
             "unit": "ns",
             "range": "± 16.772945340394163"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "committer": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "distinct": true,
+          "id": "c2caa9095f881bd442de85f2f4a3c77ad5e56a4c",
+          "message": "refactor: VelocityVerlet - guard by the framework helper\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-26T20:19:08+01:00",
+          "tree_id": "50a78a3da4c4d5d0dd4aeab07b184824dcf606a8",
+          "url": "https://github.com/jirikostiha/sphysics/commit/c2caa9095f881bd442de85f2f4a3c77ad5e56a4c"
+        },
+        "date": 1798313482708,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "SPhysics.GravitationalForceBenchmark.FromMasses",
+            "value": 14018.337682088217,
+            "unit": "ns",
+            "range": "± 7.58783149484569"
           }
         ]
       }

@@ -35,7 +35,12 @@ public static class CircleRegionPhysics
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public N FromMass<N>(N mass, N radius)
             where N : INumberBase<N>
-            => mass * radius * radius / N.CreateChecked(2);
+        {
+            if (NarrowFloat.Is<N>())
+                return N.CreateTruncating(FromMass(double.CreateTruncating(mass), double.CreateTruncating(radius)));
+
+            return mass * radius * radius / N.CreateChecked(2);
+        }
 
         /// <summary> Moment of inertia of a disc of the density and the radius. </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]

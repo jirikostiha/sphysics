@@ -42,6 +42,12 @@ public static class TorusRegionPhysics
         public (N Axial, N Diametral) FromMass<N>(N mass, N majorRadius, N minorRadius)
             where N : INumberBase<N>
         {
+            if (NarrowFloat.Is<N>())
+            {
+                var (axial, diametral) = FromMass(double.CreateTruncating(mass), double.CreateTruncating(majorRadius), double.CreateTruncating(minorRadius));
+                return (N.CreateTruncating(axial), N.CreateTruncating(diametral));
+            }
+
             N fourMajorSquared = N.CreateChecked(4) * majorRadius * majorRadius;
             N minorSquared = minorRadius * minorRadius;
             return (mass * (fourMajorSquared + N.CreateChecked(3) * minorSquared) / N.CreateChecked(4),

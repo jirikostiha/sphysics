@@ -28,6 +28,10 @@ public static class SemiLatusRectum
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static N FromSpecificAngularMomentum<N>(N mass, N specificAngularMomentum, N gravitationalConstant)
         where N : INumberBase<N>
-        =>
-        specificAngularMomentum * specificAngularMomentum / (gravitationalConstant * mass);
+    {
+        if (NarrowFloat.Is<N>())
+            return N.CreateTruncating(FromSpecificAngularMomentum(double.CreateTruncating(mass), double.CreateTruncating(specificAngularMomentum), double.CreateTruncating(gravitationalConstant)));
+
+        return specificAngularMomentum * specificAngularMomentum / (gravitationalConstant * mass);
+    }
 }

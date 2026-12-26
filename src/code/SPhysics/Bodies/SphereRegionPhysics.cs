@@ -97,7 +97,12 @@ public static class SphereRegionPhysics
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public N FromMass<N>(N mass, N radius)
             where N : INumberBase<N>
-            => mass * radius * radius / N.CreateChecked(5) * N.CreateChecked(2);
+        {
+            if (NarrowFloat.Is<N>())
+                return N.CreateTruncating(FromMass(double.CreateTruncating(mass), double.CreateTruncating(radius)));
+
+            return mass * radius * radius / N.CreateChecked(5) * N.CreateChecked(2);
+        }
 
         /// <summary> Moment of inertia of a ball of the density and the radius. </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -244,11 +249,16 @@ public static class SphereRegionPhysics
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public N FromMass<N>(N mass, N radius, N distance, N gravitationalConstant)
             where N : INumber<N>
-            =>
-            distance < radius
-                ? -gravitationalConstant * mass * ((N.CreateTruncating(3) * radius * radius) - (distance * distance))
-                    / (N.CreateTruncating(2) * radius * radius * radius)
-                : SPhysics.Gravitation.GravitationalPotential.FromMass(mass, distance, gravitationalConstant);
+        {
+            if (!(distance < radius))
+                return SPhysics.Gravitation.GravitationalPotential.FromMass(mass, distance, gravitationalConstant);
+
+            if (NarrowFloat.Is<N>())
+                return N.CreateTruncating(FromMass(double.CreateTruncating(mass), double.CreateTruncating(radius), double.CreateTruncating(distance), double.CreateTruncating(gravitationalConstant)));
+
+            return -gravitationalConstant * mass * ((N.CreateTruncating(3) * radius * radius) - (distance * distance))
+                / (N.CreateTruncating(2) * radius * radius * radius);
+        }
     }
 
     /// <summary> Gravity on the surface of a ball. </summary>

@@ -38,7 +38,12 @@ public static class EllipseRegionPhysics
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public N FromMass<N>(N mass, N majorRadius, N minorRadius)
             where N : INumberBase<N>
-            => mass * (majorRadius * majorRadius + minorRadius * minorRadius) / N.CreateChecked(4);
+        {
+            if (NarrowFloat.Is<N>())
+                return N.CreateTruncating(FromMass(double.CreateTruncating(mass), double.CreateTruncating(majorRadius), double.CreateTruncating(minorRadius)));
+
+            return mass * (majorRadius * majorRadius + minorRadius * minorRadius) / N.CreateChecked(4);
+        }
 
         /// <summary> Moment of inertia of a plate of the density and the semi-axes. </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]

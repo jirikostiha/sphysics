@@ -36,8 +36,14 @@ public static class EllipsoidRegionPhysics
         public (N R1, N R2, N R3) FromMass<N>(N mass, N r1, N r2, N r3)
             where N : INumberBase<N>
         {
-            N fifth = mass / N.CreateChecked(5);
-            return (fifth * (r2 * r2 + r3 * r3), fifth * (r1 * r1 + r3 * r3), fifth * (r1 * r1 + r2 * r2));
+            if (NarrowFloat.Is<N>())
+            {
+                var (aboutR1, aboutR2, aboutR3) = FromMass(double.CreateTruncating(mass), double.CreateTruncating(r1), double.CreateTruncating(r2), double.CreateTruncating(r3));
+                return (N.CreateTruncating(aboutR1), N.CreateTruncating(aboutR2), N.CreateTruncating(aboutR3));
+            }
+
+            N five = N.CreateChecked(5);
+            return (mass * (r2 * r2 + r3 * r3) / five, mass * (r1 * r1 + r3 * r3) / five, mass * (r1 * r1 + r2 * r2) / five);
         }
 
         /// <summary> Moments of inertia of an ellipsoid of the density and the semi-axes. </summary>

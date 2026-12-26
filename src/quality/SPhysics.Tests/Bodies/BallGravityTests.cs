@@ -99,4 +99,13 @@ public class BallGravityTests
 
         Assert.Equal(-(above - below) / (2 * step), Sphere.Region.GravitationalIntensity.FromMass(5.0, 3.0, 1.5, 1.0), 6);
     }
+
+    // G * m * R^2 of Betelgeuse is 1.9e45 and leaves float
+    [Fact]
+    public void PotentialInsideAGiantStarFitsAFloat()
+    {
+        double expected = Sphere.Region.GravitationalPotential.FromMass(3.3e31, 5.3e11, 2.6e11, GravitationalConstant.Value);
+
+        Assert.Equal(expected, Sphere.Region.GravitationalPotential.FromMass(3.3e31f, 5.3e11f, 2.6e11f, (float)GravitationalConstant.Value), -expected * 1e-6);
+    }
 }

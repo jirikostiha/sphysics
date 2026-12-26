@@ -43,6 +43,12 @@ public static class CylinderRegionPhysics
         public (N Axial, N Transverse) FromMass<N>(N mass, N radius, N height)
             where N : INumberBase<N>
         {
+            if (NarrowFloat.Is<N>())
+            {
+                var (axial, transverse) = FromMass(double.CreateTruncating(mass), double.CreateTruncating(radius), double.CreateTruncating(height));
+                return (N.CreateTruncating(axial), N.CreateTruncating(transverse));
+            }
+
             N squaredRadius = radius * radius;
             return (mass * squaredRadius / N.CreateChecked(2),
                 mass * (N.CreateChecked(3) * squaredRadius + height * height) / N.CreateChecked(12));

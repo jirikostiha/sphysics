@@ -42,8 +42,14 @@ public static class CuboidRegionPhysics
         public (N A, N B, N C) FromMass<N>(N mass, N a, N b, N c)
             where N : INumberBase<N>
         {
-            N twelfth = mass / N.CreateChecked(12);
-            return (twelfth * (b * b + c * c), twelfth * (a * a + c * c), twelfth * (a * a + b * b));
+            if (NarrowFloat.Is<N>())
+            {
+                var (aboutA, aboutB, aboutC) = FromMass(double.CreateTruncating(mass), double.CreateTruncating(a), double.CreateTruncating(b), double.CreateTruncating(c));
+                return (N.CreateTruncating(aboutA), N.CreateTruncating(aboutB), N.CreateTruncating(aboutC));
+            }
+
+            N twelve = N.CreateChecked(12);
+            return (mass * (b * b + c * c) / twelve, mass * (a * a + c * c) / twelve, mass * (a * a + b * b) / twelve);
         }
 
         /// <summary> Moments of inertia of a box of the density and the edges. </summary>

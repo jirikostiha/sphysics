@@ -50,6 +50,10 @@ public static class Acceleration
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static N Tidal<N>(N mass, N radius, N distance, N gravitationalConstant)
         where N : INumberBase<N>
-        =>
-        N.CreateTruncating(2) * gravitationalConstant * mass * radius / (distance * distance * distance);
+    {
+        if (NarrowFloat.Is<N>())
+            return N.CreateTruncating(Tidal(double.CreateTruncating(mass), double.CreateTruncating(radius), double.CreateTruncating(distance), double.CreateTruncating(gravitationalConstant)));
+
+        return N.CreateTruncating(2) * gravitationalConstant * mass * radius / (distance * distance * distance);
+    }
 }

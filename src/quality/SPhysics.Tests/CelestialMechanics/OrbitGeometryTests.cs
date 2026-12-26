@@ -107,4 +107,13 @@ public class OrbitGeometryTests
         Assert.Equal(Math.Atan(Eccentricity * Math.Sin(1.0) / (1.0 + Eccentricity * Math.Cos(1.0))), receding, 12);
         Assert.Equal(-receding, FlightPathAngle.FromTrueAnomaly(Eccentricity, -1.0), 12);
     }
+
+    // h^2 of the star S2 around the center of the Galaxy is 1.9e40 and leaves float
+    [Fact]
+    public void SemiLatusRectumOfAnOrbitAroundAGalacticCenterFitsAFloat()
+    {
+        double expected = SemiLatusRectum.FromSpecificAngularMomentum(8.5e36, 1.4e20, SPhysics.GravitationalConstant.Value);
+
+        Assert.Equal(expected, SemiLatusRectum.FromSpecificAngularMomentum(8.5e36f, 1.4e20f, (float)SPhysics.GravitationalConstant.Value), expected * 1e-6);
+    }
 }

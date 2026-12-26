@@ -43,6 +43,12 @@ public static class ConeRegionPhysics
         public (N Axial, N Transverse) FromMass<N>(N mass, N radius, N height)
             where N : INumberBase<N>
         {
+            if (NarrowFloat.Is<N>())
+            {
+                var (axial, transverse) = FromMass(double.CreateTruncating(mass), double.CreateTruncating(radius), double.CreateTruncating(height));
+                return (N.CreateTruncating(axial), N.CreateTruncating(transverse));
+            }
+
             N squaredRadius = radius * radius;
             return (N.CreateChecked(3) * mass * squaredRadius / N.CreateChecked(10),
                 N.CreateChecked(3) * mass * (N.CreateChecked(4) * squaredRadius + height * height) / N.CreateChecked(80));

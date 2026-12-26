@@ -1,3 +1,4 @@
+using SMath.Geometry2D;
 using SMath.Geometry3D;
 using SPhysics.Mechanics;
 using SPhysics.Thermodynamics;
@@ -217,5 +218,34 @@ public class Bodies3DTests
         float moment = Sphere.Region.MomentOfInertia.FromMass(5.972e24f, 6.371e6f);
 
         Assert.Equal(1.0, moment / Sphere.Region.MomentOfInertia.FromMass(5.972e24, 6.371e6), 5);
+    }
+
+    [Fact]
+    public void MomentsOfIntegersKeepTheMass()
+    {
+        Assert.Equal((4, 4, 4), Cuboid.Region.MomentOfInertia.FromMass(mass: 6, a: 2, b: 2, c: 2));
+        Assert.Equal(4, Cube.Region.MomentOfInertia.FromMass(mass: 6, edgeLength: 2));
+        Assert.Equal((10, 8, 4), Ellipsoid.Region.MomentOfInertia.FromMass(mass: 4, r1: 1, r2: 2, r3: 3));
+    }
+
+    // m * r^2 of a planet nears the largest float, so its multiples in the formulas leave it
+    [Fact]
+    public void MomentsOfAPlanetFitAFloat()
+    {
+        const float m = 9e24f, r = 6.37e6f;
+        const double md = m, rd = r;
+
+        AssertMoment(Sphere.Region.MomentOfInertia.FromMass(md, rd), Sphere.Region.MomentOfInertia.FromMass(m, r));
+        AssertMoment(Circle.Region.MomentOfInertia.FromMass(md, rd), Circle.Region.MomentOfInertia.FromMass(m, r));
+        AssertMoment(Ellipse.Region.MomentOfInertia.FromMass(md, rd, rd), Ellipse.Region.MomentOfInertia.FromMass(m, r, r));
+        AssertMoment(Rectangle.Region.MomentOfInertia.FromMass(md, rd, rd), Rectangle.Region.MomentOfInertia.FromMass(m, r, r));
+        AssertMoment(Triangle.Region.MomentOfInertia.FromMass(md, rd, rd, rd), Triangle.Region.MomentOfInertia.FromMass(m, r, r, r));
+        AssertMoment(Cuboid.Region.MomentOfInertia.FromMass(md, rd, rd, rd).A, Cuboid.Region.MomentOfInertia.FromMass(m, r, r, r).A);
+        AssertMoment(Ellipsoid.Region.MomentOfInertia.FromMass(md, rd, rd, rd).R1, Ellipsoid.Region.MomentOfInertia.FromMass(m, r, r, r).R1);
+        AssertMoment(Cylinder.Region.MomentOfInertia.FromMass(md, rd, rd).Transverse, Cylinder.Region.MomentOfInertia.FromMass(m, r, r).Transverse);
+        AssertMoment(Cone.Region.MomentOfInertia.FromMass(md, rd, rd).Transverse, Cone.Region.MomentOfInertia.FromMass(m, r, r).Transverse);
+        AssertMoment(Torus.Region.MomentOfInertia.FromMass(md, rd, rd / 4).Diametral, Torus.Region.MomentOfInertia.FromMass(m, r, r / 4).Diametral);
+
+        static void AssertMoment(double expected, float actual) => Assert.Equal(expected, actual, expected * 1e-6);
     }
 }

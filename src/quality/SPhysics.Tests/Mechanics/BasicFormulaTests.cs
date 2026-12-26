@@ -218,4 +218,18 @@ public class BasicFormulaTests
         Assert.Equal(1.0, Distance.FromGravitation((float)sun, (float)earth, (float)force, (float)g) / distance, 5);
         Assert.Equal(1.0, Mass.FromGravitation((float)force, (float)distance, (float)earth, (float)g) / sun, 5);
     }
+
+    // p^2 of the Earth is 3e58 and leaves float
+    [Fact]
+    public void KineticEnergyFromTheMomentumOfAPlanetFitsAFloat()
+        => Assert.Equal(2.6866e33f, KineticEnergy.FromMomentum(momentum: 1.7916e29f, mass: 5.9738e24f), 1e29f);
+
+    // d^3 is 3e42 and leaves float
+    [Fact]
+    public void TidalAccelerationFarAwayFitsAFloat()
+    {
+        double expected = Acceleration.Tidal(8.5e36, 5e9, 1.5e14, GravitationalConstant.Value);
+
+        Assert.Equal(expected, Acceleration.Tidal(8.5e36f, 5e9f, 1.5e14f, (float)GravitationalConstant.Value), expected * 1e-6);
+    }
 }

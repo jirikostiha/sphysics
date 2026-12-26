@@ -76,8 +76,12 @@ public static class KineticEnergy
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static N FromMomentum<N>(N momentum, N mass)
         where N : INumberBase<N>
-        =>
-        (momentum * momentum) / (N.CreateTruncating(2) * mass);
+    {
+        if (NarrowFloat.Is<N>())
+            return N.CreateTruncating(FromMomentum(double.CreateTruncating(momentum), double.CreateTruncating(mass)));
+
+        return (momentum * momentum) / (N.CreateTruncating(2) * mass);
+    }
 
     /// <summary> Total kinetic energy of linear motion of bodies in a plane, <c>sum(m * |v|^2 / 2)</c>. </summary>
     /// <param name="velocities"> Velocities of the bodies. </param>

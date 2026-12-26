@@ -35,7 +35,12 @@ public static class TriangleRegionPhysics
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public N FromMass<N>(N mass, N a, N b, N c)
             where N : INumberBase<N>
-            => mass * (a * a + b * b + c * c) / N.CreateChecked(36);
+        {
+            if (NarrowFloat.Is<N>())
+                return N.CreateTruncating(FromMass(double.CreateTruncating(mass), double.CreateTruncating(a), double.CreateTruncating(b), double.CreateTruncating(c)));
+
+            return mass * (a * a + b * b + c * c) / N.CreateChecked(36);
+        }
 
         /// <summary> Moment of inertia of a plate of the density and the edges. </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]

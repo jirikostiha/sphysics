@@ -41,7 +41,12 @@ public static class RectangleRegionPhysics
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public N FromMass<N>(N mass, N a, N b)
             where N : INumberBase<N>
-            => mass * (a * a + b * b) / N.CreateChecked(12);
+        {
+            if (NarrowFloat.Is<N>())
+                return N.CreateTruncating(FromMass(double.CreateTruncating(mass), double.CreateTruncating(a), double.CreateTruncating(b)));
+
+            return mass * (a * a + b * b) / N.CreateChecked(12);
+        }
 
         /// <summary> Moment of inertia of a plate of the density and the edges. </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]

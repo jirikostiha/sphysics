@@ -206,7 +206,7 @@ public static class SphereRegionPhysics
         public N FromMass<N>(N mass, N radius, N gravitationalConstant)
             where N : INumberBase<N>
             =>
-            -(N.CreateChecked(3) / N.CreateChecked(5)) * (gravitationalConstant * mass) * (mass / radius);
+            -(N.CreateChecked(3) * (gravitationalConstant * mass) / N.CreateChecked(5)) * (mass / radius);
     }
 
     /// <summary> Gravitational field of a ball, inside it and around it. </summary>

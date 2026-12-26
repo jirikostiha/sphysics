@@ -53,5 +53,5 @@ public static class OrbitalRadius
     public static N PhotonSphere<N>(N mass, N gravitationalConstant, N speedOfLight)
         where N : INumberBase<N>
         =>
-        N.CreateTruncating(1.5) * Sphere.Region.Radius.Schwarzschild(mass, gravitationalConstant, speedOfLight);
+        N.CreateTruncating(3) * Sphere.Region.Radius.Schwarzschild(mass, gravitationalConstant, speedOfLight) / N.CreateTruncating(2);
 }

@@ -14,7 +14,7 @@ public static class DragForce
     public static N InFluid<N>(N fluidDensity, N flowVelocity, N area, N dragCoefficient)
         where N : INumberBase<N>
         =>
-        (N.One / N.CreateTruncating(2)) * fluidDensity * (flowVelocity * flowVelocity) * area * dragCoefficient;
+        fluidDensity * (flowVelocity * flowVelocity) * area * dragCoefficient / N.CreateTruncating(2);
 
     /// <summary>
     /// Stokes' drag on a ball moving slowly through a viscous fluid, <c>6 * pi * eta * r * v</c>: a linear drag

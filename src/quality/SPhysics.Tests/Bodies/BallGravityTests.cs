@@ -108,4 +108,8 @@ public class BallGravityTests
 
         Assert.Equal(expected, Sphere.Region.GravitationalPotential.FromMass(3.3e31f, 5.3e11f, 2.6e11f, (float)GravitationalConstant.Value), -expected * 1e-6);
     }
+
+    [Fact]
+    public void SelfEnergyOfIntegersIsNotZero()
+        => Assert.Equal(-30, Sphere.Region.GravitationalEnergy.FromMass(mass: 10, radius: 2, gravitationalConstant: 1));
 }

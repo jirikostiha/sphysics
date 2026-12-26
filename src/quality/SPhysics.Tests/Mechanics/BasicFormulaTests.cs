@@ -232,4 +232,8 @@ public class BasicFormulaTests
 
         Assert.Equal(expected, Acceleration.Tidal(8.5e36f, 5e9f, 1.5e14f, (float)GravitationalConstant.Value), expected * 1e-6);
     }
+
+    [Fact]
+    public void DragForceOfIntegersIsNotZero()
+        => Assert.Equal(27, DragForce.InFluid(fluidDensity: 2, flowVelocity: 3, area: 3, dragCoefficient: 1));
 }

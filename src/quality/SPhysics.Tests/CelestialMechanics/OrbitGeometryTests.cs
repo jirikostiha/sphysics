@@ -116,4 +116,8 @@ public class OrbitGeometryTests
 
         Assert.Equal(expected, SemiLatusRectum.FromSpecificAngularMomentum(8.5e36f, 1.4e20f, (float)SPhysics.GravitationalConstant.Value), expected * 1e-6);
     }
+
+    [Fact]
+    public void PhotonSphereOfIntegersIsNotTruncated()
+        => Assert.Equal(12, OrbitalRadius.PhotonSphere(mass: 4, gravitationalConstant: 1, speedOfLight: 1));
 }

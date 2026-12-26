@@ -178,4 +178,9 @@ public class GasTests
 
     private static double SeaLevelScaleHeight()
         => ScaleHeight.FromTemperature(SeaLevelTemperature, AirParticleMass, StandardGravity, BoltzmannConstant.Value);
+
+    // 4 / 3 of an integer type is 1
+    [Fact]
+    public void GreyAtmosphereOpticalDepthOfIntegersIsNotTruncated()
+        => Assert.Equal(20, OpticalDepth.GreyAtmosphere(surfaceTemperature: 2, effectiveTemperature: 1));
 }

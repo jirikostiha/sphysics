@@ -167,8 +167,8 @@ public static partial class VelocityVerlet
         }
     }
 
-    // dt / 2 as 0.5 * dt, the one rounding every half-kick shares
+    // half of the time step, the one rounding every half-kick shares
     private static N HalfStep<N>(N dt)
         where N : INumberBase<N>
-        => N.One / (N.One + N.One) * dt;
+        => dt / (N.One + N.One);
 }

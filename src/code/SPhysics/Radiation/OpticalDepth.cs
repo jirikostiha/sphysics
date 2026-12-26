@@ -23,7 +23,7 @@ public static class OpticalDepth
     public static N GreyAtmosphere<N>(N surfaceTemperature, N effectiveTemperature)
         where N : INumberBase<N>
         =>
-        N.CreateTruncating(4) / N.CreateTruncating(3) * (Power4.Eval(surfaceTemperature / effectiveTemperature) - N.One);
+        N.CreateTruncating(4) * (Power4.Eval(surfaceTemperature / effectiveTemperature) - N.One) / N.CreateTruncating(3);
 
     /// <summary> Optical depth of a uniform medium along a path, <c>kappa rho s</c>. </summary>
     /// <remarks> <a href="https://en.wikipedia.org/wiki/Optical_depth">wikipedia</a> </remarks>

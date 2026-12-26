@@ -106,4 +106,8 @@ public class VelocityVerletTests
         Assert.Equal(positions.Select(p => BitConverter.SingleToInt32Bits(p.X)), px.Select(BitConverter.SingleToInt32Bits));
         Assert.Throws<ArgumentException>(() => VelocityVerlet.Soa.Drift<float>(px, new float[n - 1], 1f));
     }
+
+    [Fact]
+    public void HalfKickOfIntegersIsNotLost()
+        => Assert.Equal((13, 6), VelocityVerlet.HalfKick(velocity: (10, 10), acceleration: (3, -4), dt: 2));
 }

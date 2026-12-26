@@ -7,12 +7,6 @@ public class BodiesRoundTests
 {
     private const int Precision = 12;
 
-    // relative tolerance of the numerical integrals of InertiaIntegral
-    private const double IntegralTolerance = 1e-4;
-
-    private static void AssertRelative(double expected, double actual)
-        => Assert.Equal(expected, actual, Math.Abs(expected) * IntegralTolerance);
-
     [Fact]
     public void SphericalShellMassIsTheDensityTimesTheVolume()
     {
@@ -58,8 +52,8 @@ public class BodiesRoundTests
         var integral = InertiaIntegral.OfRevolution(-outer, outer,
             z => (Math.Sqrt(Math.Max(0, (inner * inner) - (z * z))), Math.Sqrt((outer * outer) - (z * z))), zc: 0);
 
-        AssertRelative(integral.Volume, SphericalShell.Region.Mass.FromDensity(1.0, inner, outer));
-        AssertRelative(integral.Axial, SphericalShell.Region.MomentOfInertia.FromDensity(1.0, inner, outer));
+        InertiaIntegral.AssertRelative(integral.Volume, SphericalShell.Region.Mass.FromDensity(1.0, inner, outer));
+        InertiaIntegral.AssertRelative(integral.Axial, SphericalShell.Region.MomentOfInertia.FromDensity(1.0, inner, outer));
     }
 
     [Fact]
@@ -90,9 +84,9 @@ public class BodiesRoundTests
         var integral = InertiaIntegral.OfEllipsoid(a, b, c);
         var (x, y, z) = Ellipsoid.Region.MomentOfInertia.FromDensity(1.0, a, b, c);
 
-        AssertRelative(integral.Volume, Ellipsoid.Region.Mass.FromDensity(1.0, a, b, c));
-        AssertRelative(integral.X, x);
-        AssertRelative(integral.Y, y);
-        AssertRelative(integral.Z, z);
+        InertiaIntegral.AssertRelative(integral.Volume, Ellipsoid.Region.Mass.FromDensity(1.0, a, b, c));
+        InertiaIntegral.AssertRelative(integral.X, x);
+        InertiaIntegral.AssertRelative(integral.Y, y);
+        InertiaIntegral.AssertRelative(integral.Z, z);
     }
 }

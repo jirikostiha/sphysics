@@ -8,12 +8,6 @@ public class BodiesOfRevolutionTests
 {
     private const int Precision = 12;
 
-    // relative tolerance of the numerical integrals of InertiaIntegral
-    private const double IntegralTolerance = 1e-4;
-
-    private static void AssertRelative(double expected, double actual)
-        => Assert.Equal(expected, actual, Math.Abs(expected) * IntegralTolerance);
-
     [Fact]
     public void CylinderMassIsTheDensityTimesTheVolume()
     {
@@ -34,9 +28,9 @@ public class BodiesOfRevolutionTests
         var integral = InertiaIntegral.OfRevolution(0, height, _ => (0, radius), zc: height / 2);
         var (axial, transverse) = Cylinder.Region.MomentOfInertia.FromDensity(1.0, radius, height);
 
-        AssertRelative(integral.Volume, Cylinder.Region.Mass.FromDensity(1.0, radius, height));
-        AssertRelative(integral.Axial, axial);
-        AssertRelative(integral.Transverse, transverse);
+        InertiaIntegral.AssertRelative(integral.Volume, Cylinder.Region.Mass.FromDensity(1.0, radius, height));
+        InertiaIntegral.AssertRelative(integral.Axial, axial);
+        InertiaIntegral.AssertRelative(integral.Transverse, transverse);
     }
 
     [Fact]
@@ -68,9 +62,9 @@ public class BodiesOfRevolutionTests
         var integral = InertiaIntegral.OfRevolution(0, height, z => (0, radius * (1 - (z / height))), zc: height / 4);
         var (axial, transverse) = Cone.Region.MomentOfInertia.FromDensity(1.0, radius, height);
 
-        AssertRelative(integral.Volume, Cone.Region.Mass.FromDensity(1.0, radius, height));
-        AssertRelative(integral.Axial, axial);
-        AssertRelative(integral.Transverse, transverse);
+        InertiaIntegral.AssertRelative(integral.Volume, Cone.Region.Mass.FromDensity(1.0, radius, height));
+        InertiaIntegral.AssertRelative(integral.Axial, axial);
+        InertiaIntegral.AssertRelative(integral.Transverse, transverse);
     }
 
     [Theory]
@@ -114,9 +108,9 @@ public class BodiesOfRevolutionTests
             z => (major - Math.Sqrt((minor * minor) - (z * z)), major + Math.Sqrt((minor * minor) - (z * z))), zc: 0);
         var (axial, diametral) = Torus.Region.MomentOfInertia.FromDensity(1.0, major, minor);
 
-        AssertRelative(integral.Volume, Torus.Region.Mass.FromDensity(1.0, major, minor));
-        AssertRelative(integral.Axial, axial);
-        AssertRelative(integral.Transverse, diametral);
+        InertiaIntegral.AssertRelative(integral.Volume, Torus.Region.Mass.FromDensity(1.0, major, minor));
+        InertiaIntegral.AssertRelative(integral.Axial, axial);
+        InertiaIntegral.AssertRelative(integral.Transverse, diametral);
     }
 
     [Fact]

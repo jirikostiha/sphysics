@@ -1,3 +1,5 @@
+using Xunit;
+
 namespace SPhysics.Tests.Bodies;
 
 /// <summary>
@@ -6,6 +8,12 @@ namespace SPhysics.Tests.Bodies;
 /// </summary>
 internal static class InertiaIntegral
 {
+    private const double RelativeTolerance = 1e-4;
+
+    /// <summary> Asserts that a closed form equals the integral within the error of the integration. </summary>
+    public static void AssertRelative(double expected, double actual)
+        => Assert.Equal(expected, actual, Math.Abs(expected) * RelativeTolerance);
+
     /// <summary>
     /// Body of revolution about the z axis, spanning z0..z1, whose cross section at z is the annulus between the radii.
     /// Midpoint rule in z and in rho with dV = 2 pi rho drho dz. The transverse integrand is about the x axis shifted

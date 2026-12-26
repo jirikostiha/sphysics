@@ -27,6 +27,7 @@ public static class EccentricAnomaly
         // Danby's starting guess keeps Newton's method convergent for every 0 <= e < 1,
         // the sign of sin(M) is the sign of M on [-pi, pi]
         N anomaly = reduced + N.CreateTruncating(0.85) * eccentricity * N.CopySign(N.One, reduced);
+        N previous = N.NaN;
         for (int i = 0; i < MaxIterations; i++)
         {
             N next = anomaly - (MeanAnomaly.FromEccentricAnomaly(anomaly, eccentricity) - reduced) / MeanAnomaly.RateByEccentricAnomaly(anomaly, eccentricity);
@@ -35,7 +36,14 @@ public static class EccentricAnomaly
                 break;
             }
 
-            anomaly = next;
+            // rounding can leave two numbers alternating for good; take the one the last iteration would end on
+            if (next == previous)
+            {
+                anomaly = (MaxIterations - i) % 2 == 0 ? anomaly : next;
+                break;
+            }
+
+            (previous, anomaly) = (anomaly, next);
         }
 
         return anomaly + turns;

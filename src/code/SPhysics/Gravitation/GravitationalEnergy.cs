@@ -11,7 +11,6 @@ namespace SPhysics.Gravitation;
 /// <remarks>
 /// <a href="https://en.wikipedia.org/wiki/Gravitational_energy">wikipedia</a>
 /// <a href="https://www.calculatorsoup.com/calculators/physics/gravitational-potential.php">calculator</a>
-/// <a href="https://cnx.org/contents/1AJmkLE0@2.9:nDPdI3O4@3/Gravitational-potential-energy"> cnx</a>
 /// </remarks>
 public static class GravitationalEnergy
 {

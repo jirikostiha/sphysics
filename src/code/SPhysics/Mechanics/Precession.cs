@@ -29,7 +29,7 @@ public static class Precession
     /// </summary>
     /// <remarks>
     /// Without a torque the angular velocity circles the symmetry axis at this rate; positive for an oblate body, in the
-    /// sense of its spin. <a href="https://en.wikipedia.org/wiki/Euler%27s_equations_(rigid_body_dynamics)#Torque-free_solutions">wikipedia</a>
+    /// sense of its spin. <a href="https://en.wikipedia.org/wiki/Euler%27s_equations_(rigid_body_dynamics)#Torque-free_precessions">wikipedia</a>
     /// </remarks>
     /// <param name="axialMoment"> Moment of inertia about the symmetry axis. </param>
     /// <param name="transverseMoment"> Moment of inertia about an axis perpendicular to the symmetry axis. </param>

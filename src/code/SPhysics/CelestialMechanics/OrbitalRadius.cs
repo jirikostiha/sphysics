@@ -6,7 +6,7 @@ using SMath.Geometry3D;
 namespace SPhysics.CelestialMechanics;
 
 /// <summary> Orbital radius, the distance of a body on its orbit from the central body. </summary>
-/// <remarks><a href="https://en.wikipedia.org/wiki/Kepler_orbit#Orbit_equation">wikipedia</a></remarks>
+/// <remarks><a href="https://en.wikipedia.org/wiki/Orbit_equation">wikipedia</a></remarks>
 public static class OrbitalRadius
 {
     /// <summary> From the true anomaly, the orbit equation <c>r = p / (1 + e * cos(v))</c>. </summary>

@@ -5,7 +5,7 @@ using SMath.Geometry2D;
 namespace SPhysics.CelestialMechanics;
 
 /// <summary> Turn angle of a flyby, the angle between the incoming and the outgoing asymptote of a hyperbolic orbit. </summary>
-/// <remarks><a href="https://en.wikipedia.org/wiki/Hyperbolic_trajectory#Turning_angle">wikipedia</a></remarks>
+/// <remarks><a href="https://en.wikipedia.org/wiki/Hyperbolic_trajectory#Eccentricity_and_angle_between_approach_and_departure">wikipedia</a></remarks>
 public static class TurnAngle
 {
     /// <summary> From the eccentricity, <c>2 * asin(1 / e)</c>. </summary>

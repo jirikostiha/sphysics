@@ -19,7 +19,7 @@ public static class Impulse
         force * time;
 
     /// <summary> Impulse that changes the momentum of a body from the initial to the final one, <c>p2 - p1</c>. </summary>
-    /// <remarks><a href="https://en.wikipedia.org/wiki/Impulse_(physics)#Impulse%E2%80%93momentum_theorem">wikipedia</a></remarks>
+    /// <remarks><a href="https://en.wikipedia.org/wiki/Impulse_(physics)#Integral_definition">wikipedia</a></remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static N FromMomentum<N>(N initialMomentum, N finalMomentum)
         where N : ISubtractionOperators<N, N, N>

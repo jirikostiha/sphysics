@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 namespace SPhysics.CelestialMechanics;
 
 /// <summary> Hyperbolic excess velocity, the speed a body keeps far away from the central body on a hyperbolic orbit. </summary>
-/// <remarks><a href="https://en.wikipedia.org/wiki/Hyperbolic_trajectory#Hyperbolic_excess_velocity">wikipedia</a></remarks>
+/// <remarks><a href="https://en.wikipedia.org/wiki/Hyperbolic_trajectory#Semi-major_axis,_energy_and_hyperbolic_excess_velocity">wikipedia</a></remarks>
 public static class ExcessVelocity
 {
     /// <summary> From the semi-major axis, <c>sqrt(-G * M / a)</c>. </summary>

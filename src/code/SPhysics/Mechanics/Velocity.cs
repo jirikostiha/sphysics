@@ -19,8 +19,8 @@ public static class Velocity
         acceleration * time;
 
     /// <summary>
-    /// Speed reached at a constant acceleration over a distance, <c>sqrt(v0^2 + 2 * a * s)</c>, without the time;
-    /// the inverse of <see cref="Distance.FromAcceleration{N}"/>.
+    /// Speed reached at a constant acceleration over a distance, <c>sqrt(v0^2 + 2 * a * s)</c>, without the time
+    /// <see cref="Distance.FromAcceleration{N}"/> takes.
     /// </summary>
     /// <remarks>
     /// <a href="https://en.wikipedia.org/wiki/Equations_of_motion">wikipedia</a>.
@@ -46,7 +46,7 @@ public static class Velocity
     /// <c>exp(-b * t / m)</c>, the exact solution of <c>m * dv/dt = -b * v</c>.
     /// </summary>
     /// <remarks>
-    /// <a href="https://en.wikipedia.org/wiki/Drag_(physics)#Very_low_Reynolds_numbers:_Stokes'_drag">wikipedia</a>.
+    /// <a href="https://en.wikipedia.org/wiki/Drag_(physics)#Low_Reynolds_numbers:_Stokes'_drag">wikipedia</a>.
     /// Exact for any time, so a step of any length neither overshoots nor reverses the motion.
     /// </remarks>
     /// <param name="dragCoefficient"> Linear drag coefficient <c>b</c>, force per velocity. </param>

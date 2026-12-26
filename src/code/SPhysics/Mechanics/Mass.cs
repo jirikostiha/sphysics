@@ -19,7 +19,7 @@ public static class Mass
         volume * density;
 
     /// <summary> Mass of a body that another one attracts by the given gravitational force, <c>|F| * r^2 / (G * m2)</c>. </summary>
-    /// <remarks><a href="https://math-physics-calc.com/gravitational-force-calculator">calculator</a></remarks>
+    /// <remarks><a href="https://en.wikipedia.org/wiki/Newton%27s_law_of_universal_gravitation">wikipedia</a></remarks>
     /// <param name="force"> Force between the bodies, of either sign; <see cref="Gravitation.GravitationalForce"/> gives a negative one. </param>
     /// <param name="distance"> Distance of the bodies. </param>
     /// <param name="mass2"> Mass of the other body. </param>

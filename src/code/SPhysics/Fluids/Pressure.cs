@@ -22,7 +22,7 @@ public static class Pressure
 
     /// <summary> Hydrostatic pressure of a fluid at rest at the given depth, <c>rho * g * h</c>. </summary>
     /// <remarks>
-    /// <a href="https://en.wikipedia.org/wiki/Hydrostatics#Hydrostatic_pressure">wikipedia</a>.
+    /// <a href="https://en.wikipedia.org/wiki/Hydrostatic_pressure">wikipedia</a>.
     /// Gauge pressure of an incompressible fluid in a uniform gravity; add the pressure at the surface for the absolute one.
     /// </remarks>
     /// <param name="fluidDensity"> Density of the fluid. </param>
